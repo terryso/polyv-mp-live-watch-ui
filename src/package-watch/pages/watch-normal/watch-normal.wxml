@@ -1,0 +1,5 @@
+<page-meta page-style="{{ globalState.disabledPageScroll ? 'overflow: hidden;' : '' }}" />
+
+常规观看页
+
+<global-page />

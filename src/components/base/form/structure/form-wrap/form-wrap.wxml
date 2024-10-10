@@ -1,0 +1,26 @@
+<view class="c-form-wrap">
+  <scroll-view
+    class="c-form-wrap__body__scroll {{ showBottomShadow ? 'c-form-wrap__body__scroll--shadow' : '' }}"
+    style="max-height: {{ formBodyMaxHeight }}px"
+    scroll-y="{{ true }}"
+    enable-passive="{{ true }}"
+    enhanced="{{ true }}"
+    bounces="{{ false }}"
+    bindscroll="onScrollEvent"
+  >
+    <view class="c-form-wrap__body__inner">
+      <slot></slot>
+    </view>
+  </scroll-view>
+
+  <view class="c-form-wrap__submit-btn">
+    <view class="c-form-wrap__submit-btn__content">
+      <normal-button
+        wx:if="{{ submitButton }}"
+        text="{{ submitButtonText }}"
+        disabled="{{ isSubmitDisabled || isSubmiting }}"
+        bind:tap="onClickSubmitButton"
+      />
+    </view>
+  </view>
+</view>

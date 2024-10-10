@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "portrait-emotion-picker": "../emotion-picker/portrait-emotion-picker"
+  }
+}

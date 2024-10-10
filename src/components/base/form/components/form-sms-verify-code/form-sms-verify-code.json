@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "form-image-verify-input": "../form-image-verify-input/form-image-verify-input",
+    "basic-input": "../basic-input/basic-input"
+  }
+}

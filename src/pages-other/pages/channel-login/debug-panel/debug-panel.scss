@@ -1,0 +1,38 @@
+.debug-panel {
+  position: fixed;
+  right: 0;
+  bottom: 40px;
+  left: 0;
+  z-index: 999;
+  padding: 0 40px;
+  color: #fff;
+}
+
+.debug-popup {
+  padding: 0 24px 32px;
+}
+.debug-popup__item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.debug-popup__item__title {
+  margin-right: 8px;
+}
+
+.debug-popup__item__content {
+  flex: 1;
+}
+
+.debug-popup__item__input {
+  border-bottom: 1px solid #ddd;
+}
+
+.debug-popup__item + .debug-popup__item {
+  margin-top: 8px;
+}
+
+.c-debug-panel__button {
+  margin-top: 16px;
+}

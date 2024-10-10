@@ -1,0 +1,9 @@
+<view
+  class="c-wp-none-live-panel"
+  style="padding-top: {{ systemState.customTitleBarHeight }}px;"
+>
+  <view class="c-wp-none-live-panel__box">
+    <view class="c-wp-none-live-panel__image"></view>
+    <text class="c-wp-none-live-panel__text">{{ $lang['nolive.tips'] }}</text>
+  </view>
+</view>

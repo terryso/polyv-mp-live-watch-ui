@@ -1,0 +1,8 @@
+<!-- 引导页底部按钮 -->
+<view class="c-splash-button">
+  <!-- 观看条件 -->
+  <block wx:if="{{ showAuth }}">
+    <watch-auth />
+  </block>
+  <!-- 报名观看 -->
+</view>

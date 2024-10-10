@@ -1,0 +1,29 @@
+.c-check-in__list {
+  margin-top: 12px;
+  padding: 0 16px;
+}
+
+.c-check-in__list__scroll {
+  height: 100%;
+}
+
+.c-check-in__list__item {
+  height: 49px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.c-check-in__list__text {
+  font-size: 14px;
+  color: #333333;
+}
+
+.c-check-in__list__text--checked {
+  opacity: 0.6;
+}
+
+.c-check-in__list__text--unchecked {
+  color: #FF6363;
+}

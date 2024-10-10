@@ -1,0 +1,141 @@
+<!-- 挂件 -->
+<root-portal>
+  <movable-area
+    class="c-connect-mic-pendant"
+    style="height: {{ movableAreaHeight }}px;"
+  >
+    <movable-view
+      direction="vertical"
+      inertia="{{ true }}"
+      class="c-connect-mic-pendant__view {{ pendantOpened ? 'c-connect-mic-pendant__view--open' : 'c-connect-mic-pendant__view--close' }}"
+      y="{{ 250 }}"
+    >
+      <view
+        class="c-connect-mic-pendant__wrap"
+        style="width: {{ pendantWidth }}px;"
+        bind:tap="onClickPendant"
+      >
+        <view class="c-connect-mic-pendant__content">
+          <!-- 申请连麦 -->
+          <view
+            wx:if="{{ connectMicState.connectMicStatus === ConnectMicStatus.NotConnect }}"
+            class="c-connect-mic-pendant__section"
+            bind:tap="openConnectMicTips"
+          >
+            <view class="c-connect-mic-pendant__btn c-connect-mic-pendant__btn--apply">
+              <mini-icon
+                icon="{{ connectMicState.isAudioType ? 'mic-audio-apply' : 'mic-video-apply' }}"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+            <view class="c-connect-mic-pendant__text c-connect-mic-pendant__visible">{{ connectMicState.isAudioType ? $lang['connectMic.applyConnect.audio'] : $lang['connectMic.applyConnect.video'] }}</view>
+          </view>
+
+          <!-- 取消申请 -->
+          <view
+            wx:if="{{ connectMicState.connectMicStatus === ConnectMicStatus.Applying }}"
+            class="c-connect-mic-pendant__section"
+            bind:tap="onClickCancelApply"
+          >
+            <view class="c-connect-mic-pendant__btn c-connect-mic-pendant__btn--cut">
+              <mini-icon
+                icon="mic-cutoff"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+            <view class="c-connect-mic-pendant__text c-connect-mic-pendant__visible">{{ cancelText }}</view>
+          </view>
+
+          <!-- 推流中 -->
+          <view
+            wx:if="{{ connectMicState.connectMicStatus === ConnectMicStatus.Publishing }}"
+            class="c-connect-mic-pendant__section"
+            bind:tap="onClickCutoff"
+          >
+            <view class="c-connect-mic-pendant__btn c-connect-mic-pendant__btn--cut">
+              <mini-icon
+                icon="mic-cutoff"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+            <view class="c-connect-mic-pendant__text c-connect-mic-pendant__visible">{{ cancelText }}</view>
+          </view>
+
+          <!-- 已连麦 -->
+          <view
+            wx:if="{{ connectMicState.connectMicStatus === ConnectMicStatus.Connected }}"
+            class="c-connect-mic-pendant__section"
+          >
+            <view
+              wx:if="{{ !pendantOpened }}"
+              class="c-connect-mic-pendant__btn"
+            >
+              <mini-icon
+                icon="mic-setting"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+
+            <!-- 挂断 -->
+            <view
+              wx:if="{{ pendantOpened }}"
+              class="c-connect-mic-pendant__btn c-connect-mic-pendant__btn--cut c-connect-mic-pendant__visible"
+              bind:tap="onClickCutoff"
+            >
+              <mini-icon
+                icon="mic-cutoff"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+
+            <!-- 摄像头开关 -->
+            <view
+              wx:if="{{ !connectMicState.isAudioType }}"
+              class="c-connect-mic-pendant__btn c-connect-mic-pendant__visible"
+              bind:tap="onClickVideo"
+            >
+              <mini-icon
+                icon="{{ connectMicState.localIsVideoMuted ? 'mic-close-video' : 'mic-open-video' }}"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+
+            <!-- 前后置摄像头 -->
+            <view
+              wx:if="{{ !connectMicState.isAudioType }}"
+              class="c-connect-mic-pendant__btn {{ connectMicState.localIsVideoMuted ? 'c-connect-mic-pendant__btn--disabled' : '' }} c-connect-mic-pendant__visible"
+              bind:tap="onClickFrontCamera"
+            >
+              <mini-icon
+                icon="mic-overturn-video"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+
+            <!-- 麦克风开关 -->
+            <view
+              class="c-connect-mic-pendant__btn c-connect-mic-pendant__visible"
+              bind:tap="onClickAudio"
+            >
+              <mini-icon
+                icon="{{ connectMicState.localIsAudioMuted ? 'mic-close-audio' : 'mic-open-audio' }}"
+                icon-class="c-connect-mic-pendant__btn__icon"
+              />
+            </view>
+
+            <!-- 收起 -->
+            <view
+              class="c-connect-mic-pendant__arrow"
+              catch:tap="closePendant"
+            >
+              <mini-icon icon="arrow-right" icon-class="c-connect-mic-pendant__arrow__icon" />
+            </view>
+          </view>
+        </view>
+      </view>
+    </movable-view>
+  </movable-area>
+</root-portal>
+
+<!-- 申请提示弹层 -->
+<connect-mic-tips-popup />

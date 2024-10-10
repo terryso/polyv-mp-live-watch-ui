@@ -1,0 +1,42 @@
+<view
+  wx:if="{{ connectMicState.micDatasLen }}"
+  class="c-connect-mic-list c-connect-mic-list--{{ connectMicState.micDatasLen > 4 ? 'n' : connectMicState.micDatasLen }} {{ portraitLayoutState.connectMicListScroll ? 'c-connect-mic-list--scroll' : '' }}"
+>
+  <view class="c-connect-mic-list__content">
+    <view
+      wx:for="{{ connectMicState.micDatas }}"
+      wx:for-item="micItem"
+      wx:key="userId"
+      class="c-connect-mic-list__item"
+    >
+      <view class="c-connect-mic-list__item__inner">
+        <connect-mic-item mic-item="{{ micItem }}" />
+      </view>
+    </view>
+  </view>
+</view>
+<!-- 
+<view
+  class="c-connect-mic-list c-connect-mic-list--n"
+>
+  <view class="c-connect-mic-list__content">
+    <view class="c-connect-mic-list__item">
+      <view class="c-connect-mic-list__item__inner">111111</view>
+    </view>
+    <view class="c-connect-mic-list__item">
+      <view class="c-connect-mic-list__item__inner">111111</view>
+    </view>
+    <view class="c-connect-mic-list__item">
+      <view class="c-connect-mic-list__item__inner">111111</view>
+    </view>
+    <view class="c-connect-mic-list__item">
+      <view class="c-connect-mic-list__item__inner">111111</view>
+    </view>
+    <view class="c-connect-mic-list__item">
+      <view class="c-connect-mic-list__item__inner">111111</view>
+    </view>
+    <view class="c-connect-mic-list__item">
+      <view class="c-connect-mic-list__item__inner">111111</view>
+    </view>
+  </view>
+</view> -->

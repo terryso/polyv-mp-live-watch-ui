@@ -1,0 +1,77 @@
+<page-container
+  wx:if="{{receiveVisible && receiveData}}"
+  show="{{receiveVisible}}"
+  custom-style="background: none;"
+  bind:afterleave="closeReceive"
+>
+  <popup-body
+    title="{{popupTitle}}"
+    bind:back="onClickBack"
+    bind:close="closeReceive"
+  >
+    <!-- 表单 -->
+    <view
+      wx:if="{{receiveData.acceptType === 'form'}}"
+      class="c-welfare-lottery__receive"
+    >
+      <view class="c-welfare-lottery__receive__tips">
+        {{ receiveData.hasObtain ? '已提交信息成功!后续会有工作人员与您联系' : '为了顺利送达奖品，我们需要您提供个人信息，请务必填写正确。' }}
+      </view>
+
+      <view class="c-welfare-lottery__receive__content">
+        <view
+          wx:for="{{receiveData.formList}}"
+          wx:for-item="formItem"
+          wx:for-index="formIndex"
+          wx:key="formIndex"
+          class="c-welfare-lottery__receive__form-item {{ formItem.required ? 'c-welfare-lottery__receive__form-item--required' : '' }}"
+        >
+          <view class="c-welfare-lottery__receive__form-item__label">{{formItem.field}}</view>
+          <view class="c-welfare-lottery__receive__form-item__content">
+            <input
+              value="{{receiveData.formList[formIndex].value}}"
+              class="c-welfare-lottery__receive__form-item__input"
+              placeholder="{{formItem.tips}}"
+              data-index="{{formIndex}}"
+              disabled="{{receiveData.hasObtain}}"
+              bindinput="onFormInput"
+            />
+          </view>
+        </view>
+
+        <view class="c-welfare-lottery__receive__privacy">
+          <form-protocol
+            wx:if="{{privacyContent}}"
+            content="{{privacyContent}}"
+            model:value="{{privacyChecked}}"
+          />
+        </view>
+      </view>
+
+      <view
+        wx:if="{{!receiveData.hasObtain}}"
+        class="c-welfare-lottery__receive__button"
+      >
+        <lottery-button
+          type="deep"
+          text="提交"
+          bind:click-button="onSubmit"
+        />
+      </view>
+    </view>
+
+    <!-- 二维码 -->
+    <view
+      wx:if="{{receiveData.acceptType === 'qrCode'}}"
+      class="c-welfare-lottery__receive-qrcode"
+    >
+      <view class="c-welfare-lottery__receive-qrcode__wrap">
+        <image
+          class="c-welfare-lottery__receive-qrcode__image"
+          src="{{receiveData.qrCode}}"
+        />
+      </view>
+      <view class="c-welfare-lottery__receive-qrcode__tips">{{receiveData.qrCodeTips}}</view>
+    </view>
+  </popup-body>
+</page-container>

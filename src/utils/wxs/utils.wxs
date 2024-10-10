@@ -1,0 +1,26 @@
+/**
+ * 缩短万以上的数值
+ * @param num 数值
+ */
+function shortNumber(num) {
+  if (num >= 10000) {
+    return (num / 10000).toFixed(1) + 'w';
+  } else {
+    return num.toString();
+  }
+}
+
+function formatTimestamp(timestamp) {
+  var dateObj = getDate(timestamp);
+  var year = dateObj.getFullYear();
+  var month = dateObj.getMonth() + 1;
+  var date = dateObj.getDate();
+  var hour = dateObj.getHours();
+  var second = dateObj.getSeconds();
+  return year + '.' + month + '.' + date + ' ' + hour + ':' + second;
+}
+
+module.exports = {
+  shortNumber: shortNumber,
+  formatTimestamp: formatTimestamp,
+};

@@ -1,0 +1,65 @@
+<page-container
+  wx:if="{{winnersVisible}}"
+  show="{{winnersVisible}}"
+  custom-style="background: none;"
+  bind:afterleave="onAfterLeave"
+>
+  <view class="c-welfare-lottery__winners">
+    <view class="c-welfare-lottery__winners__header">
+      <view class="c-welfare-lottery__winners__back" bind:tap="backToResult"></view>
+      <text>中奖名单</text>
+      <view class="c-welfare-lottery__winners__close" bind:tap="closeWinners"></view>
+    </view>
+
+    <view class="c-welfare-lottery__winners__body">
+      <!-- 分组列表 -->
+      <view
+        wx:if="{{isGroup}}"
+        class="c-welfare-lottery__winners__groups"
+      >
+        <view
+          wx:for="{{groupList}}"
+          wx:for-item="groupItem"
+          wx:key="groupItem"
+          class="c-welfare-lottery__winners__groups__item {{currentGroupId === groupItem.id ? 'c-welfare-lottery__winners__groups__item--active' : ''}}"
+          data-group-id="{{groupItem.id}}"
+          bind:tap="onClickGroup"
+        >
+          <text>{{groupItem.title}}</text>
+        </view>
+      </view>
+
+      <!-- 名单列表 -->
+      <view
+        wx:if="{{winnerGroups.length}}"
+        class="c-welfare-lottery__winners__scroll"
+      >
+        <scroll-view
+          class="c-welfare-lottery__winners__scroll-view"
+          scroll-y="{{ true }}"
+          bounces="{{ false }}"
+          bindscrolltolower="onScrolltolower"
+        >
+          <view
+            wx:for="{{winnerGroups}}"
+            wx:for-item="contentGroupItem"
+            wx:key="contentGroupItem"
+            class="c-welfare-lottery__winners__row"
+          >
+            <view
+              wx:for="{{contentGroupItem}}"
+              wx:for-index="cellIndex"
+              wx:for-item="cellItem"
+              wx:key="cellItem"
+              class="c-welfare-lottery__winners__cell"
+            >
+              <text>{{cellItem.viewerName}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view wx:if="{{!isLoading && winnerGroups.length === 0}}" class="c-welfare-lottery__winners__empty">暂无中奖名单～</view>
+    </view>
+  </view>
+</page-container>

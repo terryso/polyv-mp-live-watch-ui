@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "page-toast": "../base/toast/toast",
+    "page-confirm": "../base/confirm/confirm",
+    "get-user-info": "../business/get-user-info/get-user-info",
+    "privacy-contract": "../business/privacy-contract/privacy-contract"
+  }
+}

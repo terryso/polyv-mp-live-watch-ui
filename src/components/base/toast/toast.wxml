@@ -1,0 +1,26 @@
+<root-portal>
+  <!-- 透明层 -->
+  <view wx:if="{{ showMask }}" class="c-toast__mask"></view>
+
+  <!-- 提示内容 -->
+  <view
+    wx:for="{{ toastTargets }}"
+    wx:for-item="target"
+    wx:for-index="index"
+    wx:key="index"
+    class="c-toast {{ 'c-toast--' + target.type }}"
+    style="z-index: {{ target.zIndex }};"
+  >
+    <mini-icon icon-class="c-toast__icon" wx:if="{{ target.type === 'success' }}" icon="check-round-fill" />
+    <mini-icon icon-class="c-toast__icon" wx:if="{{ target.type === 'warning' }}" icon="warning-round-fill" />
+    <mini-icon icon-class="c-toast__icon" wx:if="{{ target.type === 'error' }}" icon="warning-round-fill" />
+    <image
+      wx:if="{{ target.type === 'loading' }}"
+      src="./imgs/icon-loading.png"
+      class="c-toast__icon-loading"
+    />
+
+    <text>{{ target.msg }}</text>
+    <view wx:if="{{target.desc}}" class="c-toast__desc">{{ target.desc }}</view>
+  </view>
+</root-portal>

@@ -1,0 +1,25 @@
+.c-welfare-lottery__watch-time-condition__hightlight {
+  color: #FE3F52;
+}
+.c-welfare-lottery__watch-time-condition__countdown {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #999;
+
+  .c-welfare-lottery__countdown-item {
+    height: 16px;
+    line-height: 16px;
+    min-width: 16px;
+    border-radius: 2px;
+    background: rgba(254, 63, 82, 0.2);
+    color: #FE3F52;
+    text-align: center;
+    font-size: 12px;
+  }
+  .c-welfare-lottery__countdown-colon {
+    margin-left: 4px;
+    margin-right: 4px;
+    line-height: 16px;
+  }
+}

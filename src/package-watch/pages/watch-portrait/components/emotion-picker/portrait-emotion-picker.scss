@@ -1,0 +1,87 @@
+.c-portrait-emotion-picker {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0 24px;
+}
+
+.c-portrait-emotion-picker__scroll {
+  height: 100%;
+}
+
+.c-portrait-emotion-picker__title {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: $--font-color-primary;
+  opacity: 0.6;
+}
+
+.c-portrait-emotion-picker__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 32px);
+  grid-gap: 16px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+.c-portrait-emotion-picker__list--common-use {
+  margin-bottom: 20px;
+}
+.c-portrait-emotion-picker__list--pb {
+  padding-bottom: 24px;
+  @include iphone-x-pb(24px);
+}
+
+.c-portrait-emotion-picker__item {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.c-portrait-emotion-picker__item__inner {
+  vertical-align: top;
+  pointer-events: none;
+  background-image: url(https://s2.videocc.net/emotion-sdk/v2/all.png);
+  background-repeat: no-repeat;
+  background-size: 1232px 1232px;
+  transform-origin: top left;
+}
+
+.c-portrait-emotion-picker__control {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 44px;
+  padding-bottom: 24px;
+  @include iphone-x-pb(24px);
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 160px;
+    height: 44px;
+    content: '';
+    background-color: #fff;
+    filter: blur(8px);
+  }
+}
+
+.c-portrait-emotion-picker__control__btn {
+  position: relative;
+  z-index: 2;
+  width: 52px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+}
+.c-portrait-emotion-picker__control__btn + .c-portrait-emotion-picker__control__btn {
+  margin-left: 8px;
+}
+.c-portrait-emotion-picker__control__btn-del {
+  color: $--font-color-primary;
+  opacity: 0.6;
+}

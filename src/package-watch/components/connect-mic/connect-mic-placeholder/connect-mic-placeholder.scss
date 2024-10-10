@@ -1,0 +1,35 @@
+.c-connect-mic-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+}
+
+.c-connect-mic-placeholder__bg,
+.c-connect-mic-placeholder__image {
+  width: 100%;
+  height: 100%;
+}
+
+.c-connect-mic-placeholder__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(20px);
+  background-color: rgba(#000, 0.4);
+}
+
+.c-connect-mic-placeholder__avatar {
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border: 4px solid rgba(#fff, 0.6);
+  border-radius: 50%;
+}

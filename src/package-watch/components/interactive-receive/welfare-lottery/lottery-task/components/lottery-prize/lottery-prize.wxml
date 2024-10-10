@@ -1,0 +1,27 @@
+<view class="c-welfare-lottery__prize">
+  <image
+    wx:if="{{lotteryDetail.thumbnail}}"
+    class="c-welfare-lottery__prize__thumbnail"
+    src="{{lotteryDetail.thumbnail}}"
+  />
+  <view class="c-welfare-lottery__prize__info">
+    <view class="c-welfare-lottery__prize__name {{ !lotteryDetail.thumbnail ? 'c-welfare-lottery__prize__name--no-img': '' }}">{{lotteryDetail.prizeName}}</view>
+    <view class="c-welfare-lottery__prize__more">
+      <view
+        wx:if="{{lotteryDetail.realPrice || lotteryDetail.price}}"
+        class="c-welfare-lottery__prize__price"
+      >
+        <text wx:if="{{lotteryDetail.realPrice}}" class="c-welfare-lottery__prize__price--real">¥{{lotteryDetail.realPrice}}</text>
+        <text wx:if="{{lotteryDetail.price}}" class="c-welfare-lottery__prize__price--old">¥{{lotteryDetail.price}}</text>
+      </view>
+
+      <view
+        wx:if="{{showPrizeCount || showViewerSize}}"
+        class="c-welfare-lottery__prize__number"
+      >
+        <view wx:if="{{showPrizeCount}}" class="c-welfare-lottery__prize__number__item c-welfare-lottery__prize__count">共<text class="c-welfare-lottery__prize__number-hightligth">{{lotteryDetail.amount}}</text>份</view>
+        <view wx:if="{{showViewerSize}}" class="c-welfare-lottery__prize__number__item c-welfare-lottery__prize__viewer-size"><text class="c-welfare-lottery__prize__number-hightligth">{{finishData.viewerSize}}</text>人参与</view>
+      </view>
+    </view>
+  </view>
+</view>

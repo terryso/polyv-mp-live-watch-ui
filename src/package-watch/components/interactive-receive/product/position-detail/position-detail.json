@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "product-item": "../components/product-item/product-item",
+    "rich-text-render": "../../../../../components/base/rich-text-render/rich-text-render",
+    "buy-button": "../components/buy-button/buy-button"
+  }
+}

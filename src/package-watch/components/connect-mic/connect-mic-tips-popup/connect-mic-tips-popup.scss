@@ -1,0 +1,36 @@
+.c-connect-mic-tips-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  @include popup-default-padding-bottom;
+}
+
+.c-connect-mic-tips-popup__icon {
+  width: 100px;
+  height: 100px;
+}
+.c-connect-mic-tips-popup__icon__inner {
+  font-size: 100px;
+  color: #aaa;
+}
+
+.c-connect-mic-tips-popup__title {
+  font-size: 16px;
+  line-height: 22px;
+  color: $--font-color-primary;
+}
+
+.c-connect-mic-tips-popup__desc {
+  padding: 0 20px;
+  margin-bottom: 36px;
+  font-size: 12px;
+  line-height: 17px;
+  color: $--font-color-primary;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.c-connect-mic-tips-popup__btn {
+  width: 184px;
+}

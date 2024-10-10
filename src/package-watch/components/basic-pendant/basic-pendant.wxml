@@ -1,0 +1,15 @@
+<view
+  class="c-basic-pendant"
+  bind:tap="onClickPendant"
+>
+  <view
+    class="c-basic-pendant__icon g-img-cover"
+    style="background-image: url({{ iconUrl }});"
+  >
+    <view wx:if="{{ tooltipVisible }}" class="c-basic-pendant__tooltip c-basic-pendant__tooltip--left">
+      <text>{{ tooltip }}</text>
+    </view>
+  </view>
+  <view wx:if="{{ countdownTime }}" class="c-basic-pendant__countdown">{{ countdownText }}</view>
+  <view wx:elif="{{ content }}" class="c-basic-pendant__content">{{ content }}</view>
+</view>

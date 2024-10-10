@@ -1,0 +1,14 @@
+.c-msg-container {
+  box-sizing: border-box;
+  display: inline-block;
+  padding: 6px 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #fff;
+  background-color: rgba(#000, 0.2);
+  border-radius: 16px;
+}
+
+.c-msg-container--over-length .c-msg-container__content {
+  @include multiline-text(4);
+}

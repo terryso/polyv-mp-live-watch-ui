@@ -1,0 +1,65 @@
+<!-- @file 商品库-大卡片弹窗 -->
+<view wx:if="{{ popperVisible }}">
+  <view class="plv-iar-product-overlay"></view>
+  <view
+    class="plv-iar-product-dialog"
+    style="background-image: url({{ modalBg }});"
+  >
+    <view class="plv-iar-product-dialog-title">商品推荐</view>
+    <view class="plv-iar-product-dialog-main">
+      <!-- 封面 -->
+      <view wx:if="{{good.cover}}" class="plv-iar-product-dialog-left">
+        <text class="plv-iar-product-number">{{ good.showId }}</text>
+        <image class="plv-iar-product-cover" src="{{good.cover}}" />
+      </view>
+      <!-- 商品详情 -->
+      <view class="plv-iar-product-dialog-right">
+        <view class="plv-iar-product-title plv-iar-product-truncate {{!labels.length || !good.productDesc ? 'plv-iar-product-twoline-truncate' : ''}}">
+          <text wx:if="{{!good.cover}}" class="plv-iar-product-title__number">{{ good.showId }}</text>
+          {{ good.name }}
+        </view>
+        <!-- 标签 -->
+        <view wx:if="{{labels.length}}" class="plv-iar-product-tag-wrap">
+          <view class="plv-iar-product-tag" wx:for="{{labels}}" wx:key="index">{{ item }}</view>
+        </view>
+        <!-- 描述 -->
+        <view wx:if="{{good.productDesc && !isJobType}}" class="plv-iar-product-description plv-iar-product-truncate">{{
+          good.productDesc }}</view>
+        <view class="plv-iar-product-price-box">
+          <!-- 普通商品 -->
+          <view wx:if="{{good.productType === 'normal'}}">
+            <text wx:if="{{good.realPrice}}" class="plv-iar-product-price-unit">￥</text>
+            <text class="plv-iar-product-price">{{ good.realPrice ||'免费' }}</text>
+            <text class="plv-iar-product-original-price">{{ oldPrice }}</text>
+          </view>
+          <view wx:if="{{good.productType === 'finance'}}">
+            <text class="plv-iar-product-price">{{ good.yield }}</text>
+          </view>
+          <view wx:if="{{isJobType}}">
+            <text class="plv-iar-product-price">{{ treatment }}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="plv-iar-product-action-group">
+      <button
+        wx:if="{{isJobType}}"
+        class="plv-iar-product-action plv-iar-product-action-desc"
+        bind:tap="openJobDetail"
+      >
+        职位详情
+      </button>
+      <buy-button good="{{good}}" style="width: 100%;">
+        <view class="plv-iar-product-action plv-iar-product-action-buy {{buttonDisabled ? 'plv-iar-product-action-buy--disabled' : ''}}">
+          {{ primaryBtnText }}
+        </view>
+      </buy-button>
+    </view>
+    <view
+      class="c-check-in__popper__close g-img-cover"
+      bind:tap="closeBigCard"
+    >
+      <mini-icon icon="close" icon-class="c-check-in__popper__close-icon" />
+    </view>
+  </view>
+</view>

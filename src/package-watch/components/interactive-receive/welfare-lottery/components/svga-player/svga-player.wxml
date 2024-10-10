@@ -1,0 +1,3 @@
+<view class="c-welfare-lottery__svga-player">
+  <canvas id="svgaCanvas" class="c-welfare-lottery__svga-player__canvas" type="2d"></canvas>
+</view>

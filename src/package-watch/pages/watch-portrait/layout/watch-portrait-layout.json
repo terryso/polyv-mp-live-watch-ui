@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "channel-info-capsule": "../components/channel-info-capsule/channel-info-capsule",
+    "chat-msg-list": "../components/chat/portrait-msg-list/portrait-msg-list",
+    "bottom-pendant": "../../../components/bottom-pendant/bottom-pendant",
+    "player-ui": "../components/player/player-ui/player-ui",
+    "interactive-entrance": "../../../components/interactive-receive/interactive-entrance/interactive-entrance",
+    "chat-room-pendant": "../components/chat/portrait-chat-room-pendant/portrait-chat-room-pendant"
+  }
+}

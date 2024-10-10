@@ -1,0 +1,36 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+  title="{{ popupTitle }}"
+>
+  <view class="c-auth-phone__main">
+    <form-wrap
+      form-data="{{ formData }}"
+      form-rules="{{ formRules }}"
+      submit-button-text="{{ $lang['auth.enter'] }}"
+      bind:submit-form="submitAuth"
+    >
+      <form-item
+        form-field="phone"
+      >
+        <form-input
+          value="{{ formData.phone }}"
+          placeholder="{{ inputPlaceholder }}"
+          form-field="formData.phone"
+          bind:model-value="setModelValue"
+        />
+      </form-item>
+
+      <form-item
+        wx:if="{{ protocolContent }}"
+        form-field="checkProtocol"
+      >
+        <form-protocol
+          value="{{ formData.checkProtocol }}"
+          form-field="formData.checkProtocol"
+          content="{{ protocolContent }}"
+          bind:model-value="setModelValue"
+        />
+      </form-item>
+    </form-wrap>
+  </view>
+</page-popup>

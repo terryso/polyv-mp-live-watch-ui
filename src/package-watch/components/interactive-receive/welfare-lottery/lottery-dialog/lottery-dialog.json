@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "lottery-task": "../lottery-task/lottery-task",
+    "lottery-animation": "../lottery-animation/lottery-animation",
+    "lottery-result": "../lottery-result/lottery-result",
+    "lottery-winners": "../lottery-winners/lottery-winners",
+    "lottery-record": "../lottery-record/lottery-record",
+    "lottery-receive": "../lottery-receive/lottery-receive"
+  }
+}

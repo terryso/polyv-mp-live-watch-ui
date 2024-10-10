@@ -1,0 +1,9 @@
+<view class="c-bottom-pendant">
+  <!-- 点赞 -->
+  <view
+    wx:if="{{ chatState.chatSetting.likeEnabled }}"
+    class="c-bottom-pendant__item"
+  >
+    <chat-like />
+  </view>
+</view>

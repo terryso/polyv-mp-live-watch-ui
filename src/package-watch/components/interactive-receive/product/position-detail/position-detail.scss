@@ -1,0 +1,39 @@
+.c-position-detail {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.c-position-detail__product-info {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  .c-product-item__real-price {
+    margin-top: auto;
+  }
+}
+
+.c-position-detail__title {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+  margin-bottom: 13px;
+}
+
+.c-position-detail .c-rich-text-render__content {
+  color: #333;
+}
+
+.c-position-detail__button {
+  margin-top: auto;
+  padding-top: 12px;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  @include iphone-x-pb(34px);
+}

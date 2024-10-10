@@ -1,0 +1,22 @@
+<page-meta page-style="{{ globalState.disabledPageScroll ? 'overflow: hidden;' : '' }}" />
+<wxs src="../../../utils/wxs/image.wxs" module="imageTools" />
+
+<!-- 非快照页 -->
+<block wx:if="{{ !systemState.isBrowseOnly && watchAppState.watchAppInited }}">
+  <view class="p-splash-normal">
+    <title-bar />
+
+    <view class="p-splash-normal__main">
+      <scroll-view scroll-y="{{ true }}" class="p-splash-normal__main__scroll">
+        <splash-content />
+      </scroll-view>
+    </view>
+
+    <splash-button />
+  </view>
+</block>
+
+<!-- 快照页 -->
+<browser-only />
+
+<global-page />

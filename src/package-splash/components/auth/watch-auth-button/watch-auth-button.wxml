@@ -1,0 +1,38 @@
+<!-- 单个授权按钮 -->
+<view class="c-auth-button">
+  <normal-button
+    text="{{ buttonText }}"
+    bind:tap="onClickAuthButton"
+  />
+
+  <!-- 无条件观看 -->
+  <auth-none
+    wx:if="{{ currentAuthType === AuthType.None }}"
+    class="c-auth-action"
+    auth-item="{{ authItem }}"
+  />
+  <!-- 白名单观看 -->
+  <auth-phone
+    wx:elif="{{ currentAuthType === AuthType.Phone }}"
+    class="c-auth-action"
+    auth-item="{{ authItem }}"
+  />
+  <!-- 验证码观看 -->
+  <auth-code
+    wx:elif="{{ currentAuthType === AuthType.Code }}"
+    class="c-auth-action"
+    auth-item="{{ authItem }}"
+  />
+  <!-- 登记观看 -->
+  <auth-info
+    wx:elif="{{ currentAuthType === AuthType.Info }}"
+    class="c-auth-action"
+    auth-item="{{ authItem }}"
+  />
+  <!-- 不支持 -->
+  <auth-not-support
+    wx:else
+    class="c-auth-action"
+    auth-item="{{ authItem }}"
+  />
+</view>

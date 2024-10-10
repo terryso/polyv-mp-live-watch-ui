@@ -1,0 +1,23 @@
+.c-wp-player-main, .c-wp-player-main__container {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.c-player-base {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.c-wp-player-main {
+  position: relative;
+}
+
+.c-wp-player-main--none-live {
+  .c-wp-player-main__container {
+    opacity: 0;
+  }
+}

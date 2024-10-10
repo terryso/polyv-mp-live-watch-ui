@@ -1,0 +1,26 @@
+<view class="c-form-phone-input">
+  <basic-input
+    value="{{ value }}"
+    native-type="text"
+    placeholder="{{ placeholder }}"
+    clearabled="{{ clearabled }}"
+    disbaled="{{ disabled }}"
+    is-error="{{ isError }}"
+    theme="{{ theme }}"
+    size="{{ size }}"
+    bind:change="onInputChange"
+    bind:focus-input="onFocusInput"
+    bind:blur-input="onBlurInput"
+  >
+    <view
+      slot="content-left"
+      class="c-form-phone-input__area-code"
+    >
+      <text bind:tap="onClickAreaCode">{{ areaCode }}</text>
+      <mini-icon icon="arrow-down" icon-class="c-form-phone-input__area-code__icon" />
+    </view>
+  </basic-input>
+</view>
+
+<!-- 区号选择 -->
+<phone-code class="c-form-phone-input__code" bind:select-code="onSelectCode" />

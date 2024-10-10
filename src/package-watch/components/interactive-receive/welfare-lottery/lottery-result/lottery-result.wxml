@@ -1,0 +1,54 @@
+<page-container
+  wx:if="{{resultVisible}}"
+  show="{{resultVisible}}"
+  custom-style="background: none;"
+  bind:afterleave="onAfterLeave"
+>
+  <view class="c-welfare-lottery__result">
+    <view class="c-welfare-lottery__result__header">
+      <view class="c-welfare-lottery__result__record" bind:tap="openRecord">中奖记录</view>
+      <text>抽奖结果</text>
+      <view class="c-welfare-lottery__result__close" bind:tap="closeLotteryResult"></view>
+    </view>
+
+    <view class="c-welfare-lottery__result__body">
+      <block wx:if="{{isWinner}}">
+        <view class="c-welfare-lottery__result__title {{ !lotteryDetail.thumbnail ? 'c-welfare-lottery__result__title--no-img' : ''}}">恭喜您中奖啦</view>
+        <image
+          wx:if="{{lotteryDetail.thumbnail}}"
+          class="c-welfare-lottery__result__thumbnail"
+          src="{{lotteryDetail.thumbnail}}"
+        />
+        <view class="c-welfare-lottery__result__name {{ !lotteryDetail.thumbnail ? 'c-welfare-lottery__result__name--no-img' : ''}}">{{lotteryDetail.prizeName}}</view>
+        <view class="c-welfare-lottery__result__code">兑换码：{{lotteryPrize.winnerCode}}</view>
+      </block>
+      <block wx:else>
+        <view class="c-welfare-lottery__result__title">很遗憾，没有中奖</view>
+        <view class="c-welfare-lottery__result__tips">继续观看直播，赢取更多福利吧~</view>
+        <view class="c-welfare-lottery__result__icon"></view>
+      </block>
+
+      <view class="c-welfare-lottery__result__count" bind:tap="openWinners">
+        <text wx:if="{{showViewerSize}}">{{viewerSize}}人参与，</text>
+        <text>{{winnerCount}}中奖 ></text>
+      </view>
+
+      <view class="c-welfare-lottery__result__button">
+        <block wx:if="{{isWinner}}">
+          <lottery-button
+            type="deep"
+            text="领取奖品"
+            bind:tap="openReceive"
+          />
+        </block>
+        <block wx:else>
+          <lottery-button
+            type="deep"
+            text="我知道了"
+            bind:tap="closeLotteryResult"
+          />
+        </block>
+      </view>
+    </view>
+  </view>
+</page-container>

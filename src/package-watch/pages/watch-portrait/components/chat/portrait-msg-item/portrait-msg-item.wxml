@@ -1,0 +1,17 @@
+<view
+  wx:if="{{ msgVisible }}"
+  class="c-portrait-msg-item c-portrait-msg-item--{{ chatMsg.msgSource }}"
+>
+  <view class="c-portrait-chat-msg-item__content">
+    <!-- 发言消息 -->
+    <portrait-speak-msg
+      wx:if="{{ chatMsg.msgSource === ChatMsgSource.Speak }}"
+      chatMsg="{{ chatMsg }}"
+    />
+    <!-- 图片消息 -->
+    <portrait-image-msg
+      wx:if="{{ chatMsg.msgSource === ChatMsgSource.Image }}"
+      chatMsg="{{ chatMsg }}"
+    />
+  </view>
+</view>

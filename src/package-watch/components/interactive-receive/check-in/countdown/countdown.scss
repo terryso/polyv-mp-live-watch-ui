@@ -1,0 +1,19 @@
+.c-check-in__countdown__item {
+  width: 16px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 2px;
+  background: #FFC39E;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  color: #812C15;
+  margin-right: 2px;
+  box-sizing: border-box;
+  display: inline-block;
+  font-family: 'DIN Bold';
+}
+
+.c-check-in__countdown__item:first-child {
+  margin-left: 2px;
+}

@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "popup-body": "../components/popup-body/popup-body",
+    "lottery-button": "../components/lottery-button/lottery-button"
+  }
+}

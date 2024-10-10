@@ -1,0 +1,59 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+  show-header="{{ false }}"
+  fill-body-section="{{ true }}"
+  closable="{{ false }}"
+  background="#fff"
+>
+  <view class="c-product-list">
+    <view class="c-product-list__search">
+      <form-input
+        model:value="{{ keyword }}"
+        placeholder="输入商品名称搜索"
+        theme="grey"
+        size="small"
+        prefix-icon="search"
+        bind:change="onKeywordChange"
+      />
+    </view>
+
+    <view
+      wx:if="{{ !isKeywordSearch && products.length }}"
+      class="c-product-list__total"
+    >
+      <mini-icon icon="product" icon-class="c-product-list__total__icon" />
+      <text>数量：</text>
+      <text class="c-product-list__total__count">{{ total }}</text>
+    </view>
+
+    <view class="c-product-list__scroll">
+      <scroll-view
+        wx:if="{{ products.length }}"
+        class="c-product-list__scroll-view"
+        scroll-y="{{ true }}"
+        bounces="{{ false }}"
+        scroll-top="{{ scrollTop }}"
+        bindscrolltolower="onScrolltolower"
+      >
+        <view class="c-product-list__product-list">
+          <view
+            class="c-product-list__product-item"
+            wx:for="{{ products }}"
+            wx:for-item="product"
+            wx:key="productId"
+          >
+            <product-item
+              number="{{ product.showId }}"
+              good="{{ product }}"
+            />
+          </view>
+        </view>
+      </scroll-view>
+
+      <product-empty
+        wx:elif="{{ isFirstLoadDone && products.length === 0 }}"
+        is-keyword-search="{{ isKeywordSearch }}"
+      />
+    </view>
+  </view>
+</page-popup>

@@ -1,0 +1,34 @@
+.c-welfare-lottery__git-box {
+  height: 460px;
+  background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/gift-box-bg.png'));
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding-top: 100px;
+  box-sizing: border-box;
+}
+
+.c-welfare-lottery__git-box__header {
+  position: absolute;
+  top: 68px;
+  left: 0;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.c-welfare-lottery__git-box__header__close {
+  width: 16px;
+  height: 16px;
+  background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/icon-close.png'));
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-left: auto;
+}
+
+.c-welfare-lottery__git-box__body {
+  padding: 20px 16px;
+}

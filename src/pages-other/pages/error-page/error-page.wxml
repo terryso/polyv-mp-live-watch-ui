@@ -1,0 +1,28 @@
+<wxs src="../../../utils/wxs/image.wxs" module="imageTools" />
+<view class="p-error-page">
+  <view class="p-error-page__title">{{ tipsTitle }}</view>
+  <view class="p-error-page__desc">{{ tipsDesc }}</view>
+
+  <view wx:if="{{ channelData }}" class="p-error-page__channel-info">
+    <!-- 频道图标 -->
+    <image
+      class="p-error-page__channel-info__cover__img"
+      mode="aspectFill"
+      src="{{ imageTools.resizeOSSImg(channelData.coverImg, 80, 80) }}"
+    />
+    <view class="p-error-page__channel-info__title">{{channelData.title}}</view>
+    <view class="p-error-page__channel-info__publisher g-singleline">
+      <mini-icon icon="people" class="p-error-page__channel-info__publisher__icon" />
+      <text>{{ channelData.publisher }}</text>
+    </view>
+  </view>
+
+  <view class="p-error-page__button">
+    <normal-button
+      text="重新登陆"
+      bind:tap="onClickRelogin"
+    />
+  </view>
+</view>
+
+<global-page />

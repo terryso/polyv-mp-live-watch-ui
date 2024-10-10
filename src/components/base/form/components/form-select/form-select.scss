@@ -1,0 +1,38 @@
+.c-form-select-popup {
+  @include popup-default-padding;
+  @include popup-default-padding-bottom(54px);
+}
+
+.c-form-select-popup__option + .c-form-select-popup__option {
+  margin-top: 16px;
+}
+
+.c-form-select-popup__option--selected {
+  color: $--color-primary !important;
+}
+
+.c-form-select-popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.c-form-select-popup__header__text {
+  flex: 1;
+  padding: 0 8px;
+}
+
+.c-form-select-popup__header__cancel,
+.c-form-select-popup__header__confirm {
+  font-size: 14px;
+  font-weight: initial;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.c-form-select-popup__header__cancel {
+  color: rgba($--font-color-primary, 0.6);
+}
+.c-form-select-popup__header__confirm {
+  color: $--color-primary;
+}

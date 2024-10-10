@@ -1,0 +1,20 @@
+<view class="c-form-image-verify-code">
+  <basic-input
+    value="{{ value }}"
+    native-type="text"
+    placeholder="{{ $lang['form.placeholder.imageVerify'] }}"
+    clearabled="{{ clearabled }}"
+    disabled="{{ disabled }}"
+    theme="{{ theme }}"
+    size="{{ size }}"
+    bind:change="onInputChange"
+  >
+    <image
+      class="c-form-image-verify-code__image"
+      slot="content-right"
+      wx:if="{{ imageUrl }}"
+      src="{{ imageUrl }}"
+      bind:tap="refreshImageId"
+    />
+  </basic-input>
+</view>

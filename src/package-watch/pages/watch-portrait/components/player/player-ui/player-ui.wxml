@@ -1,0 +1,30 @@
+<wxs module="skin" src="./skin.wxs"></wxs>
+<view class="c-wp-player-ui">
+  <view class="c-wp-player-ui-box">
+    <view class="c-wp-player-ui__state__btn {{ playerState.isPlayStarted ? 'c-wp-pause__btn' : '' }}" bind:tap="changePlayStatus">
+      <view class="{{ playerState.isPlayStarted ? 'c-wp-player-ui__pauseState' : 'c-wp-player-ui__playState' }}"></view>
+    </view>
+    <view class="c-wp-player-ui__progress">
+      <view class="c-wp-player-ui__progress__item c-wp-player-ui__progress__bar"></view>
+      <view class="c-wp-player-ui__progress__item c-wp-player-ui__progress__bar__current" style="width:{{ currentTimePrecent }}%"></view>
+      <view class="c-wp-player-ui__progress__item c-wp-player-ui__progress__bar__current__dot" style="left:{{ currentTimePrecent }}%">
+        <view class="c-wp-player-ui__progress__bar__current__dot-box"></view>
+      </view>
+      <view
+          class="c-wp-player-ui__progress__item c-wp-player-ui__progress__mask"
+          data-width="{{ progressWidth }}"
+          data-current="{{ currentTimePrecent }}"
+          catch:touchstart="{{ skin.touchstart }}"
+          catch:touchmove="{{ skin.touchmove }}"
+          catch:touchend="{{ skin.touchend }}"
+      ></view>
+    </view>
+    <view class="c-wp-player-ui__time c-wp-player-ui__time__block--{{ timeBlockType }}">
+      <view class="c-wp-player-ui__time__item c-wp-player-ui__time__current">{{ currentTime }}</view>
+      <view class="c-wp-player-ui__time__item c-wp-player-ui__time__slash">/</view>
+      <view class="c-wp-player-ui__time__item c-wp-player-ui__time__duration">
+        {{ durationTxt }}
+      </view>
+    </view>
+  </view>
+</view>

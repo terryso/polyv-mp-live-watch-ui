@@ -1,0 +1,2 @@
+<web-view wx:if="{{ webviewUrl }}" src="{{ webviewUrl }}" />
+<global-page />

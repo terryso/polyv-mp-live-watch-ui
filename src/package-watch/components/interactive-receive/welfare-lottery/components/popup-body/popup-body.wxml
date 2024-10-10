@@ -1,0 +1,8 @@
+<view class="c-welfare-lottery__popup-body">
+  <view class="c-welfare-lottery__popup-body__header">
+    <view wx:if="{{showBack}}" class="c-welfare-lottery__popup-body__back" bind:tap="onClickBack"></view>
+    <text>{{title}}</text>
+    <view class="c-welfare-lottery__popup-body__close" bind:tap="onClickClose"></view>
+  </view>
+  <slot></slot>
+</view>

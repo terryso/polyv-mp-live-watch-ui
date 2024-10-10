@@ -1,0 +1,27 @@
+var rpxRatio = RPX_RATIO;
+
+function computedRpx(px) {
+  var rpxNum = rpxRatio * px;
+  return rpxNum;
+}
+
+function getRpx(px) {
+  var res = computedRpx(px) + 'rpx';
+  return res;
+}
+
+function convertRpxs(pxStr) {
+  var arr = pxStr.split(' ');
+  var rpxs = arr.map(function (str) {
+    var px = str.replace('px', '');
+    px = Number(px);
+    return computedRpx(px) + 'rpx';
+  });
+  return rpxs.join(' ');
+}
+
+module.exports = {
+  getRpx: getRpx,
+  computedRpx: computedRpx,
+  convertRpxs: convertRpxs,
+};

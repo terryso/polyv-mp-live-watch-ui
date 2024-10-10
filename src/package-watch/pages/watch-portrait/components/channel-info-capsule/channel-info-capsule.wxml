@@ -1,0 +1,26 @@
+<wxs src="../../../../../utils/wxs/image.wxs" module="imageTools" />
+
+<view class="c-channel-info-capsule">
+  <!-- 频道图标 -->
+  <view class="c-channel-info-capsule__cover">
+    <image
+      class="c-channel-info-capsule__cover__img"
+      src="{{ imageTools.resizeOSSImg(themeState.channelCoverImg, 80, 80) }}"
+    />
+  </view>
+
+  <!-- 频道信息 -->
+  <view class="c-channel-info-capsule__info">
+    <!-- 主持人 -->
+    <view class="c-channel-info-capsule__info__publisher g-singleline">
+      <text>{{ channelInfoState.channelPublisher }}</text>
+    </view>
+    <!-- 在线人数 or 页面浏览数 -->
+    <view
+      wx:if="{{ countText }}"
+      class="c-channel-info-capsule__info__count"
+    >
+      <text>{{ countText }}</text>
+    </view>
+  </view>
+</view>

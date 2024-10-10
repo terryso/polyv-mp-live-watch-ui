@@ -1,0 +1,20 @@
+<wxs src="../../../../utils/wxs/utils.wxs" module="utils"></wxs>
+<view class="c-chat-like">
+  <!-- 气泡动画 -->
+  <view
+    class="c-chat-like__animation {{ appearMode === 'bottom-right' ? 'c-chat-like__animation--br' : '' }}"
+  >
+    <like-animation
+      wx:if="{{ appearMode }}"
+      class="c-chat-like__animation__comp"
+      icons="{{ likeIcons }}"
+      appear-mode="{{ appearMode }}"
+    />
+  </view>
+  <!-- 点赞数 -->
+  <view class="c-chat-like__count">{{ utils.shortNumber(chatState.realtimeLikes) }}</view>
+  <!-- 点赞按钮 -->
+  <view class="c-chat-like__button" bind:tap="onClickLike">
+    <image class="c-chat-like__button__image" src="./imgs/like.png" />
+  </view>
+</view>

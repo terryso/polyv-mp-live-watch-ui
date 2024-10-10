@@ -1,0 +1,16 @@
+/**
+ * 通过索引生成表单字段
+ * @param index 索引，从 0 开始
+ */
+function generateFormField(index, setPrefix) {
+  var fieldPrefix = 'propValue';
+  var field = fieldPrefix + (index + 1);
+  if (setPrefix) {
+    return 'formData.' + field;
+  }
+  return field;
+}
+
+module.exports = {
+  generateFormField: generateFormField,
+};

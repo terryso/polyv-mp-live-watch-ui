@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "portrait-speak-msg": "./portrait-speak-msg/portrait-speak-msg",
+    "portrait-image-msg": "./portrait-image-msg/portrait-image-msg"
+  }
+}

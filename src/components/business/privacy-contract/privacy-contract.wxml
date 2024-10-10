@@ -1,0 +1,35 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+  close-on-click-mask="{{ false }}"
+  title="{{ $lang['privacy.title'] }}"
+>
+  <view class="c-privacy-contract">
+    <view class="c-privacy-contract__content">
+      <text>{{ $lang['privacy.content1'] }}</text>
+      <text class="c-privacy-contract__link" bind:tap="openPrivacyContract">{{ $lang['privacy.content2'] }}</text>
+    </view>
+
+    <view class="c-privacy-contract__desc">{{ $lang['privacy.desc'] }}</view>
+
+    <view class="c-privacy-contract__button">
+      <view class="c-privacy-contract__button__item">
+        <normal-button
+          text="{{ $lang['base.disagree'] }}"
+          type="info"
+          bind:tap="closePopup"
+        />
+      </view>
+
+      <view class="c-privacy-contract__button__item">
+        <normal-button
+          text="{{ $lang['base.agree'] }}"
+        />
+        <button
+          class="c-privacy-contract__button__item__inner"
+          open-type="agreePrivacyAuthorization"
+          bindagreeprivacyauthorization="onClickAgree"
+        >{{ $lang['base.agree'] }}</button>
+      </view>
+    </view>
+  </view>
+</page-popup>

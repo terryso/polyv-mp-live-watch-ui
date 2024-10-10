@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "lottery-countdown": "../lottery-countdown/lottery-countdown",
+    "lottery-prize": "../lottery-prize/lottery-prize",
+    "lottery-button": "../../../components/lottery-button/lottery-button"
+  }
+}

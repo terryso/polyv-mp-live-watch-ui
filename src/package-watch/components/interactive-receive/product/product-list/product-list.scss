@@ -1,0 +1,49 @@
+.c-product-list {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.c-product-list__search {
+  padding: 12px 12px 0 12px;
+  margin-bottom: 12px;
+}
+
+.c-product-list__total {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: rgba(#000, 0.8);
+  line-height: 16px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.c-product-list__total__icon {
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.c-product-list__total__count {
+  margin-left: 4px;
+  color: #FF6363;
+}
+
+.c-product-list__scroll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.c-product-list__scroll-view {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.c-product-list__product-list {
+  display: block;
+  @include iphone-x-pb(34px);
+}
+
+.c-product-list__product-item {
+  padding: 12px;
+}

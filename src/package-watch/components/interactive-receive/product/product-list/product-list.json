@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "product-item": "../components/product-item/product-item",
+    "product-empty": "../components/product-empty/product-empty"
+  }
+}

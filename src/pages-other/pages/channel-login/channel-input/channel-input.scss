@@ -1,0 +1,86 @@
+$--channel-input-height: 44px;
+
+.c-cl-input {
+  position: relative;
+  font-size: 14px;
+}
+
+.c-cl-input__tips {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(#fff, 0.4);
+}
+
+.c-cl-input-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.c-cl-input-content__input {
+  flex: 1;
+  height: $--channel-input-height;
+  font-size: 20px;
+  color: #fff;
+}
+.c-cl-input-content__input__placeholder {
+  font-size: 14px;
+  color: rgba(#fff, 0.4);
+}
+
+.c-cl-input-content__icon {
+  display: flex;
+  align-items: center;
+  height: $--channel-input-height;
+  padding: 0 8px;
+  font-size: 18px;
+  line-height: 1;
+  color: rgba(#fff, 0.6);
+  transition: 0.3s;
+
+  &.c-cl-input-content__icon--active {
+    transform: rotateZ(180deg);
+  }
+}
+
+.c-cl-input-content__icon__close {
+  font-size: 20px;
+}
+.c-cl-input-content__icon__arrow {
+  font-size: 22px;
+}
+
+.c-cl-input-content__icon--clear + .c-cl-input-content__icon--select {
+  margin-left: -6px;
+}
+
+// 下拉选择面板
+.c-cl-input__select {
+  position: absolute;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  color: #fff;
+  background: #1B202D;
+  border-bottom-right-radius: 20px;
+  border-bottom-left-radius: 20px;
+  max-height: 245px;
+  overflow-y: auto;
+}
+
+.c-cl-input__select__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  &:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+  }
+}
+
+.c-cl-input-select__icon {
+  position: relative;
+}

@@ -1,0 +1,38 @@
+.c-welfare-lottery__button {
+  text-align: center;
+}
+
+.c-welfare-lottery__button--size-large {
+  width: 100%;
+  height: 48px;
+  line-height: 48px;
+  font-size: 16px;
+  border-radius: 25px;
+}
+
+.c-welfare-lottery__button--size-small {
+  width: 100%;
+  height: 32px;
+  line-height: 32px;
+  font-size: 14px;
+  border-radius: 32px;
+}
+
+.c-welfare-lottery__button--type-normal {
+  color: #FE3F52;
+  background-image: linear-gradient(90deg, #FFF0E5 0%, #FFBE9F 100%);
+  box-shadow: inset 2px 1px 5px 0 rgba(255, 255, 255, .7);
+}
+
+.c-welfare-lottery__button--type-deep {
+  color: #fff;
+  background-image: linear-gradient(135deg, #FE9668 0%, #FE3F52 46%, #FF5691 100%);
+  box-shadow: none;
+}
+
+.c-welfare-lottery__button--type-border {
+  color: #FE3F52;
+  background-image: none;
+  box-shadow: none;
+  border: 1px solid #FE3F52;
+}

@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "push-card": "../interactive-receive/push-card/push-card",
+    "welfare-lottery-pendant": "../interactive-receive/welfare-lottery/lottery-pendant/lottery-pendant",
+    "chat-like": "../chat/chat-like/chat-like",
+    "small-card-bubble": "../interactive-receive/product/components/small-card/small-card"
+  }
+}

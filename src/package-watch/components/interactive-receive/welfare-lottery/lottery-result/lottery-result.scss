@@ -1,0 +1,126 @@
+.c-welfare-lottery__result {
+  background-image: linear-gradient(135deg, #FFF8EB 0%, #FFEBEB 100%);
+  border-radius: 8px 8px 0 0;
+}
+
+.c-welfare-lottery__result__header {
+  height: 48px;
+  line-height: 48px;
+  font-size: 18px;
+  color: #333;
+  text-align: center;
+  position: relative;
+}
+
+.c-welfare-lottery__result__record {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  color: #666;
+  font-size: 14px;
+}
+
+.c-welfare-lottery__result__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/icon-close-2.png'));
+  background-size: 100% 100%;
+}
+
+.c-welfare-lottery__result__body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.c-welfare-lottery__result__title {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 30px;
+  color: #FE9067;
+  margin-bottom: 8px;
+}
+
+.c-welfare-lottery__result__title--no-img {
+  font-size: 16px;
+  color: #333;
+  font-weight: initial;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+
+  &::before,
+  &::after {
+    content: '';
+    width: 26px;
+    height: 26px;
+    margin-left: 6px;
+    margin-right: 6px;
+    background-size: 100%;
+    background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/emoji-guzhang.png'));
+  }
+
+  &::after {
+    transform: rotateY(180deg);
+  }
+}
+
+.c-welfare-lottery__result__thumbnail {
+  width: 114px;
+  height: 114px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.c-welfare-lottery__result__name {
+  font-size: 16px;
+  line-height: 22px;
+  color: #333;
+  margin-bottom: 4px;
+}
+.c-welfare-lottery__result__name--no-img {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #FE9067;
+}
+
+.c-welfare-lottery__result__tips {
+  font-size: 12px;
+  color: #666;
+  line-height: 17px;
+  margin-bottom: 20px;
+}
+
+.c-welfare-lottery__result__icon {
+  width: 140px;
+  height: 140px;
+  background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/not-winner.png'));
+  background-size: 100% 100%;
+  margin-bottom: 24px;
+}
+
+.c-welfare-lottery__result__code {
+  font-size: 12px;
+  color: #757575;
+  line-height: 17px;
+  margin-bottom: 24px;
+}
+
+.c-welfare-lottery__result__count {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.c-welfare-lottery__result__button {
+  width: 100%;
+}

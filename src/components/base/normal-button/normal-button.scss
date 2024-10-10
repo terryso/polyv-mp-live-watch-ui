@@ -1,0 +1,104 @@
+.c-normal-button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 100%;
+  padding: 0 16px;
+  overflow: hidden;
+  font-weight: normal;
+  line-height: 1;
+  border: none;
+  outline: 0;
+  transition: all 0.15s ease-in;
+}
+
+// 类型
+.c-normal-button--primary {
+  color: $--color-white;
+  background-color: $--color-primary;
+
+  &.is-disabled {
+    opacity: 0.6;
+  }
+}
+
+.c-normal-button--info {
+  color: $--font-color-primary;
+  background-color: $--color-white;
+  border: 1px solid #b0bec5;
+
+  &.is-disabled {
+    color: $--font-color-disabled;
+    background-color: $--bg-color-disabled;
+  }
+}
+
+.c-normal-button--cancel {
+  color: $--font-color-primary;
+  background-color: $--color-white;
+  border: 1px solid #D8D8D8;
+
+  // &.is-disabled {
+  //   color: $--font-color-disabled;
+  //   background-color: $--bg-color-disabled;
+  // }
+}
+
+.c-normal-button--portrait {
+  color: $--color-white;
+  background-color: $--color-primary-portrait;
+
+  &.is-disabled {
+    color: $--color-white;
+    background-color: $--bg-color-portrait-disabled;
+  }
+}
+
+.c-normal-button--aggravate {
+  color: $--color-white;
+  background-color: #FF6363;
+
+  // &.is-disabled {
+  //   color: $--color-white;
+  //   background-color: $--bg-color-portrait-disabled;
+  // }
+}
+
+// 尺寸
+.c-normal-button--medium {
+  height: 48px;
+  font-size: 16px;
+  border-radius: 24px;
+
+  .c-normal-button__icon {
+    font-size: 16px;
+  }
+}
+
+.c-normal-button--default {
+  height: 40px;
+  font-size: 16px;
+  border-radius: 20px;
+}
+
+.c-normal-button--small {
+  height: 32px;
+  font-size: 14px;
+  border-radius: 16px;
+}
+
+.c-normal-button--mini {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 14px;
+  border-radius: 14px;
+}
+
+.c-normal-button--x-mini {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+  border-radius: 12px;
+}

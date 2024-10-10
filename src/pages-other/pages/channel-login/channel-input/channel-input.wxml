@@ -1,0 +1,62 @@
+<view class="c-cl-input">
+  <view
+    wx:if="{{ channelId }}"
+    class="c-cl-input__tips"
+  >
+    <text>{{ $lang['login.channelId'] }}</text>
+  </view>
+
+  <!-- 频道输入框 -->
+  <view class="c-cl-input-content">
+    <input
+      class="c-cl-input-content__input"
+      type="number"
+      value="{{ channelId }}"
+      placeholder="{{ $lang['login.input.inputTips'] }}"
+      placeholder-class="c-cl-input-content__input__placeholder"
+      bind:input="onInputChange"
+      bind:focus="onInputFocus"
+    />
+    <!-- 清空 -->
+    <view
+      wx:if="{{ channelId }}"
+      class="c-cl-input-content__icon c-cl-input-content__icon--clear"
+      bindtap="clearInput"
+    >
+      <mini-icon icon="close" icon-class="c-cl-input-content__icon__close"></mini-icon>
+    </view>
+    <!-- 下拉 -->
+    <view
+      wx:if="{{ isShowSelectIcon }}"
+      class="c-cl-input-content__icon c-cl-input-content__icon--select {{ isShowSelect ? 'c-cl-input-content__icon--active' : '' }}"
+      bind:tap="toggleSelectVisible"
+    >
+      <mini-icon icon="arrow-down" icon-class="c-cl-input-content__icon__arrow"></mini-icon>
+    </view>
+  </view>
+
+  <!-- 历史频道列表 -->
+  <view wx-if="{{ isShowSelect }}" class="c-cl-input__select">
+    <view
+      wx:for="{{ loginState.historyList }}"
+      wx:for-item="id"
+      wx:for-index="index"
+      wx:key="index"
+      class="c-cl-input__select__item"
+      bind:tap="onClickChannelItem"
+      data-id="{{ id }}"
+    >
+      <text>{{ id }}</text>
+      <view
+        class="c-cl-input-select__icon"
+        data-id="{{ id }}"
+        catchtap="onClickDelete"
+      >
+        <mini-icon
+          icon="close"
+          class="c-cl-input-icon"
+        ></mini-icon>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "normal-status-tag": "../status-tag/normal-status-tag/normal-status-tag"
+  }
+}

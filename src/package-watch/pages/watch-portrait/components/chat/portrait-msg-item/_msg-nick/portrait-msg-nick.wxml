@@ -1,0 +1,4 @@
+<text
+  class="c-wp-msg-item__nick {{ isSpecial ? 'c-wp-msg-item__nick--special' : '' }}"
+  style="background-image: {{ textBgColor }}"
+>{{ nickname }}：</text>

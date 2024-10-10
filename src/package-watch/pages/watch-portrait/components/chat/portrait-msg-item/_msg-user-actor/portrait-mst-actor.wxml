@@ -1,0 +1,5 @@
+<view
+  wx:if="{{ actor }}"
+  class="c-wp-msg-item__actor"
+  style="background-image: {{ actorColor }}"
+>{{ actor }}</view>

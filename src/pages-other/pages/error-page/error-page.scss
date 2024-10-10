@@ -1,0 +1,72 @@
+/* pages/error-page/error-page.wxss */
+page {
+  height: 100%;
+  overflow: hidden;
+  background-image: url($--asset-page-bg-image);
+  background-repeat: no-repeat;
+}
+
+.p-error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.p-error-page__title {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25px;
+  color: $--color-white;
+}
+.p-error-page__desc {
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: $--color-white;
+  opacity: 0.6;
+}
+
+.p-error-page__channel-info {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 295px;
+  padding: 40px 20px;
+  margin: 20px 0 40px;
+  color: $--color-white;
+  background-color: rgba($--color-white, .08);
+  border-radius: 16px;
+}
+
+.p-error-page__channel-info__cover__img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 16px;
+}
+
+.p-error-page__channel-info__title {
+  margin-bottom: 6px;
+  font-size: 16px;
+  line-height: 22px;
+  color: $--color-white;
+}
+
+.p-error-page__channel-info__publisher {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 17px;
+  opacity: .6;
+}
+.p-error-page__channel-info__publisher__icon {
+  display: flex;
+  margin-right: 4px;
+}
+
+.p-error-page__button {
+  width: 295px;
+}

@@ -1,0 +1,4 @@
+<image
+  src="{{ avatarUrl }}"
+  class="c-wp-msg-item__avatar"
+/>

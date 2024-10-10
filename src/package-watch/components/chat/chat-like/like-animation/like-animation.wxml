@@ -1,0 +1,10 @@
+<view
+  class="c-like-animation"
+  style="width: {{ width }}px;height: {{ height }}px;"
+>
+  <canvas
+    type="2d"
+    id="canvas"
+    class="c-like-animation__canvas"
+  ></canvas>
+</view>

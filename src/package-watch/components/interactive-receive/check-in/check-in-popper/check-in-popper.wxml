@@ -1,0 +1,48 @@
+<!-- @file 签到 - 签到弹窗 -->
+<view
+  wx:if="{{ popperVisible }}"
+  class="c-check-in__popper"
+>
+  <view
+    class="c-check-in__popper__body"
+  >
+    <!-- 主体 -->
+    <view
+      class="c-check-in__popper__content {{bgClass}}"
+    >
+      <image class="c-check-in__popper__icon-star" src="../imgs/icon-star.png" />
+
+      <image wx:if="{{checkInSuccess}}" class="c-check-in__popper__title c-check-in__popper__title--checked" src="../imgs/checkin-success.png" />
+      <image wx:else class="c-check-in__popper__title" src="../imgs/checkin.png" />
+
+      <view class="c-check-in__popper__subtitle">{{ tips }}</view>
+
+      <view wx:if="{{!checkInSuccess}}" class="c-check-in__popper__description">
+        <text>{{ $lang['interact.checkIn.leftTime'] }}</text>
+        <countdown seconds="{{seconds}}" />
+        <text>{{ $lang['interact.checkIn.seconds'] }}</text>
+      </view>
+
+      <view
+        wx:if="{{ !checkInSuccess }}"
+        class="c-check-in__popper__btn"
+        bind:tap="checkIn"
+      >
+        <text>{{ $lang['interact.checkIn.signInNow'] }}</text>
+      </view>
+
+      <view wx:else class="c-check-in__popper__btn-view" bind:tap="showCheckList">
+        <text class="c-check-in__popper__view-text">{{ $lang['interact.checkIn.viewRecord'] }}</text>
+        <mini-icon icon="arrow-right" icon-class="c-check-in__popper__right-arrow__icon" />
+      </view>
+    </view>
+
+    <!-- 关闭按钮 -->
+    <view
+      class="c-check-in__popper__close g-img-cover"
+      bind:tap="closePopper"
+    >
+      <mini-icon icon="close" icon-class="c-check-in__popper__close-icon" />
+    </view>
+  </view>
+</view>

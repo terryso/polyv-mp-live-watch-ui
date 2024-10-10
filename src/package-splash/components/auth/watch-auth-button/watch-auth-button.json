@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "auth-none": "../auth-none/auth-none",
+    "auth-phone": "../auth-phone/auth-phone",
+    "auth-code": "../auth-code/auth-code",
+    "auth-info": "../auth-info//auth-info",
+    "auth-not-support": "../auth-not-support/auth-not-support"
+  }
+}

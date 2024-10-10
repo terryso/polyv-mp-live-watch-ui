@@ -1,0 +1,16 @@
+<view class="c-form-input">
+  <basic-input
+    value="{{ value }}"
+    native-type="text"
+    placeholder="{{ placeholder }}"
+    clearabled="{{ clearabled }}"
+    disabled="{{ disabled }}"
+    theme="{{ theme }}"
+    size="{{ size }}"
+    prefix-icon="{{ prefixIcon }}"
+    is-error="{{ isError }}"
+    bind:change="onInputChange"
+    bind:focus-input="onFocusInput"
+    bind:blur-input="onBlurInput"
+  />
+</view>

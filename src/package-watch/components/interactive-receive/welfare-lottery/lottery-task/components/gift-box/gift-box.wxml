@@ -1,0 +1,11 @@
+<view class="c-welfare-lottery__git-box">
+  <view class="c-welfare-lottery__git-box__header">
+    <view class="c-welfare-lottery__git-box__header__left">
+      <text bind:tap="openLotteryRecord">中奖记录</text>
+    </view>
+    <view class="c-welfare-lottery__git-box__header__close" bind:tap="onClickClose"></view>
+  </view>
+  <view class="c-welfare-lottery__git-box__body">
+    <slot></slot>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+<view class="c-welfare-lottery__countdown">
+  <block wx:if="{{!hideZeroHour || hours}}">
+    <view class="c-welfare-lottery__countdown-item">{{hoursText}}</view>
+    <view class="c-welfare-lottery__countdown-colon">:</view>
+  </block>
+  <view class="c-welfare-lottery__countdown-item">{{minutesText}}</view>
+  <view class="c-welfare-lottery__countdown-colon">:</view>
+  <view class="c-welfare-lottery__countdown-item">{{secondsText}}</view>
+</view>

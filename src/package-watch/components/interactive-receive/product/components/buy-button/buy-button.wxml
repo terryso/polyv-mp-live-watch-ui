@@ -1,0 +1,3 @@
+<view class="c-product-buy-button" bind:tap="handleClick">
+  <slot></slot>
+</view>

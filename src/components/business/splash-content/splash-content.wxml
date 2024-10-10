@@ -1,0 +1,24 @@
+<wxs src="../../../utils/wxs/image.wxs" module="imageTools" />
+
+<view class="c-splash-content">
+  <view class="c-splash-content__header">
+    <view class="c-splash-content__header__content">
+      <view
+        class="c-splash-content__header__content__cover g-img-cover"
+        style="background-image: url({{ imageTools.resizeOSSImg(themeState.splashImg, 1280, 720) }});"
+      ></view>
+    </view>
+  </view>
+
+  <view class="c-splash-content__body">
+    <!-- 基础信息 -->
+    <view class="c-splash-content__body__basic-info">
+      <basic-info />
+    </view>
+    <!-- 直播介绍 -->
+    <rich-text-render
+      wx:if="{{ channelInfoState.channelDescription }}"
+      html-content="{{ channelInfoState.channelDescription }}"
+    />
+  </view>
+</view>

@@ -1,0 +1,28 @@
+.c-normal-status-tag {
+  display: inline-block;
+  padding: 1px 4px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: bold;
+  line-height: 14px;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+$--status-color: (
+  'unStart' #3F76FC,
+  'waiting' #78A7ED,
+  'live' #FF6363,
+  'end' #BBBBBB,
+  'playback' #78A7ED,
+  'stop' #F06E6E,
+);
+
+// 直播状态标签
+@each $status, $color in $--status-color {
+  .c-normal-status-tag--#{$status} {
+    color: $color !important;
+    background: rgba($color, 0.2) !important;
+  }
+}
+

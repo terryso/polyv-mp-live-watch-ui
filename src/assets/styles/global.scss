@@ -1,0 +1,65 @@
+// 全局样式，在 app.scss 中引入
+@import '../iconfont/iconfont.scss';
+
+page {
+  height: 100%;
+}
+
+// 旋转动画
+@keyframes spin {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin2 {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.g-inline-flex-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.g-display-inline {
+  display: inline;
+}
+
+.g-vertical-middle {
+  vertical-align: middle;
+}
+
+.g-img-cover {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+.g-img-contain {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+}
+
+/* 单行内容，如有超出则以省略号结尾 */
+.g-singleline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 多行内容，只兼容webkit（默认 2 行） */
+.g-multiline {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

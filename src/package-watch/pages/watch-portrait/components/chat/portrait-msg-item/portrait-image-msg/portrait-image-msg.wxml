@@ -1,0 +1,34 @@
+<!-- @file 竖屏端图片消息 -->
+<portrait-msg-container class="c-portrait-image-msg">
+  <!-- 头像 -->
+  <portrait-msg-avatar chat-msg="{{ chatMsg }}" />
+  <!-- 头衔 -->
+  <portrait-msg-actor chat-msg="{{ chatMsg }}" />
+  <!-- 昵称 -->
+  <portrait-msg-nick chat-msg="{{ chatMsg }}" />
+
+  <view
+    wx:if="{{chatMsg.isIllegal}}"
+    class="c-portrait-image-msg__illegal"
+  >
+    <mini-icon icon="forbid" class="c-portrait-image-msg__illegal__icon" />
+    <text>{{ $lang['chat.illegalImage'] }}</text>
+  </view>
+
+  <view wx:else>
+    <image
+      wx:if="{{!isLoaded}}"
+      class="c-portrait-image-msg__placeholder"
+      src="../_imgs/img-msg-placeholder.png"
+      mode="aspectFit"
+    />
+    <image
+      hidden="{{!isLoaded}}"
+      class="c-portrait-image-msg__img"
+      mode="aspectFill"
+      src="{{imageUrl}}"
+      bind:load="onImageLoad"
+      bind:tap="onClickImage"
+    ></image>
+  </view>
+</portrait-msg-container>

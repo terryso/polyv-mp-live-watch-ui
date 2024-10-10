@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "portrait-chat-msg-item": "../portrait-msg-item/portrait-msg-item"
+  }
+}

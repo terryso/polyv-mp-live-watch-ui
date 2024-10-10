@@ -1,0 +1,3 @@
+<view class="c-rich-text-render">
+  <rich-text class="c-rich-text-render__content" nodes="{{ renderHtmlContent }}" />
+</view>

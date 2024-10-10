@@ -1,0 +1,21 @@
+<view class="c-player-bridging__box">
+  <view class="c-player-main__live">
+    <polyv-live-player
+        wx:if="{{ isLiveSurvival }}"
+        id="polyvLivePlayer"
+        class="c-player-main__media"
+        videoOption="{{ videoOption }}"
+        controls="{{ controls }}"
+        bind:onLiveStatusChange="onLiveStatusChange"
+        bind:onLiveVodTimeUpdate="onLiveVodTimeUpdate"
+        bind:onLiveVodDurationUpdate="onLiveVodDurationUpdate"
+        bind:onLiveVodPlay="onLiveVodPlay"
+        bind:onLiveVodPause="onLiveVodPause"
+        bind:onLiveVodEnd="onLiveVodEnd"
+        bind:onResolutionChange="onResolutionChange"
+        bind:onLowLatencyError="onLowLatencyError"
+        bind:onLowLatencyModeChange="onLowLatencyModeChange"
+        bind:onUpdateChannelJson="onUpdateChannelJson"
+    ></polyv-live-player>
+  </view>
+</view>

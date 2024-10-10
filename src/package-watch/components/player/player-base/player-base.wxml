@@ -1,0 +1,3 @@
+<view class="c-player-base">
+  <player-bridging id="player-bridging" class="c-player-bridging"></player-bridging>
+</view>

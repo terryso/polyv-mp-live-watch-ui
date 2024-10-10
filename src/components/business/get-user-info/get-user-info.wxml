@@ -1,0 +1,56 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+  close-on-click-mask="{{ false }}"
+  show-header="{{ false }}"
+  bind:close-popup="onClickRefuse"
+>
+  <view class="c-get-user-info">
+    <view class="c-get-user-info__header">
+      <view class="c-get-user-info__logo"></view>
+      <view class="c-get-user-info__title">{{ $lang['app.name'] }}</view>
+    </view>
+
+    <view class="c-get-user-info__desc">{{ $lang['authorize.desc'] }}</view>
+
+    <view class="c-get-user-info__item">
+      <view class="c-get-user-info__label">{{ $lang['user.avatar'] }}</view>
+      <view class="c-get-user-info__content">
+        <image
+          class="c-get-user-info__avatar"
+          src="{{ avatarUrl || AVATAR_PLACEHOLDER_URL }}"
+        />
+        <mini-icon icon="arrow-right" icon-class="c-get-user-info__avatar-icon" />
+        <button
+          class="c-get-user-info__avatar-btn"
+          open-type="chooseAvatar"
+          bind:chooseavatar="onChooseAvatar"
+        ></button>
+      </view>
+    </view>
+
+    <view class="c-get-user-info__item">
+      <view class="c-get-user-info__label">{{ $lang['user.nickname'] }}</view>
+      <view class="c-get-user-info__content c-get-user-info__content--border">
+        <input
+          type="nickname"
+          class="c-get-user-info__nick"
+          placeholder="{{ $lang['chat.setNick.placeholder'] }}"
+          model:value="{{ nickname }}"
+          maxlength="20"
+          cursor-spacing="{{ 8 }}"
+          disabled="{{ nicknameDisabled }}"
+          bindinput="onNicknameInput"
+        />
+      </view>
+    </view>
+
+    <view class="c-get-user-info__bottom">
+      <normal-button
+        class="c-get-user-info__bottom__button"
+        text="{{ $lang['auth.enter'] }}"
+        disabled="{{ submitDisabled }}"
+        bind:tap="onClickAllow"
+      />
+    </view>
+  </view>
+</page-popup>

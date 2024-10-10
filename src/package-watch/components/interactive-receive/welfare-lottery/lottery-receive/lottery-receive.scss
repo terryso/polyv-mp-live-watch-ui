@@ -1,0 +1,91 @@
+.c-welfare-lottery__receive,
+.c-welfare-lottery__receive-qrcode {
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+.c-welfare-lottery__receive__tips {
+  width: 100%;
+  padding-top: 12px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+.c-welfare-lottery__receive__content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.c-welfare-lottery__receive__form-item {
+  display: flex;
+}
+
+.c-welfare-lottery__receive__form-item--required {
+  .c-welfare-lottery__receive__form-item__label::before {
+    content: '*';
+    color: red;
+  }
+}
+
+.c-welfare-lottery__receive__form-item__label {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 94px;
+  min-height: 50px;
+  padding: 0 12px;
+  color: #333;
+}
+
+.c-welfare-lottery__receive__form-item__content {
+  flex: 1;
+  border-bottom: 1px solid #ddd;
+}
+
+.c-welfare-lottery__receive__form-item__input {
+  display: flex;
+  width: 100%;
+  height: 50px;
+  border: none;
+  outline: none;
+}
+
+.c-welfare-lottery__receive__privacy {
+  padding: 0 12px;
+  margin-top: 12px;
+  padding-bottom: 12px;
+}
+
+.c-welfare-lottery__receive__button {
+  padding: 24px;
+}
+
+.c-welfare-lottery__receive-qrcode {
+  justify-content: center;
+  align-items: center;
+}
+.c-welfare-lottery__receive-qrcode__wrap {
+  width: 140px;
+  height: 140px;
+  background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/qr-code-bg.png'));
+  background-size: 100% 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-welfare-lottery__receive-qrcode__image {
+  width: 120px;
+  height: 120px;
+}
+
+.c-welfare-lottery__receive-qrcode__tips {
+  width: 295px;
+  color: #FE9067;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 8px;
+}
