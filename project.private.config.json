@@ -10,36 +10,7 @@
   "libVersion": "3.5.3",
   "condition": {
     "miniprogram": {
-      "list": [
-        {
-          "name": "带有频道号登录（light）",
-          "pathName": "pages-other/pages/channel-login/channel-login",
-          "query": "channelId=5087901",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "带有频道号登录（俊宇）",
-          "pathName": "pages-other/pages/channel-login/channel-login",
-          "query": "channelId=5078651",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "朋友圈快照页（watch）",
-          "pathName": "package-watch/pages/watch-portrait/watch-portrait",
-          "query": "channelId=3460548",
-          "launchMode": "singlePage",
-          "scene": null
-        },
-        {
-          "name": "朋友圈快照页（splash）",
-          "pathName": "package-splash/pages/splash-normal/splash-normal",
-          "query": "channelId=3460548",
-          "launchMode": "singlePage",
-          "scene": null
-        }
-      ]
+      "list": []
     }
   }
 }
