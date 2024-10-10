@@ -1,0 +1,4 @@
+$--mini-assets-prefix: PUBLIC_PATH !default;
+
+// @file 静态资源图片路径配置
+$--asset-page-bg-image: getAssetsUrl('/common/page-bg.png');

@@ -1,0 +1,36 @@
+.c-form-checkbox {
+  display: flex;
+  align-items: flex-start;
+}
+.c-form-checkbox__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  margin-right: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: $--color-white;
+  border: 1px solid #cfd8dc;
+  border-radius: 2px;
+}
+.c-form-checkbox__inner__icon {
+  display: flex;
+  font-size: 14px !important;
+  color: $--color-white;
+}
+.c-form-checkbox__content {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.c-form-checkbox.is-checked {
+  .c-form-checkbox__inner {
+    background: $--color-primary;
+    border: none;
+  }
+}

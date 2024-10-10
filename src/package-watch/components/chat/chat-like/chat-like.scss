@@ -1,0 +1,50 @@
+.c-chat-like {
+  position: relative;
+  flex-shrink: 0;
+  width: $--pendant-item-size;
+}
+
+.c-chat-like__animation {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 1;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.c-chat-like__animation--br {
+  transform: translateX(-100%);
+}
+
+.c-chat-like__count {
+  position: relative;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 28px;
+  height: 12px;
+  padding: 0 2.5px;
+  margin: 0 auto;
+  font-size: 10px;
+  line-height: 12px;
+  color: rgba($--color-primary, 0.8);
+  text-align: center;
+  background: $--color-white;
+  border-radius: 6px;
+}
+
+.c-chat-like__button {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $--pendant-item-size;
+  height: $--pendant-item-size;
+  margin-top: -8px;
+  background-color: $--color-primary;
+  border-radius: 50%;
+}
+.c-chat-like__button__image {
+  width: 20px;
+  height: 20px;
+}

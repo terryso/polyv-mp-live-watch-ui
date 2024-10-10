@@ -1,0 +1,51 @@
+<wxs src="../../../../../utils/wxs/utils.wxs" module="utils"></wxs>
+<page-container
+  wx:if="{{recordVisible}}"
+  show="{{recordVisible}}"
+  custom-style="background: none;"
+  bind:afterleave="onAfterLeave"
+>
+  <popup-body
+    title="中奖纪录"
+    bind:back="onClickBack"
+    bind:close="closeRecord"
+  >
+    <view class="c-welfare-lottery__record">
+      <scroll-view
+        class="c-welfare-lottery__record__scroll-view"
+        scroll-y="{{ true }}"
+        bounces="{{ false }}"
+        bindscrolltolower="onScrolltolower"
+      >
+        <view
+          wx:for="{{recordList}}"
+          wx:for-item="recordItem"
+          wx:key="recordItem"
+          class="c-welfare-lottery__record-item"
+        >
+          <image
+            wx:if="{{recordItem.prizeImage}}"
+            class="c-welfare-lottery__record-item__cover"
+            src="{{recordItem.prizeImage}}"
+          />
+
+          <view class="c-welfare-lottery__record-item__info">
+            <view class="c-welfare-lottery__record-item__name">{{recordItem.prizeName}}</view>
+            <view class="c-welfare-lottery__record-item__code">兑换码：{{recordItem.winnerCode}}</view>
+            <view class="c-welfare-lottery__record-item__time">中奖时间：{{ utils.formatTimestamp(recordItem.winTime) }}</view>
+          </view>
+
+          <view class="c-welfare-lottery__record-item__button">
+            <lottery-button
+              text="{{recordItem.hasObtain ? '查看' : '领取'}}"
+              size="small"
+              type="{{recordItem.hasObtain ? 'border' : 'deep'}}"
+              data-item="{{recordItem}}"
+              bind:click-button="onClickButton"
+            />
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </popup-body>
+</page-container>

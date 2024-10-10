@@ -1,0 +1,21 @@
+<!-- @file 竖屏端右下角挂件 -->
+<view class="c-chat-room-pendant">
+  <!-- 卡片推送 -->
+  <view class="c-chat-room-pendant__item">
+    <push-card />
+  </view>
+
+  <!-- 条件抽奖 -->
+  <view class="c-chat-room-pendant__item">
+    <welfare-lottery-pendant />
+  </view>
+
+  <!-- 商品库小卡片 -->
+  <view class="c-chat-room-pendant__item">
+    <small-card-bubble
+      wx:if="{{ interactReceiveState.productEnabled }}"
+      hotEffectEnabled="{{interactReceiveState.productHotEffectEnabled}}"
+      hotEffectTipOption="{{interactReceiveState.productHotEffectTips}}"
+    />
+  </view>
+</view>

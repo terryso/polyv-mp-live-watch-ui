@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "count-to": "../count-to/count-to"
+  }
+}

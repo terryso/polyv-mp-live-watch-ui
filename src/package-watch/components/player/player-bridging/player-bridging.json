@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "polyv-live-player": "plugin://polyv-live-plugin/live-player"
+  }
+}

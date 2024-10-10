@@ -1,0 +1,51 @@
+<!-- <root-portal>
+  <view class="debug-panel">
+    <normal-button bind:tap="openDebug">Debug</normal-button>
+  </view>
+</root-portal> -->
+
+<page-popup
+  title="Debug"
+  model:visible="{{ popupVisible }}"
+>
+  <view class="debug-popup">
+    <view class="debug-popup__item">
+      小程序环境：<text>{{ systemState.envVersion }}</text>
+    </view>
+    <view class="debug-popup__item">
+      小程序版本：<text>{{ version }}</text>
+    </view>
+    <view class="debug-popup__item">
+      构建时间：<text>{{ buildTime }}</text>
+    </view>
+    <view class="debug-popup__item">
+      SDK 版本：<text>{{ sdkVersion }}</text>
+    </view>
+    <view class="debug-popup__item">
+      SDK 构建时间：<text>{{ sdkBuildTime }}</text>
+    </view>
+
+    <view class="debug-popup__item">
+      <view class="debug-popup__item__title">关新接口</view>
+      <view class="debug-popup__item__content">
+        <switch checked="{{ debugState.skipAction }}" bindchange="onSkipActionChange" />
+      </view>
+    </view>
+    <view class="debug-popup__item">
+      <view class="debug-popup__item__title">微信信息本地过期时间(秒)</view>
+      <view class="debug-popup__item__content">
+        <input
+          class="debug-popup__item__input"
+          type="number"
+          placeholder="默认 5 天的秒数"
+          value="{{ viewerState.wxUserInfoExpire }}"
+          bindinput="onExpireChange"
+        />
+      </view>
+    </view>
+
+    <normal-button class="c-debug-panel__button" bind:tap="onClickChannelButton" data-channel-id="4040349">邓爷的频道</normal-button>
+    <normal-button class="c-debug-panel__button" bind:tap="onClickChannelButton" data-channel-id="4055755">晓如的频道</normal-button>
+    <normal-button class="c-debug-panel__button" bind:tap="onClickChannelButton" data-channel-id="3460548">俊宇的频道</normal-button>
+  </view>
+</page-popup>

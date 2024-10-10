@@ -1,0 +1,136 @@
+<wxs src="./auth-info-form.wxs" module="formUtils" />
+<view class="c-auth-info-form">
+  <form-wrap
+    wx:if="{{ inited }}"
+    form-data="{{ formData }}"
+    form-rules="{{ formRules }}"
+    submit-button-text="{{ $lang['auth.enter'] }}"
+    bind:submit-form="submitAuth"
+  >
+    <view
+      wx:if="{{ hasMobileField }}"
+      class="c-auth-info-form__registered-entrance"
+      bind:tap="onClickLogined"
+    >
+      <text>{{ $lang['auth.info.registered.entrance'] }}</text>
+    </view>
+
+    <view
+      wx:if="{{ infoDesc }}"
+      class="c-auth-info-form__desc"
+    >
+      <text>{{ infoDesc }}</text>
+    </view>
+
+    <block
+      wx:for="{{ authState.authInfoFields }}"
+      wx:for-item="item"
+      wx:for-index="index"
+      wx:key="index"
+    >
+      <!-- 姓名 -->
+      <block wx:if="{{ item.type === AuthInfoType.Name }}">
+        <form-item
+          label="{{ item.name }}"
+          form-field="{{ formUtils.generateFormField(index) }}"
+        >
+          <form-input
+            value="{{ formData[formUtils.generateFormField(index)] }}"
+            placeholder="{{ item.placeholder }}"
+            form-field="{{ formUtils.generateFormField(index, true) }}"
+            bind:model-value="setModelValue"
+          />
+        </form-item>
+      </block>
+
+      <!-- 文本 -->
+      <block wx:if="{{ item.type === AuthInfoType.Text }}">
+        <form-item
+          label="{{ item.name }}"
+          form-field="{{ formUtils.generateFormField(index) }}"
+        >
+          <form-input
+            value="{{ formData[formUtils.generateFormField(index)] }}"
+            placeholder="{{ item.placeholder }}"
+            form-field="{{ formUtils.generateFormField(index, true) }}"
+            bind:model-value="setModelValue"
+          />
+        </form-item>
+      </block>
+
+      <!-- 数值 -->
+      <block wx:if="{{ item.type === AuthInfoType.Number }}">
+        <form-item
+          label="{{ item.name }}"
+          form-field="{{ formUtils.generateFormField(index) }}"
+        >
+          <form-number-input
+            value="{{ formData[formUtils.generateFormField(index)] }}"
+            placeholder="{{ item.placeholder }}"
+            form-field="{{ formUtils.generateFormField(index, true) }}"
+            bind:model-value="setModelValue"
+          />
+        </form-item>
+      </block>
+
+      <!-- 下拉选项 -->
+      <block wx:if="{{ item.type === AuthInfoType.Option }}">
+        <form-item
+          label="{{ item.name }}"
+          form-field="{{ formUtils.generateFormField(index) }}"
+        >
+          <form-select
+            value="{{ formData[formUtils.generateFormField(index)] }}"
+            placeholder="{{ item.placeholder }}"
+            option-str="{{ item.options }}"
+            form-field="{{ formUtils.generateFormField(index, true) }}"
+            bind:model-value="setModelValue"
+          />
+        </form-item>
+      </block>
+
+      <!-- 手机号码 -->
+      <block wx:if="{{ item.type === AuthInfoType.Mobile }}">
+        <form-item
+          label="{{ item.name }}"
+          form-field="{{ formUtils.generateFormField(index) }}"
+        >
+          <form-phone-input
+            value="{{ formData[formUtils.generateFormField(index)] }}"
+            placeholder="{{ item.placeholder }}"
+            form-field="{{ formUtils.generateFormField(index, true) }},formData.phoneNumber"
+            area-code="{{ formData.areaCode }}"
+            area-code-form-field="formData.areaCode"
+            bind:model-value="setModelValue"
+          />
+        </form-item>
+
+        <form-item
+          wx:if="{{ smsVerifyEnabled }}"
+          form-field="smsCode"
+        >
+          <form-sms-verify-code
+            value="{{ formData.smsCode }}"
+            form-field="formData.smsCode"
+            phone-number="{{ formData.phoneNumber }}"
+            area-code="{{ formData.areaCode }}"
+            sms-scene="{{ SmsScene.AuthInfo }}"
+            bind:model-value="setModelValue"
+          />
+        </form-item>
+      </block>
+    </block>
+
+    <form-item
+      wx:if="{{ protocolContent }}"
+      form-field="checkProtocol"
+    >
+      <form-protocol
+        value="{{ formData.checkProtocol }}"
+        form-field="formData.checkProtocol"
+        content="{{ protocolContent }}"
+        bind:model-value="setModelValue"
+      />
+    </form-item>
+  </form-wrap>
+</view>

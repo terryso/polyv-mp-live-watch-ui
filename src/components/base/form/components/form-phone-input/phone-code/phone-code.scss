@@ -1,0 +1,53 @@
+.c-phone-code {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  @include iphone-x-pb(34px);
+}
+.c-phone-code__input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 24px 12px;
+}
+
+.c-phone-code__main {
+  flex: 1;
+  overflow: hidden;
+}
+
+.c-phone-code__scroll {
+  height: 100%;
+}
+
+.c-phone-code__item {
+  margin: 0 24px;
+  font-size: 14px;
+  color: $--font-color-primary;
+  border-bottom: 1px solid rgba($--font-color-primary, 0.05);
+}
+
+.c-phone-code__item__letter {
+  font-size: 12px;
+  line-height: 32px;
+  color: #666;
+}
+
+.c-phone-code__item__code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+
+.c-phone-code__letter-pick {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  font-size: 10px;
+  line-height: 16px;
+  color: $--color-primary;
+  text-align: center;
+  transform: translateY(-50%);
+}

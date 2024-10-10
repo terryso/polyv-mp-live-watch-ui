@@ -1,0 +1,6 @@
+<view
+  class="c-normal-button {{ 'c-normal-button--' + type }} {{ 'c-normal-button--' + size }} {{ disabled ? 'is-disabled' : '' }}"
+>
+  <text wx:if="{{ text }}">{{ text }}</text>
+  <slot wx:else></slot>
+</view>

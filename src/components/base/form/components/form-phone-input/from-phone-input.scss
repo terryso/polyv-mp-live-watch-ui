@@ -1,0 +1,12 @@
+.c-form-phone-input__area-code {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-right: 8px;
+  font-size: 14px;
+  line-height: 1;
+  color: $--font-color-primary;
+}
+.c-form-phone-input__area-code__icon {
+  opacity: 0.6;
+}

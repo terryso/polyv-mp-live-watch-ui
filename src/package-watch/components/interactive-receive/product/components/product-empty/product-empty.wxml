@@ -1,0 +1,4 @@
+<view class="c-product-empty">
+  <mini-icon icon="{{ isKeywordSearch ? 'search' : 'shopping-cart' }}" icon-class="c-product-empty__icon" />
+  <text class="c-product-empty__text">{{ isKeywordSearch ? '暂无搜索结果' : '暂无数据' }}</text>
+</view>

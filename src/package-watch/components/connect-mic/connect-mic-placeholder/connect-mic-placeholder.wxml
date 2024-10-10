@@ -1,0 +1,19 @@
+<view class="c-connect-mic-placeholder">
+  <image
+    class="c-connect-mic-placeholder__bg"
+    src="{{ avatar }}"
+    mode="aspectFill"
+  />
+
+  <view class="c-connect-mic-placeholder__content">
+    <view
+      class="c-connect-mic-placeholder__avatar"
+    >
+      <image
+        class="c-connect-mic-placeholder__image"
+        src="{{ avatar }}"
+        mode="aspectFill"
+      />
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view wx:if="{{ systemState.isBrowseOnly && watchAppState.watchAppInited }}" class="c-browser-only">
+  <title-bar show-back="{{ false }}" />
+  <view class="c-browser-only__body">
+    <splash-content />
+  </view>
+</view>

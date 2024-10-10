@@ -1,0 +1,32 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+  title="职位详情"
+  fill-body-section="{{ true }}"
+  background="#fff"
+>
+  <view wx:if="{{ good }}" class="c-position-detail">
+    <view class="c-position-detail__product-info">
+      <product-item
+        number="{{ good.showId }}"
+        good="{{ good }}"
+        show-button="{{ false }}"
+      />
+    </view>
+
+    <view class="c-position-detail__title">职位详情</view>
+
+    <rich-text-render
+      wx:if="{{ good.productDesc }}"
+      html-content="{{ good.productDesc }}"
+    />
+
+    <view class="c-position-detail__button">
+      <buy-button good="{{ good }}">
+        <normal-button
+          text="{{ buttonText }}"
+          disabled="{{ buttonDisabled }}"
+        />
+      </buy-button>
+    </view>
+  </view>
+</page-popup>

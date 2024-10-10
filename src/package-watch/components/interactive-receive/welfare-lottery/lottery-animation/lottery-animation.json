@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "svga-player": "../components/svga-player/svga-player"
+  }
+}

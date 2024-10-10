@@ -1,0 +1,9 @@
+<view class="c-connect-mic-microphone">
+  <mini-icon
+    icon="{{ isMuted ? 'mic-close-audio' : 'mic-open-audio' }}"
+    icon-class="c-connect-mic-microphone__icon"
+  />
+  <view wx:if="{{ !isMuted }}" class="c-connect-mic-microphone__level">
+    <view class="c-connect-mic-microphone__level__inner" style="height: {{ levelHeight }};"></view>
+  </view>
+</view>

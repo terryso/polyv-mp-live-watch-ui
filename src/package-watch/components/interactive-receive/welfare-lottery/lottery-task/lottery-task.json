@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "task-comment": "./components/task-comment/task-comment",
+    "task-watch-time": "./components/task-watch-time/task-watch-time"
+  }
+}

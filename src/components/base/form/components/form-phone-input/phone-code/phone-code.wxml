@@ -1,0 +1,67 @@
+<page-popup
+  title="{{ $lang['base.region'] }}"
+  model:visible="{{ popupVisible }}"
+  fill-body-section="{{ true }}"
+>
+  <view class="c-phone-code">
+    <view class="c-phone-code__input">
+      <form-input
+        model:value="{{ searchKey }}"
+        placeholder="{{ $lang['form.placeholder.enterCountry'] }}"
+        bind:change="onInputChange"
+      />
+    </view>
+
+    <view class="c-phone-code__main">
+      <scroll-view
+        class="c-phone-code__scroll"
+        scroll-y="{{ true }}"
+        scroll-into-view="{{ scrollIntoView }}"
+      >
+        <view
+          wx:for="{{ phoneCodeList }}"
+          wx:for-item="item"
+          wx:for-index="index"
+          wx:key="index"
+          class="c-phone-code__item"
+        >
+          <view
+            wx:if="{{ item.letter }}"
+            id="{{ letterIdPrefix + item.letter }}"
+            class="c-phone-code__item__letter"
+            date-letter="{{ item.letter }}"
+          >
+            <text>{{ item.letter }}</text>
+          </view>
+          <view
+            wx:else
+            class="c-phone-code__item__code"
+            data-item="{{ item }}"
+            bind:tap="onClickCountry"
+          >
+            <text>{{ item.country }}</text>
+            <text>{{ item.code }}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 字母选择 -->
+      <view
+        wx:if="{{ !searchKey }}"
+        class="c-phone-code__letter-pick"
+      >
+        <view
+          wx:for="{{ letterList }}"
+          wx:for-item="item"
+          wx:for-index="index"
+          wx:key="index"
+          class="c-phone-code__letter-pick__item"
+          data-letter="{{ item }}"
+          bind:tap="scrollToLetter"
+        >
+          <text>{{ item }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</page-popup>

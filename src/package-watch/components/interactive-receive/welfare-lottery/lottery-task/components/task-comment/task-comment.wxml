@@ -1,0 +1,16 @@
+<gift-box>
+  <lottery-detail
+    lottery-detail="{{lotteryDetail}}"
+    finish-data="{{finishData}}"
+    button-text="{{buttonText}}"
+    bind:click-button="onClickButton"
+  >
+    <view
+      slot="lottery-condition"
+      class="c-welfare-lottery__comment-condition"
+    >
+      <text>互动区发送评论：</text>
+      <text class="c-welfare-lottery__comment-condition__hightlight">{{lotteryDetail.comment}}</text>
+    </view>
+  </lottery-detail>
+</gift-box>

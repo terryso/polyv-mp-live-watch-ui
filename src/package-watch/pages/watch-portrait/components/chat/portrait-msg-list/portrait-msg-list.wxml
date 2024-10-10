@@ -1,0 +1,50 @@
+<view
+  class="c-portrait-msg-list"
+>
+  <view class="c-portrait-msg-list__container">
+    <scroll-view
+      id="msg-scroll-view"
+      class="c-portrait-msg-list__container__scroll-view"
+      scroll-y="{{ true }}"
+      scroll-x="{{ false }}"
+      scroll-into-view="{{ scrollIntoView }}"
+      scroll-top="{{ scrollTop }}"
+      enhanced="{{ true }}"
+      show-scrollbar="{{ false }}"
+      bounces="{{ false }}"
+      bindscroll="onScrollEvent"
+      bindscrolltolower="onScrolltolower"
+    >
+      <view class="c-portrait-msg-list__container__scroll-view__inner">
+        <view
+          wx:if="{{ headState.isLoading }}"
+          class="c-portrait-msg-list__loading"
+        >
+          <image class="c-portrait-msg-list__loading__icon" src="./imgs/loading.png" mode="aspectFit" />
+        </view>
+
+        <view
+          wx:for="{{ renderMsgList }}"
+          wx:for-index="index"
+          wx:for-item="chatMsg"
+          wx:key="id"
+          id="{{ idPrefix + chatMsg.id }}"
+        >
+          <portrait-chat-msg-item chat-msg="{{ chatMsg }}" />
+        </view>
+
+        <view
+          wx:if="{{ footState.isLoading }}"
+          class="c-portrait-msg-list__loading"
+        >
+          <image class="c-portrait-msg-list__loading__icon" src="./imgs/loading.png" mode="aspectFit" />
+        </view>
+      </view>
+    </scroll-view>
+    <view
+      hidden="{{!moreMsgVisible}}"
+      class="c-portrait-msg-list__new-msg"
+      bind:tap="scrollToNew"
+    >查看新消息<mini-icon icon="arrow-down-double" icon-class="c-portrait-msg-list__new-msg__icon" /></view>
+  </view>
+</view>

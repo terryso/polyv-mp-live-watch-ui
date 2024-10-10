@@ -1,0 +1,9 @@
+page, .p-watch-portrait {
+  height: 100%;
+  overflow: hidden;
+}
+
+.p-watch-portrait {
+  background-image: url($--asset-page-bg-image);
+  background-repeat: no-repeat;
+}

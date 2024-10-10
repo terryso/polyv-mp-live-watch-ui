@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "lottery-button": "../components/lottery-button/lottery-button"
+  }
+}

@@ -1,0 +1,33 @@
+<view class="c-welfare-lottery__lottery-detail">
+  <!-- 开奖倒计时 -->
+  <view class="c-welfare-lottery__lottery-detail__countdown">
+    <text class="c-welfare-lottery__lottery-detail__countdown__text">还有</text>
+    <lottery-countdown time="{{countdownTime}}" />
+    <text class="c-welfare-lottery__lottery-detail__countdown__text">开奖</text>
+  </view>
+
+  <!-- 抽奖礼物 -->
+  <lottery-prize
+    lottery-detail="{{lotteryDetail}}"
+    finish-data="{{finishData}}"
+  />
+
+  <!-- 抽奖条件 -->
+  <view class="c-welfare-lottery__lottery-detail__condition">
+    <view class="c-welfare-lottery__lottery-detail__condition__title">
+      <text>参与条件</text>
+      <slot name="lottery-condition-title-suffix"></slot>
+    </view>
+    <view class="c-welfare-lottery__lottery-detail__condition__content">
+      <slot name="lottery-condition"></slot>
+    </view>
+  </view>
+
+  <!-- 抽奖按钮 -->
+  <view class="c-welfare-lottery__lottery-detail__button">
+    <lottery-button
+      text="{{buttonText}}"
+      bind:click-button="onClickButton"
+    />
+  </view>
+</view>

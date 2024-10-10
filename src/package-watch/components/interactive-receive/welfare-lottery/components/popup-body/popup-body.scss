@@ -1,0 +1,34 @@
+.c-welfare-lottery__popup-body {
+  background-image: linear-gradient(135deg, #FFF8EB 0%, #FFEBEB 100%);
+  border-radius: 8px 8px 0 0;
+}
+
+.c-welfare-lottery__popup-body__header {
+  height: 48px;
+  line-height: 48px;
+  font-size: 18px;
+  color: #333;
+  text-align: center;
+  position: relative;
+}
+
+.c-welfare-lottery__popup-body__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/icon-close-2.png'));
+  background-size: 100% 100%;
+}
+
+.c-welfare-lottery__popup-body__back {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  background-image: url(getAssetsUrl('/interactive-receive/welfare-lottery/icon-back-black.png'));
+  background-size: 100% 100%;
+}

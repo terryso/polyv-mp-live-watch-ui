@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "browser-only": "../../../components/business/browser-only/browser-only",
+    "splash-content": "../../../components/business/splash-content/splash-content",
+    "splash-button": "../../components/splash-button/splash-button",
+    "basic-info": "../../../components/business/basic-info/basic-info",
+    "rich-text-render": "../../../components/base/rich-text-render/rich-text-render"
+  },
+  "navigationStyle": "custom"
+}

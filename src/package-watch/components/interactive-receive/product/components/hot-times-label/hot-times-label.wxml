@@ -1,0 +1,21 @@
+<!-- @file 商品库-热卖中 -->
+<view hidden="{{hotTimes === 0}}">
+  <view class="plv-iar-product-hot-click {{labelMode && 'plv-iar-product-hot-click__labelMode'}}">
+    <view class="plv-iar-product-hot-click-icon">
+      <image class="plv-iar-product-hot-click-icon-image" src="{{hotClickIconImg}}"/>
+    </view>
+    <view class="plv-iar-product-hot-click-text">
+      {{ hotEffectTip }}
+      <text wx:if="{{hotTimes >= 9999}}" class="plv-iar-product-hot-click-count-to">
+        <text class="plv-iar-product-hot-click-count-prefix">x</text>9999+
+      </text>
+      <text
+        wx:else
+        class="plv-iar-product-hot-click-count-to {{animate && hotTimes !== 0 && 'plv-iar-product-hot-click-count-to-animate'}}"
+      >
+        <text class="plv-iar-product-hot-click-count-prefix">x</text>
+      </text>
+      <count-to wx:if="{{hotTimes < 9999}}" id="countTo" autoplay="{{false}}" start-val="{{lastHotTimes}}" end-val="{{hotTimes}}" duration="2000" />
+    </view>
+  </view>
+</view>

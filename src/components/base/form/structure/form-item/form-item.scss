@@ -1,0 +1,31 @@
+.c-form-item {
+  position: relative;
+  margin-bottom: $--form-item-margin-bottom;
+}
+
+.c-form-item__label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 16px;
+  color: rgba($--font-color-primary, 0.6);
+}
+
+.c-form-item__required {
+  margin-right: 2px;
+  color: #ff3636;
+  &::after {
+    content: '*';
+  }
+}
+
+.c-form-item__error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  font-size: 10px;
+  line-height: 14px;
+  color: $--font-color-error;
+}

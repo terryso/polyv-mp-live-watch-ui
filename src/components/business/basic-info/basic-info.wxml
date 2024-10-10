@@ -1,0 +1,21 @@
+<view class="c-basic-info">
+  <view class="c-basic-info__top">
+    <image class="c-basic-info__cover" src="{{ themeState.channelCoverImg }}" />
+    <view class="c-basic-info__title">
+      <text class="c-basic-info__title__text g-singleline">{{ channelInfoState.channelTitle }}</text>
+      <normal-status-tag
+        style="display: flex;"
+        live-status="{{ channelState.liveStatus }}"
+      />
+    </view>
+    <view class="c-basic-info__time">{{ channelInfoState.liveStartTimeText }}</view>
+  </view>
+
+  <view class="c-basic-info__bottom">
+    <view class="c-basic-info__publisher">
+      <mini-icon icon="people" icon-class="c-basic-info__publisher__icon" />
+      <text class="c-basic-info__publisher__text g-singleline">{{ channelInfoState.channelPublisher }}</text>
+    </view>
+    <view class="c-basic-info__pv">{{ channelInfoState.pageViewCountText }}{{ $lang['watch.pvSuffix'] }}</view>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<!-- @file 竖屏端常规发言 -->
+<portrait-msg-container
+  class="c-portrait-speak-msg"
+  over-length="{{ chatMsg.isOverLength && !isIOS}}"
+>
+  <!-- 回复 -->
+  <portrait-msg-quote-conent
+    wx:if="{{ chatMsg.quote }}"
+    quote="{{ chatMsg.quote }}"
+  />
+
+  <!-- 头像 -->
+  <portrait-msg-avatar chat-msg="{{ chatMsg }}" />
+  <!-- 头衔 -->
+  <portrait-msg-actor chat-msg="{{ chatMsg }}" />
+  <!-- 昵称 -->
+  <portrait-msg-nick chat-msg="{{ chatMsg }}" />
+  <!-- 消息内容 -->
+  <block
+    wx:for="{{ speakHtmlContentArr }}"
+    wx:key="index"
+  >
+    <text wx:if="{{item.isText}}" class="c-portrait-speak-msg__content__text">{{item.content}}</text>
+    <image wx:if="{{item.isEmotion}}" src="{{item.content}}" class="c-portrait-speak-msg__content__emotion"/>
+  </block>
+</portrait-msg-container>

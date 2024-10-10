@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "player-base": "../../../../../components/player/player-base/player-base",
+    "none-live-panel": "../none-live-panel/none-live-panel"
+  }
+}

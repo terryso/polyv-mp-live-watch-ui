@@ -1,0 +1,24 @@
+.c-form-wrap__body__scroll--shadow {
+  -webkit-mask-image: -webkit-gradient(
+    linear,
+    center bottom,
+    center top,
+    color-stop(0, transparent),
+    color-stop(0.05, #000)
+  );
+}
+
+.c-form-wrap__body__inner {
+  @include popup-default-padding;
+}
+
+.c-form-wrap__submit-btn {
+  padding-top: 20px;
+  background: $--popup-bg-color;
+  @include popup-default-padding-bottom;
+  @include iphone-x-pb(34px);
+}
+.c-form-wrap__submit-btn__content {
+  width: $--popup-bottom-single-btn-width;
+  margin: 0 auto;
+}

@@ -1,0 +1,3 @@
+<text class="c-check-in__countdown">
+  <text wx:for="{{displayRemainingTime}}" wx:key="index" class="c-check-in__countdown__item">{{item}}</text>
+</text>

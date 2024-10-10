@@ -1,0 +1,33 @@
+<view class="c-form-sms-verify-code">
+  <!-- 图片验证码 -->
+  <view class="c-form-sms-verify-code__image-code">
+    <form-image-verify-input
+      model:value="{{ imageCaptcha }}"
+      model:image-id="{{ imageId }}"
+      model:is-finish="{{ isFinishImageCaptcha }}"
+    />
+  </view>
+
+  <!-- 短信验证码 -->
+  <basic-input
+    value="{{ value }}"
+    native-type="text"
+    placeholder="{{ $lang['form.placeholder.smsVerify'] }}"
+    clearabled="{{ false }}"
+    disabled="{{ disabled }}"
+    theme="{{ theme }}"
+    size="{{ size }}"
+    is-error="{{ isError }}"
+    bind:change="onInputChange"
+    bind:focus-input="onFocusInput"
+    bind:blur-input="onBlurInput"
+  >
+    <view
+      slot="content-right"
+      class="c-form-sms-verify-code__send {{ sendDisabled ? 'is-disabled' : '' }}"
+      bind:tap="onClickSend"
+    >
+      <text>{{ sendText }}</text>
+    </view>
+  </basic-input>
+</view>

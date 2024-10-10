@@ -1,0 +1,7 @@
+<!-- 基础组件 -->
+<page-toast />
+<page-confirm />
+
+<!-- 业务组件 -->
+<get-user-info />
+<privacy-contract />

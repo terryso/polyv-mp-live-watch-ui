@@ -1,0 +1,13 @@
+<view
+  class="c-watch-auth c-watch-auth--{{ authState.authSettings.length }}"
+>
+  <view
+    wx:for="{{ authState.authSettings }}"
+    wx:for-index="index"
+    wx:for-item="authItem"
+    wx:key="index"
+    class="c-watch-auth__item"
+  >
+    <watch-auth-button auth-item="{{ authItem }}" />
+  </view>
+</view>

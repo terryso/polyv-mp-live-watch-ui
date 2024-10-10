@@ -1,0 +1,11 @@
+<view wx:if="{{animationVisible}}" class="c-welfare-lottery__animation">
+  <view class="c-welfare-lottery__animation__content">
+    <view class="c-welfare-lottery__animation__box">
+      <svga-player
+        src="{{lotteryBoxSvgaUrl}}"
+        play-animation="{{playAnimation}}"
+        bind:animation-start="onAnimationStart"
+      />
+    </view>
+  </view>
+</view>

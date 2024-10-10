@@ -1,0 +1,18 @@
+<view class="c-connect-mic-item">
+  <connect-mic-player
+    wx:if="{{ micItem }}"
+    mic-item="{{ micItem }}"
+  />
+
+  <connect-mic-placeholder
+    wx:if="{{ avatar && isVideoMuted }}"
+    avatar="{{ avatar }}"
+  />
+
+  <view class="c-connect-mic-item__meta">
+    <view class="c-connect-mic-item__meta__content">
+      <connect-mic-microphone is-muted="{{ isAudioMuted }}" volume="{{ currentVolume }}" />
+      <view class="c-connect-mic-item__nickname g-singleline">{{ nickname }}</view>
+    </view>
+  </view>
+</view>

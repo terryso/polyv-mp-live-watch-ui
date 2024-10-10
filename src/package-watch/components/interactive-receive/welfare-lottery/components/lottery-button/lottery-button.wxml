@@ -1,0 +1,6 @@
+<view
+  class="c-welfare-lottery__button c-welfare-lottery__button--type-{{type}} c-welfare-lottery__button--size-{{size}}"
+  bind:tap="onClick"
+>
+  {{text}}
+</view>

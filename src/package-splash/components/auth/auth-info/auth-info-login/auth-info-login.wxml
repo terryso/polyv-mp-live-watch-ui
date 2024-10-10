@@ -1,0 +1,33 @@
+<view class="c-auth-info-login">
+  <form-wrap
+    wx:if="{{ inited }}"
+    form-data="{{ formData }}"
+    form-rules="{{ formRules }}"
+    submit-button-text="{{ $lang['auth.enter'] }}"
+    bind:submit-form="submitAuth"
+  >
+    <block
+      wx:for="{{ authState.authInfoFields }}"
+      wx:for-item="item"
+      wx:for-index="index"
+      wx:key="index"
+    >
+      <!-- 手机号码 -->
+      <block wx:if="{{ item.type === AuthInfoType.Mobile }}">
+        <form-item
+          label="{{ item.name }}"
+          form-field="phoneNumber"
+        >
+          <form-phone-input
+            value="{{ formData.phoneNumber }}"
+            placeholder="{{ item.placeholder }}"
+            form-field="formData.phoneNumber"
+            area-code="{{ formData.areaCode }}"
+            area-code-form-field="formData.areaCode"
+            bind:model-value="setModelValue"
+          />
+        </form-item>
+      </block>
+    </block>
+  </form-wrap>
+</view>

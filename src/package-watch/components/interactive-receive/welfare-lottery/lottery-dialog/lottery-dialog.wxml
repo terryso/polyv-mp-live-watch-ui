@@ -1,0 +1,17 @@
+<!-- 抽奖任务 -->
+<lottery-task />
+
+<!-- 抽奖动画 -->
+<lottery-animation />
+
+<!-- 中奖结果 -->
+<lottery-result />
+
+<!-- 中奖列表 -->
+<lottery-winners />
+
+<!-- 中奖记录 -->
+<lottery-record />
+
+<!-- 领取奖品 -->
+<lottery-receive />

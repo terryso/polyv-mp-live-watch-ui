@@ -1,0 +1,5 @@
+<view class="c-form-protocol">
+  <form-checkbox model:value="{{ checkValue }}">
+    <rich-text class="c-form-protocol__content" nodes="{{ content }}"></rich-text>
+  </form-checkbox>
+</view>

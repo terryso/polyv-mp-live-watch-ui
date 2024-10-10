@@ -1,0 +1,26 @@
+/**
+ * 重置 oss 的图片尺寸
+ */
+function resizeOSSImg(url, width, height) {
+  if (!url) {
+    return url;
+  }
+
+  if (url.indexOf('liveimages.videocc.net') === -1) {
+    return url;
+  }
+
+  var result = url + '?x-oss-process=image/resize,mfit';
+  if (width) {
+    result += ',w_' + width;
+  }
+  if (height) {
+    result += ',h_' + height;
+  }
+  result += ',limit_1';
+  return result;
+}
+
+module.exports = {
+  resizeOSSImg: resizeOSSImg,
+};

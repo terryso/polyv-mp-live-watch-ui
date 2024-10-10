@@ -1,0 +1,11 @@
+<!-- 互动功能二次入口 -->
+<view class="c-interactive-entrance__main">
+  <!-- 签到入口 -->
+  <view wx:if="{{checkInVisible}}" class="c-interactive-entrance__check-in" bind:tap="openCheckInPopup">
+    <image class="c-interactive-entrance__icon-check-in" src="./imgs/icon-checkin.png" />
+    <text>{{ $lang['interact.checkIn.title'] }}</text>
+  </view>
+
+  <!-- 签到弹窗 -->
+  <check-in />
+</view>

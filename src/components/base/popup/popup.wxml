@@ -1,0 +1,39 @@
+<root-portal>
+  <view class="c-popup">
+    <view
+      class="c-popup__mask {{ visible ? 'c-popup__mask--show' : '' }}"
+      style="background: rgba(0, 0, 0, {{ maskOpacity }});z-index: {{ zIndex }};"
+      bind:tap="onClickMask"
+    ></view>
+    <view
+      class="c-popup__content {{ visible ? 'c-popup__content--show' : '' }} {{ !showHeader ? 'c-popup__content--hide-header' : '' }}"
+      style="{{ popupContentStyle }}"
+    >
+      <!-- 头部区域 -->
+      <view wx:if="{{ showHeader }}" class="c-popup__header">
+        <!-- 标题 -->
+        <view wx:if="{{ useHeaderSlot }}" class="c-popup__header__title-slot">
+          <slot name="header"></slot>
+        </view>
+        <view wx:else class="c-popup__header__title g-singleline">{{ title }}</view>
+      </view>
+
+      <!-- 关闭按钮 -->
+      <view
+        wx:if="{{ closable }}"
+        class="c-popup__top__btn c-popup__top__close"
+        bind:tap="closePopup"
+      >
+        <mini-icon icon="close" icon-class="c-popup__top__close__icon" />
+      </view>
+
+      <!-- 主题区域 -->
+      <view
+        class="c-popup__body"
+        style="{{ popupBodyStyle }}"
+      >
+        <slot></slot>
+      </view>
+    </view>
+  </view>
+</root-portal>

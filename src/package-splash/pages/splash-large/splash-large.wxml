@@ -1,0 +1,5 @@
+<page-meta page-style="{{ globalState.disabledPageScroll ? 'overflow: hidden;' : '' }}" />
+
+<view class="p-splash-large">我是一个大图引导页</view>
+
+<global-page />

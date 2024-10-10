@@ -1,0 +1,33 @@
+<page-meta page-style="{{ globalState.disabledPageScroll ? 'overflow: hidden;' : '' }}" />
+
+<!-- 非快照页 -->
+<block wx:if="{{ !systemState.isBrowseOnly && watchAppState.watchPageInited }}">
+  <view class="p-watch-portrait">
+    <player-main wx:if="{{ connectMicState.micDatasLen === 0 }}" />
+    <!-- 连麦列表 -->
+    <connect-mic-list wx:if="{{ connectMicState.micDatasLen }}" />
+
+    <watch-portrait-layout />
+  </view>
+
+  <!-- 连麦挂件 -->
+  <connect-mic-pendant wx:if="{{ connectMicState.connectMicPendantVisible }}" />
+
+  <!-- 消息输入框 -->
+  <portrait-msg-input />
+
+  <!-- 商品库列表 -->
+  <product-list-popup wx:if="{{ interactReceiveState.productEnabled }}" />
+  <!-- 职位详情 -->
+  <position-detail-popup wx:if="{{ interactReceiveState.productEnabled }}" />
+  <!-- 大卡片弹框 -->
+  <big-card-dialog wx:if="{{ interactReceiveState.productEnabled }}" />
+
+  <!-- 福利抽奖弹窗 -->
+  <welfare-lottery-dialog />
+</block>
+
+<!-- 快照页 -->
+<browser-only />
+
+<global-page />

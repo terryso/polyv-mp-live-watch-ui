@@ -1,0 +1,16 @@
+<view class="c-wp-player-main {{ playerState.isNoneLiveVisible ? 'c-wp-player-main--none-live' : '' }}">
+  <view class="c-wp-player-main__container">
+    <!-- 播放器 -->
+    <player-base
+        class="c-player-base"
+        style="{{ computedStyle }}"
+    >
+    </player-base>
+  </view>
+
+  <!-- 播放按钮 -->
+  <view></view>
+
+  <!-- 暂无直播占位 -->
+  <none-live-panel wx:if="{{ playerState.isNoneLiveVisible }}" />
+</view>

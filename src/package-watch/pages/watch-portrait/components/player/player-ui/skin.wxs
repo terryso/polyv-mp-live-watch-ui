@@ -1,0 +1,42 @@
+// @ts-nocheck
+var state = {};
+
+function limit(num, min, max) {
+  if (num < min) return min;
+  if (num > max) return max;
+  return num;
+}
+
+function getCurrentPageX(e) {
+  var touch = e.touches[0] || e.changedTouches[0];
+  return touch.pageX;
+}
+
+function touchstart(e, ins) {
+  state.initX = getCurrentPageX(e);
+  state.originCurrent = e.currentTarget.dataset.current;
+  state.curPercent = state.originCurrent;
+  state.progressWidth = e.currentTarget.dataset.width;
+  ins.callMethod('touchstart');
+}
+
+function touchmove(e, ins) {
+  // e.currentTarget 获取到ownerInstance
+  var offsetX = getCurrentPageX(e) - state.initX;
+  var changingPercent = (offsetX / state.progressWidth) * 100;
+  var curPercent = state.originCurrent + changingPercent;
+  curPercent = limit(parseInt(curPercent), 0, 100);
+  ins.callMethod('updatePrecent', curPercent);
+  state.curPercent = curPercent;
+}
+
+function touchend(e, ins) {
+  ins.callMethod('seekVideoByPrecent', state.curPercent);
+  ins.callMethod('touchend');
+}
+
+module.exports = {
+  touchstart: touchstart,
+  touchmove: touchmove,
+  touchend: touchend,
+};

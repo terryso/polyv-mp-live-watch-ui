@@ -1,0 +1,11 @@
+.c-form-sms-verify-code__image-code {
+  margin-bottom: $--form-item-margin-bottom;
+}
+
+.c-form-sms-verify-code__send {
+  color: $--color-primary;
+
+  &.is-disabled {
+    color: $--font-color-disabled;
+  }
+}

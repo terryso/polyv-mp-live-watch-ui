@@ -1,0 +1,28 @@
+page {
+  height: 100%;
+  overflow: hidden;
+  background-image: url($--asset-page-bg-image);
+  background-repeat: no-repeat;
+}
+
+.p-splash-normal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.p-splash-normal__main {
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: -webkit-gradient(
+    linear,
+    center bottom,
+    center top,
+    color-stop(0, transparent),
+    color-stop(0.05, #000)
+  );
+}
+
+.p-splash-normal__main__scroll {
+  height: 100%;
+}

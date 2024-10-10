@@ -1,0 +1,33 @@
+.c-connect-mic-microphone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+}
+
+.c-connect-mic-microphone__icon {
+  font-size: 20px;
+}
+
+.c-connect-mic-microphone__level {
+  position: absolute;
+  top: 3.5px;
+  left: 50%;
+  width: 5.6px;
+  height: 8.6px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 3px;
+  transform: translateX(-50%);
+}
+.c-connect-mic-microphone__level__inner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #3DCE88;
+  transition: 0.1s;
+}

@@ -1,0 +1,32 @@
+<gift-box>
+  <lottery-detail
+    lottery-detail="{{lotteryDetail}}"
+    finish-data="{{finishData}}"
+    button-text="{{buttonText}}"
+    bind:click-button="onClickButton"
+  >
+    <view
+      wx:if="{{eligible}}"
+      slot="lottery-condition-title-suffix"
+      class="c-welfare-lottery__watch-time-condition__countdown"
+    >
+      <block wx:if="{{isCompleted}}">已完成</block>
+      <block wx:else>
+        <text>还剩：</text>
+        <lottery-countdown
+          time="{{surplusWatchTime}}"
+          hide-zero-hour="{{true}}"
+          use-clock="{{false}}"
+        />
+      </block>
+    </view>
+    <view
+      slot="lottery-condition"
+      class="c-welfare-lottery__watch-time-condition"
+    >
+      <text>抽奖开始后观看满</text>
+      <text class="c-welfare-lottery__watch-time-condition__hightlight">{{lotteryDetail.duration}}</text>
+      <text>分钟(离开页面不计时)</text>
+    </view>
+  </lottery-detail>
+</gift-box>

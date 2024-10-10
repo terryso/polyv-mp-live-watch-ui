@@ -1,0 +1,60 @@
+<wxs src="../../../../../utils/px/px2rpx.wxs" module="px2rpx" />
+<view class="c-portrait-emotion-picker">
+  <scroll-view
+    class="c-portrait-emotion-picker__scroll"
+    scroll-y="{{ true }}"
+    enable-passive="{{ true }}"
+    enhanced="{{ true }}"
+    show-scrollbar="{{ false }}"
+  >
+    <!-- 常用表情 -->
+    <view wx:if="{{ commonUseList.length }}" class="c-portrait-emotion-picker__title">{{ $lang['emotion.commonUser'] }}</view>
+    <view
+      wx:if="{{ commonUseList.length }}"
+      class="c-portrait-emotion-picker__list c-portrait-emotion-picker__list--common-use"
+    >
+      <view
+        wx:for="{{ commonUseList }}"
+        wx:for-item="item"
+        wx:for-index="index"
+        wx:key="index"
+        class="c-portrait-emotion-picker__item"
+        data-item="{{ item }}"
+        bind:tap="onClickEmotion"
+      >
+        <view
+          class="c-portrait-emotion-picker__item__inner"
+          style="width: {{ px2rpx.getRpx(item.size) }};height: {{ px2rpx.getRpx(item.size) }};background-position: {{ px2rpx.convertRpxs(item.position) }};transform: scale({{item.scale}})"
+        ></view>
+      </view>
+    </view>
+
+    <!-- 全部表情 -->
+    <view class="c-portrait-emotion-picker__title">{{ $lang['emotion.all'] }}</view>
+    <view class="c-portrait-emotion-picker__list c-portrait-emotion-picker__list--pb">
+      <view
+        wx:for="{{ emotionFaceList }}"
+        wx:for-item="item"
+        wx:for-index="index"
+        wx:key="index"
+        class="c-portrait-emotion-picker__item"
+        data-item="{{ item }}"
+        bind:tap="onClickEmotion"
+      >
+        <view
+          class="c-portrait-emotion-picker__item__inner"
+          style="width: {{ px2rpx.getRpx(item.size) }};height: {{ px2rpx.getRpx(item.size) }};background-position: {{ px2rpx.convertRpxs(item.position) }};transform: scale({{item.scale}})"
+        ></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="c-portrait-emotion-picker__control">
+    <view
+      class="c-portrait-emotion-picker__control__btn c-portrait-emotion-picker__control__btn-del"
+      bind:tap="onClickDelete"
+    >
+      <mini-icon icon="delete" />
+    </view>
+  </view>
+</view>

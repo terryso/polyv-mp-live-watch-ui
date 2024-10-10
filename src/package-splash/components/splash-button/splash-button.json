@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "watch-auth": "../auth/watch-auth/watch-auth"
+  }
+}

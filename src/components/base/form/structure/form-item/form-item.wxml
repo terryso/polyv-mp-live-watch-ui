@@ -1,0 +1,21 @@
+<view class="c-form-item {{ showErrorMessage ? 'c-form-item--error' : '' }}">
+  <view
+    wx:if="{{ label }}"
+    class="c-form-item__label"
+  >
+    <text
+      wx:if="{{ required }}"
+      class="c-form-item__required"
+    ></text>
+    <text>{{ label }}</text>
+  </view>
+
+  <slot></slot>
+
+  <view
+    wx:if="{{ itemErrorMessage }}"
+    class="c-form-item__error"
+  >
+    <text>{{ itemErrorMessage }}</text>
+  </view>
+</view>

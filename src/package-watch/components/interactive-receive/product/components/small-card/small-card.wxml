@@ -1,0 +1,79 @@
+<!-- @file 商品库-小卡片气泡 -->
+<view wx:if="{{ bubbleVisible }}">
+  <view
+    class="c-product-small-card"
+    bind:tap="onClick"
+    animation="{{animation}}"
+  >
+    <!-- 热卖中 -->
+    <!-- <hot-times-label
+      hidden="{{!hotEffectEnabled}}"
+      good="{{good}}"
+      hot-effect-tip-option="{{hotEffectTipOption}}"
+      hotTimes="{{hotTimes}}"
+      lastHotTimes="{{lastHotTimes}}"
+    /> -->
+    <view class="c-product-small-card__container" style="background-image: url({{bubbleBg}});">
+      <!-- 商品图片 -->
+      <view
+        class="c-product-small-card__cover {{!good.cover && 'c-product-small-card__nocover'}} {{good.showId && !good.cover ? 'c-product-small-card__margin' : ''}}"
+      >
+        <image class="c-product-small-card__img" wx:if="{{good.cover}}" src="{{good.cover}}" />
+        <text wx:if="{{good.showId}}" class="c-product-small-card__cover__number {{!good.cover && 'c-product-small-card__cover__number__nocover'}}">{{ good.showId }}</text>
+        <!-- 商品标签 -->
+        <text wx:if="{{labels[0]}}" class="c-product-small-card__cover__content__label {{good.cover && 'c-product-small-card__cover__content__label__position'}}">
+          <text class="c-product-small-card__cover__content__label__text">{{ labels[0] }}</text>
+        </text>
+      </view>
+
+      <view class="c-product-small-card__content">
+        <!-- 商品名称 -->
+        <view
+          class="c-product-small-card__content__name {{good.productType === 'normal' ? 'c-product-small-card__text--multline' : 'c-product-small-card__text-singleline'}}"
+        >
+          <text>{{ good.name }}</text>
+        </view>
+
+        <view wx:if="{{good.productType === 'normal'}}">
+          <view
+            class="c-product-small-card__btn c-product-small-card__btn__normal"
+            style="background-image: url({{btnNormalBg}});"
+          >
+            <text>{{ realPrice }}</text>
+          </view>
+        </view>
+        <view wx:else>
+          <view class="c-product-small-card__content__price"><text>{{ good.yield || treatment }}</text></view>
+          <view
+            class="c-product-small-card__btn"
+            catch:tap="onBtnClick"
+          >
+            {{ good.btnShow  }}
+            <view wx:if="{{isJobType}}" class="c-product-small-card__link">
+              <buy-button
+                class="c-product-small-card__link__content"
+                good="{{good}}"
+              />
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 点击热区 -->
+    <view wx:if="{{!isJobType}}" class="c-product-small-card__link">
+      <buy-button
+        class="c-product-small-card__link__content"
+        good="{{good}}"
+      />
+    </view>
+
+    <!-- 关闭按钮 -->
+    <!-- {{(hotEffectEnabled && hotTimes !== 0) ? 'c-product-small-card__close__top' : ''}} -->
+    <view
+      class="c-product-small-card__close"
+      style="background-image: url({{closeIcon}});"
+      catch:tap="closeSmallCard"
+    ></view>
+  </view>
+</view>

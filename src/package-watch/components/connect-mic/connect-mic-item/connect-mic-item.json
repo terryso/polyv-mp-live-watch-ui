@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "connect-mic-player": "../connect-mic-player/connect-mic-player",
+    "connect-mic-placeholder": "../connect-mic-placeholder/connect-mic-placeholder",
+    "connect-mic-microphone": "../connect-mic-microphone/connect-mic-microphone"
+  }
+}

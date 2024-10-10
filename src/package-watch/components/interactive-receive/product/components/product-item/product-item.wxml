@@ -1,0 +1,65 @@
+<view class="c-product-item {{ !good.cover ? 'c-product-item--noCover' : '' }}">
+  <view class="c-product-item__inner">
+    <!-- 商品图片 -->
+    <view
+      wx:if="{{ good.cover }}"
+      class="c-product-item__cover"
+    >
+      <image class="c-product-item__cover__image" src="{{ good.cover }}" mode="aspectFit" />
+      <text wx:if="{{ !hideNumber }}" class="c-product-item__cover__number">{{ number }}</text>
+    </view>
+
+    <view class="c-product-item__info">
+      <!-- 商品名称 -->
+      <view class="c-product-item__name {{ !good.cover || !good.productDesc ? 'g-multiline' : 'g-singleline' }}">
+        <text wx:if="{{ !hideNumber && !good.cover }}" class="c-product-item__name__number">{{ number }}</text>
+        <text class="c-product-item__name__text">{{ good.name }}</text>
+      </view>
+
+      <!-- 特色标签 -->
+      <view
+        wx:if="{{ labels.length }}"
+        class="c-product-item__labels"
+      >
+        <view
+          wx:for="{{ labels }}"
+          wx:for-item="labelItem"
+          wx:key="labelItem"
+          class="c-product-item__labels__item"
+        >
+          <text>{{ labelItem }}</text>
+        </view>
+      </view>
+
+      <!-- 商品描述 -->
+      <view wx:if="{{ good.productDesc && !isPositionProduct }}" class="c-product-item__desc g-singleline">{{ good.productDesc }}</view>
+
+      <!-- 职位商品下的薪资待遇 -->
+      <view wx:if="{{ isPositionProduct }}" class="c-product-item__real-price">{{ realPrice }}</view>
+
+      <!-- 底部信息 -->
+      <view class="c-product-item__bottom">
+        <text wx:if="{{ realPrice && !isPositionProduct }}" class="c-product-item__real-price">{{ realPrice }}</text>
+        <text wx:if="{{ oldPrice && !isPositionProduct }}" class="c-product-item__old-price">{{ oldPrice }}</text>
+
+        <view wx:if="{{ showButton }}" class="c-product-item__buy-btn">
+          <normal-button
+            wx:if="{{ isPositionProduct }}"
+            text="职位详情"
+            type="info"
+            size="x-mini"
+            class="c-product-item__buy-btn__position"
+            bind:tap="onClickPosition"
+          />
+          <buy-button good="{{ good }}">
+            <normal-button
+              text="{{ buttonText }}"
+              disabled="{{ buttonDisabled }}"
+              size="x-mini"
+            />
+          </buy-button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

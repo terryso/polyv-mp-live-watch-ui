@@ -1,0 +1,69 @@
+<wxs src="../../../../../utils/px/px2rpx.wxs" module="px2rpx" />
+<root-portal>
+  <view
+    wx:if="{{ inputVisible }}"
+    class="c-portrail-msg-input__mask"
+    bind:tap="closeMsgInput"
+  ></view>
+  <view
+    wx:if="{{ systemState.miniprogramVisible }}"
+    hidden="{{ !inputVisible }}"
+    class="c-portrait-msg-input"
+  >
+    <view class="c-portrait-msg-input__main">
+      <textarea
+        class="c-portrait-msg-input__textarea"
+        value="{{ inputValue }}"
+        style="height: {{ px2rpx.getRpx(textareaHeight) }}"
+        maxlength="{{ 200 }}"
+        disable-default-padding
+        fixed="{{ true }}"
+        placeholder="说点什么..."
+        placeholder-class="c-portrait-msg-input__textarea__placeholder"
+        confirm-type="send"
+        focus="{{ isAutoFocus }}"
+        show-confirm-bar="{{ false }}"
+        adjust-position="{{ false }}"
+        confirm-hold="{{ true }}"
+        bindinput="onInput"
+        bindconfirm="onSend"
+        bind:focus="onInputFocus"
+        bind:blur="onInputBlur"
+        bind:linechange="onInputLineChange"
+        bind:keyboardheightchange="onKeyboardHeightChange"
+      ></textarea>
+
+      <view class="c-portrait-msg-input__icon">
+        <mini-icon
+          wx:if="{{ !emotionVisible }}"
+          icon="emotion"
+          icon-class="c-portrait-msg-input__icon__inner"
+          bind:tap="openEmotion"
+        />
+        <mini-icon
+          wx:if="{{ emotionVisible }}"
+          icon="keyboard"
+          icon-class="c-portrait-msg-input__icon__inner"
+          bind:tap="focusInput"
+        />
+      </view>
+
+      <view class="c-portrait-msg-input__send-btn" bind:tap="send">
+        {{ $lang['chat.send'] }}
+      </view>
+    </view>
+
+    <view
+      hidden="{{ !inputVisible }}"
+      class="c-portrait-msg-input__panel"
+      style="height: {{ panelHeight }}px;"
+    >
+      <!-- 表情选择 -->
+      <portrait-emotion-picker
+        class="c-portrait-msg-input__emotion-picker"
+        wx:if="{{ emotionVisible }}"
+        model:input-value="{{ inputValue }}"
+      />
+    </view>
+  </view>
+</root-portal>

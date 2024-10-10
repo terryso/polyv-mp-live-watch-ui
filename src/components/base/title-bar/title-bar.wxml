@@ -1,0 +1,13 @@
+<view
+  class="c-title-bar"
+  style="height: {{ titleBarMainHeight }}px;padding-top: {{ statusBarHeight }}px;"
+>
+  <view
+    wx:if="{{ showBack }}"
+    class="c-title-bar__back-btn"
+    bind:tap="onClickBack"
+  >
+    <mini-icon icon="arrow-left" icon-class="c-title-bar__back-icon" />
+  </view>
+  <slot></slot>
+</view>

@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "basic-info": "../basic-info/basic-info",
+    "rich-text-render": "../../base/rich-text-render/rich-text-render"
+  }
+}

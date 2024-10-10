@@ -1,0 +1,29 @@
+<!-- @file 签到 - 签到弹窗 -->
+<check-in-popper />
+
+<!-- 签到记录列表 -->
+<page-popup
+  model:visible="{{ popupVisible }}"
+  title="{{$lang['interact.checkIn.signRecords']}}"
+  min-height="{{popupMinHeight}}"
+  max-height="{{popupMaxHeight}}"
+>
+  <view class="c-check-in__list">
+    <scroll-view
+      class="c-check-in__list__scroll"
+      scroll-y="{{true}}"
+      enable-passive="{{true}}"
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+    >
+      <view wx:for="{{checkInLogList}}" wx:key="index" class="c-check-in__list__item">
+        <view class="c-check-in__list__text">{{ item.createTime }}</view>
+        <view
+          class="c-check-in__list__text {{item.checked === 'Y' ? 'c-check-in__list__text--checked' : 'c-check-in__list__text--unchecked'}}"
+        >
+          {{ item.checked === 'Y' ? $lang['interact.checkIn.hasSignIn'] : $lang['interact.checkIn.notSignIn']}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</page-popup>

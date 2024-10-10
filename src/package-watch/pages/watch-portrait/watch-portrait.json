@@ -1,0 +1,15 @@
+{
+  "usingComponents": {
+    "browser-only": "../../../components/business/browser-only/browser-only",
+    "player-main": "components/player/player-main/player-main",
+    "connect-mic-list": "../../components/connect-mic/connect-mic-list/connect-mic-list",
+    "connect-mic-pendant": "../../components/connect-mic/connect-mic-pendant/connect-mic-pendant",
+    "portrait-msg-input": "./components/msg-input/portrait-msg-input",
+    "product-list-popup": "../../components/interactive-receive/product/product-list/product-list",
+    "position-detail-popup": "../../components/interactive-receive/product/position-detail/position-detail",
+    "welfare-lottery-dialog": "../../components/interactive-receive/welfare-lottery/lottery-dialog/lottery-dialog",
+    "big-card-dialog": "../../components/interactive-receive/product/components/big-card/big-card",
+    "watch-portrait-layout": "./layout/watch-portrait-layout"
+  },
+  "navigationStyle": "custom"
+}

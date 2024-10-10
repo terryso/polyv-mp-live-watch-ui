@@ -1,0 +1,47 @@
+<view
+  class="c-basic-input {{ isError ? 'c-basic-input--error': '' }} {{ inputWrapClass }}"
+  bind:tap="onClickEvent"
+>
+  <view class="c-basic-input__content">
+    <!-- 内容左侧插槽 -->
+    <slot name="content-left"></slot>
+
+    <view
+      wx:if="{{ prefixIcon }}"
+    >
+      <mini-icon icon="{{ prefixIcon }}" icon-class="c-basic-input__content__prefix-icon" />
+    </view>
+
+    <input
+      class="c-basic-input__native {{ inputClass }}"
+      placeholder-class="c-basic-input__placeholder"
+      type="{{ nativeType }}"
+      value="{{ value }}"
+      disabled="{{ disabled }}"
+      placeholder="{{ placeholder }}"
+      cursor-spacing="{{ 8 }}"
+      bindinput="onInputEvent"
+      bindfocus="onFocusEvent"
+      bindblur="onBlurEvent"
+    />
+    <!-- 内容右侧插槽 -->
+    <slot name="content-right"></slot>
+  </view>
+
+  <!-- 清空 -->
+  <view
+    wx:if="{{ clearabled && value && isFocus }}"
+    class="c-basic-input__clearabled"
+    bind:tap="onClickClear"
+  >
+    <mini-icon icon="close" icon-class="c-basic-input__clearabled__icon" />
+  </view>
+
+  <!-- 右侧箭头 -->
+  <view
+    wx:if="{{ rightArrow }}"
+    class="c-basic-input__right-arrow"
+  >
+    <mini-icon icon="arrow-right" icon-class="c-basic-input__right-arrow__icon" />
+  </view>
+</view>

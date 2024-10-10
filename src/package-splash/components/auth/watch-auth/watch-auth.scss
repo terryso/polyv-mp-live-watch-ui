@@ -1,0 +1,15 @@
+.c-watch-auth {
+  display: flex;
+  padding: 0 16px;
+}
+.c-watch-auth--2 {
+  padding: 0 40px;
+}
+
+.c-watch-auth__item {
+  flex: 1;
+  overflow: hidden;
+}
+.c-watch-auth__item + .c-watch-auth__item {
+  margin-left: 16px;
+}

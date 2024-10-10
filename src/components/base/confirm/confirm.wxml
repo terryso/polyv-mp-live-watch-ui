@@ -1,0 +1,14 @@
+<root-portal>
+  <view wx:if="{{ confirmVisible }}" class="c-confirm__mask"></view>
+  <view wx:if="{{ confirmVisible }}" class="c-confirm__content">
+    <view class="c-confirm__text">{{ content }}</view>
+    <view class="c-confirm__btns">
+      <view class="c-confirm__btn" bind:tap="onClickCancel">
+        <normal-button type="{{ cancelType }}">{{ cancelText }}</normal-button>
+      </view>
+      <view class="c-confirm__btn" bind:tap="onClickConfirm">
+        <normal-button type="{{ confirmType }}">{{ confirmText }}</normal-button>
+      </view>
+    </view>
+  </view>
+</root-portal>

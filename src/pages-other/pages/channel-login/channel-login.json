@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "channel-input": "./channel-input/channel-input",
+    "debug-panel": "./debug-panel/debug-panel"
+  },
+  "navigationStyle":"custom"
+}

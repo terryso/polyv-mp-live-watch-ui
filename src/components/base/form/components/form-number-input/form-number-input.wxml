@@ -1,0 +1,14 @@
+<view class="c-form-number-input">
+  <basic-input
+    value="{{ value }}"
+    native-type="digit"
+    placeholder="{{ placeholder }}"
+    clearabled="{{ clearabled }}"
+    is-error="{{ isError }}"
+    theme="{{ theme }}"
+    size="{{ size }}"
+    bind:change="onInputChange"
+    bind:focus-input="onFocusInput"
+    bind:blur-input="onBlurInput"
+  />
+</view>

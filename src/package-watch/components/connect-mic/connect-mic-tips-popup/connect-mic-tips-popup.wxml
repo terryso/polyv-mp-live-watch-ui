@@ -1,0 +1,23 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+>
+  <view class="c-connect-mic-tips-popup">
+    <view class="c-connect-mic-tips-popup__icon">
+      <mini-icon
+        icon="{{ connectMicState.connectMicType === ConnectMicType.Video ? 'mic-video-tips' : 'mic-audio-tips' }}"
+        icon-class="c-connect-mic-tips-popup__icon__inner"
+      />
+    </view>
+
+    <view class="c-connect-mic-tips-popup__title">
+      <text wx:if="{{ connectMicState.connectMicType === ConnectMicType.Video }}">{{ $lang['connectMic.openVideoTips'] }}</text>
+      <text wx:else>{{ $lang['connectMic.openAudioTips'] }}</text>
+    </view>
+
+    <view class="c-connect-mic-tips-popup__desc">{{ $lang['connectMic.tipDesc'] }}</view>
+
+    <view class="c-connect-mic-tips-popup__btn">
+      <normal-button bind:tap="onClickApply">{{ connectMicState.connectMicType === ConnectMicType.Video ? $lang['connectMic.applyConnect.videoApply'] : $lang['connectMic.applyConnect.audioApply'] }}</normal-button>
+    </view>
+  </view>
+</page-popup>

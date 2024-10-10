@@ -1,0 +1,14 @@
+<view
+  wx:if="{{pendantVisible}}"
+  class="c-welfare-lottery__pendant"
+>
+  <basic-pendant
+    icon-url="{{ iconUrl }}"
+    tooltip="{{ pendantTips }}"
+    content="{{ pendantContent }}"
+    time="{{ countdownTime }}"
+    segments="{{ countdownSegments }}"
+    bind:countdown-change="onCountdownChange"
+    bind:tap="onClickPendant"
+  />
+</view>

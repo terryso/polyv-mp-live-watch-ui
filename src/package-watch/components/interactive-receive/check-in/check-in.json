@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "check-in-popper": "./check-in-popper/check-in-popper"
+  }
+}

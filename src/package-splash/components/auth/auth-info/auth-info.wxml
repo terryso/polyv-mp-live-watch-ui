@@ -1,0 +1,21 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+  title="{{ popupTitle }}"
+>
+  <view class="c-auth-info__main">
+    <auth-info-form
+      wx:if="{{ popupModel === 'form' }}"
+      class="c-auth-info__content"
+      auth-item="{{ authItem }}"
+      bind:click-logined="openInfoLogin"
+      bind:close-popup="closePopup"
+    />
+
+    <auth-info-login
+      wx:if="{{ popupModel === 'login' }}"
+      class="c-auth-info__content"
+      auth-item="{{ authItem }}"
+      bind:close-popup="closePopup"
+    />
+  </view>
+</page-popup>

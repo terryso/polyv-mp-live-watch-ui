@@ -1,0 +1,6 @@
+<!-- @file 聊天消息容器 -->
+<view class="c-msg-container {{ overLength ? 'c-msg-container--over-length' : '' }}">
+  <view class="c-msg-container__content">
+    <slot></slot>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+<view class="p-login-page">
+  <title-bar show-back="{{ false }}">
+    <view class="p-login-page__title">{{ $lang['app.name'] }}</view>
+  </title-bar>
+  <view class="p-login-page__body">
+    <view
+      class="p-login-page__logo g-img-cover"
+      bind:tap="onClickLogo"
+    ></view>
+    <channel-input
+      class="p-login-page__input"
+      model:channel-id="{{ channelId }}"
+    ></channel-input>
+    <view class="p-login-page__button">
+      <normal-button bind:tap="toEnterChannel">{{ $lang['login.enter'] }}</normal-button>
+    </view>
+  </view>
+</view>
+
+<!-- 仅打开了开发调试才显示 Debug 入口 -->
+<debug-panel
+  wx:if="{{ debugState.enableDebug }}"
+  model:channel-id="{{ channelId }}"
+  bind:to-enter="toEnterChannel"
+/>
+
+<global-page />

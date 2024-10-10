@@ -1,0 +1,58 @@
+<view class="c-wp-layout">
+  <title-bar>
+    <channel-info-capsule />
+  </title-bar>
+
+  <interactive-entrance />
+
+  <view class="c-wp-layout__bottom" style="padding-top: {{layoutBottomPaddingTop}}px">
+    <view class="c-wp-layout__bottom__inner">
+      <view class="c-wp-layout__bottom__main">
+
+        <!-- 聊天消息列表 -->
+        <view class="c-wp-layout__chat-msg-list {{interactReceiveState.productBubbleVisible ? 'c-wp-layout__chat-msg-list--small' : ''}}">
+          <chat-msg-list />
+        </view>
+
+         <!-- 底部右侧挂件 -->
+        <div class="c-wp-layout__bottom__right__pendant">
+          <chat-room-pendant />
+        </div>
+
+        <view class="c-wp-layout__bottom__item c-wp-layout__bottom-control">
+          <!-- 聊天消息输入框触发控件 -->
+          <view
+            class="c-wp-layout__chat-input__entrance"
+            catch:tap="tapInputEntrance"
+          >
+            <text class="c-wp-layout__chat-input__entrance__text">说点什么...</text>
+            <mini-icon
+              icon="emotion"
+              icon-class="c-wp-layout__chat-input__entrance__icon"
+              catch:tap="tapEmotion"
+            />
+          </view>
+
+          <!-- 商品库入口 -->
+          <view
+            wx:if="{{ interactReceiveState.productEnabled }}"
+            class="c-wp-layout__bottom-control__button"
+            bind:tap="tapProduct"
+          >
+            <image class="c-wp-layout__bottom-control__button__icon" src="../images/product.png" />
+          </view>
+
+          <!-- 挂件区 -->
+          <view class="c-wp-layout__bottom__pendant">
+            <bottom-pendant />
+          </view>
+        </view>
+
+        <!-- 播放器进度条区域 -->
+        <view wx:if="{{playerState.isPlaybacking}}" class="c-wp-layout__bottom__item c-wp-layout__player-control">
+          <player-ui class="c-wp__player-control"/>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

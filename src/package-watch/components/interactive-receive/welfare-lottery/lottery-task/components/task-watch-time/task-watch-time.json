@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "gift-box": "../gift-box/gift-box",
+    "lottery-detail": "../lottery-detail/lottery-detail",
+    "lottery-countdown": "../lottery-countdown/lottery-countdown"
+  }
+}

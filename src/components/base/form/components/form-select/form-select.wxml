@@ -1,0 +1,45 @@
+<view class="c-form-select">
+  <basic-input
+    value="{{ inputValue }}"
+    disabled="{{ true }}"
+    right-arrow="{{ true }}"
+    native-type="text"
+    placeholder="{{ placeholder }}"
+    is-error="{{ isError }}"
+    clearabled="{{ false }}"
+    bind:click-input="onClickInput"
+  />
+</view>
+
+<page-popup
+  model:visible="{{ popupVisible }}"
+  closable="{{ false }}"
+  use-header-slot="{{ true }}"
+>
+  <view class="c-form-select-popup__header" slot="header">
+    <text class="c-form-select-popup__header__cancel" bind:tap="closePopup">{{ $lang['base.cancel'] }}</text>
+    <text class="c-form-select-popup__header__text g-singleline">{{ placeholder }}</text>
+    <text class="c-form-select-popup__header__confirm" bind:tap="onClickConfirm">{{ $lang['base.confirm'] }}</text>
+  </view>
+  <view class="c-form-select-popup">
+    <block
+      wx:for="{{ renderOptions }}"
+      wx:for-item="item"
+      wx:for-index="index"
+      wx:key="index"
+    >
+      <view
+        class="c-form-select-popup__option"
+        data-index="{{ index }}"
+        bind:tap="onClickOption"
+      >
+        <basic-input
+          value="{{ item.label }}"
+          disabled="{{ true }}"
+          clearabled="{{ true }}"
+          input-class="{{ item.isSelected ? 'c-form-select-popup__option--selected' : '' }}"
+        />
+      </view>
+    </block>
+  </view>
+</page-popup>

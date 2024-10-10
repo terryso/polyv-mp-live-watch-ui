@@ -1,0 +1,51 @@
+<page-popup
+  model:visible="{{ popupVisible }}"
+  title="{{ popupTitle }}"
+>
+  <view class="c-auth-code__main">
+    <form-wrap
+      form-data="{{ formData }}"
+      form-rules="{{ formRules }}"
+      submit-button-text="{{ $lang['auth.enter'] }}"
+      bind:submit-form="submitAuth"
+    >
+      <view
+        wx:if="{{ qrcodeImg }}"
+        class="c-auth-code__main__qrcode-wrap"
+      >
+        <image
+          src="{{ qrcodeImg }}"
+          class="c-auth-code__main__qrcode"
+        />
+      </view>
+      <view
+        wx:if="{{ qrcodeTips }}"
+        class="c-auth-code__main__tips"
+      >
+        <text>{{ qrcodeTips }}</text>
+      </view>
+      <form-item
+        form-field="code"
+      >
+        <form-input
+          value="{{ formData.code }}"
+          placeholder="{{ $lang['auth.code.placeholder'] }}"
+          form-field="formData.code"
+          bind:model-value="setModelValue"
+        />
+      </form-item>
+
+      <form-item
+        wx:if="{{ protocolContent }}"
+        form-field="checkProtocol"
+      >
+        <form-protocol
+          value="{{ formData.checkProtocol }}"
+          form-field="formData.checkProtocol"
+          content="{{ protocolContent }}"
+          bind:model-value="setModelValue"
+        />
+      </form-item>
+    </form-wrap>
+  </view>
+</page-popup>

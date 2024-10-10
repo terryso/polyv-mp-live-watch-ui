@@ -1,0 +1,16 @@
+<view
+  wx:if="{{quote}}"
+  class="c-portrait-speak-msg__quote"
+>
+  <view class="c-portrait-speak-msg__quote__content">
+    <text>{{ quote.nick }}：</text>
+    <block
+      wx:for="{{quoteHtmlContentArr}}"
+      wx:key="index"
+    >
+      <text wx:if="{{item.isText}}">{{item.content}}</text>
+      <image wx:if="{{item.isEmotion}}" src="{{item.content}}" class="c-portrait-speak-msg__quote__content__emotion"/>
+      <image wx:if="{{item.isImage}}" src="{{item.content}}" class="c-portrait-speak-msg__quote__content__image" mode="aspectFit"/>
+    </block>
+  </view>
+</view>

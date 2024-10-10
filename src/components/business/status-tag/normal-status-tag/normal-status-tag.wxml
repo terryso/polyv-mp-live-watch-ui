@@ -1,0 +1,1 @@
+<view class="c-normal-status-tag c-normal-status-tag--{{ liveStatus }}">{{ statusTag }}</view>

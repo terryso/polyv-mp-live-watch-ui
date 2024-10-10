@@ -1,0 +1,19 @@
+.c-title-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 100%;
+  pointer-events: initial;
+}
+
+.c-title-bar__back-btn {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 8px 0 12px;
+}
+.c-title-bar__back-icon {
+  font-size: 26px;
+  color: #fff;
+}

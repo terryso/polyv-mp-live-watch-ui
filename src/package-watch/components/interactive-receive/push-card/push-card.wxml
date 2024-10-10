@@ -1,0 +1,57 @@
+<view
+  wx:if="{{ cardData && entryVisible }}"
+  class="c-push-card"
+>
+  <view
+    class="c-push-card__entrance c-push-card__entrance--{{ cardType }}"
+  >
+    <basic-pendant
+      icon-url="{{ iconUrl }}"
+      tooltip="{{ countdownMsg }}"
+      time="{{ showLeftTime }}"
+      bind:tap="checkPopupOpen"
+      bind:countdown-change="onCountdownChange"
+      bind:countdown-finish="onCountdownFinish"
+    />
+  </view>
+</view>
+
+<view
+  wx:if="{{ popupVisible }}"
+  class="c-push-card__popup"
+>
+  <view
+    class="c-push-card__popup__body c-push-card__popup__body--{{ cardType }}"
+  >
+    <!-- 卡片主体 -->
+    <view
+      class="c-push-card__popup__content g-img-cover"
+      style="background-image: url({{ cardBgUrl }});"
+      bind:tap="onClickBody"
+    >
+      <view
+        wx:if="{{ cardType === PushCardType.Redpack }}"
+        class="c-push-card__popup__content__open"
+      ></view>
+
+      <view class="c-push-card__popup__title">{{ content }}</view>
+
+      <view
+        wx:if="{{ cardType === PushCardType.Giftbox }}"
+        class="c-push-card__popup__btn"
+      >
+        <text>{{ $lang['pushCard.getNow'] }}</text>
+      </view>
+
+      <view wx:if="{{ closeSurplusTime }}" class="c-push-card__popup__time">{{ closeSurplusTime }}</view>
+    </view>
+
+    <!-- 关闭按钮 -->
+    <view
+      class="c-push-card__popup__close g-img-cover"
+      bind:tap="closePopup"
+    >
+      <mini-icon icon="close" icon-class="c-push-card__popup__close-icon" />
+    </view>
+  </view>
+</view>

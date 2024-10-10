@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "buy-button": "../buy-button/buy-button"
+  }
+}

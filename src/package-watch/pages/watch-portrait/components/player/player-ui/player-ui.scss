@@ -1,0 +1,157 @@
+.c-wp-player-ui, .c-wp-player-ui-box {
+  height: 100%;
+}
+
+.c-wp-player-ui-box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  color: $--color-white;
+  background-color: $--portrait-element-bg;
+  border-radius: 80px;
+}
+
+// 播放/暂停按钮
+.c-wp-player-ui__state__btn {
+  width: 20px;
+  height: 20px;
+}
+
+@mixin diamond {
+  width: 11px;
+  height: 11px;
+  background: $--color-white;
+  border-bottom-left-radius: 6px;
+}
+
+.c-wp-player-ui__playState {
+  position: relative;
+  margin-top: 2px;
+  transform: rotate(90deg) skewX(-30deg) scale(1, .866);
+  @include diamond;
+
+  &:before, &:after {
+    position: absolute;
+    content: '';
+    background-color: inherit !important;
+  }
+
+  &:before {
+    @include diamond;
+    transform: rotate(135deg) skewY(-45deg) scale(.707, 1.414) translate(-50%, 0);
+  }
+
+  &:after {
+    @include diamond;
+    transform: rotate(-135deg) skewX(-45deg) scale(1.414, .707) translate(0%, 50%);
+  }
+}
+
+.c-wp-pause__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-wp-player-ui__pauseState {
+  height: 16px;
+
+  &:before, &:after {
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    content: '';
+    background: $--color-white;
+    border-radius: 8px;
+  }
+  &:after {
+    margin-left: 6px;
+  }
+}
+
+// 进度条
+.c-wp-player-ui__progress {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: 100%;
+  margin: 0 17px;
+}
+
+.c-wp-player-ui__progress__item {
+  position: absolute;
+}
+
+.c-wp-player-ui__progress__mask {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.c-wp-player-ui__progress__bar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, .2);
+}
+
+.c-wp-player-ui__progress__bar__current {
+  height: 2px;
+  background: $--color-white;
+}
+
+.c-wp-player-ui__progress__bar__current__dot {
+  position: relative;
+  transform: translateX(-50%);
+}
+
+@mixin progress-dot {
+  width: 10px;
+  height: 10px;
+  background: $--color-white;
+  border-radius: 50%;
+}
+
+.c-wp-player-ui__progress__bar__current__dot-box {
+  position: relative;
+  @include progress-dot;
+
+  &:before {
+    @include progress-dot;
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: '';
+    opacity: .4;
+    transform: scale(2);
+  }
+}
+
+// 时间显示
+.c-wp-player-ui__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-wp-player-ui__time__item {
+  font-size: 12px;
+}
+
+.c-wp-player-ui__time__current, .c-wp-player-ui__time__duration {
+  min-width: 33px;
+}
+
+.c-wp-player-ui__time__block--large {
+  .c-wp-player-ui__time__current, .c-wp-player-ui__time__duration {
+    min-width: 50px;
+  }
+}
+
+.c-wp-player-ui__time__duration {
+  display: flex;
+  justify-content: center;
+}

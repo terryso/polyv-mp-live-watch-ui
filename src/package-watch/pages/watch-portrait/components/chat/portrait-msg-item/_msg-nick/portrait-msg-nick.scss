@@ -1,0 +1,10 @@
+.c-wp-msg-item__nick {
+  color: rgba($--color-white, 0.6);
+}
+
+.c-wp-msg-item__nick--special {
+  font-weight: bold;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

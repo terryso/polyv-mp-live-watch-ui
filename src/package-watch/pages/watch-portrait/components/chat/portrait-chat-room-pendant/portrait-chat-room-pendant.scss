@@ -1,0 +1,10 @@
+.c-chat-room-pendant {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  width: $--pendant-item-size;
+}
+
+.c-chat-room-pendant__item + .c-chat-room-pendant__item {
+  margin-top: 12px;
+}

@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "connect-mic-item": "../connect-mic-item/connect-mic-item"
+  }
+}

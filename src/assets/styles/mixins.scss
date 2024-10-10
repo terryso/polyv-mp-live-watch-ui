@@ -1,0 +1,58 @@
+// 对于 iphone x 系列采用安全距离作为底部 padding
+// $normalBottom, 若非 iphone x 系列,底部距离
+@mixin iphone-x-pb($normalBottom, $isReplace: true) {
+  @if $normalBottom == 0 {
+    $normalBottom: unquote('0px');
+  }
+
+  // 用安全距离替换原底部padding值。若原底部padding值大于底部安全距离，则不会被替换。
+  @if $isReplace {
+    padding-bottom: $normalBottom;
+    @supports (padding-bottom: env(safe-area-inset-bottom)) or (padding-bottom: constant(safe-area-inset-bottom, $normalBottom)) {
+      padding-bottom: unquote('max(constant(safe-area-inset-bottom, #{$normalBottom}), #{$normalBottom})');
+      padding-bottom: unquote('max(env(safe-area-inset-bottom, #{$normalBottom}), #{$normalBottom})');
+    }
+  } @else {
+    // 安全距离与原底部padding值叠加
+    // ios < 11.2
+    padding-bottom: calc(constant(safe-area-inset-bottom) + #{$normalBottom});
+    // ios >= 11.2
+    padding-bottom: calc(env(safe-area-inset-bottom) + #{$normalBottom});
+    // 兼容不支持calc(env(safe-area-inset-bottom)和calc(constant(safe-area-inset-bottom)这两种写法的浏览器，假设安全距离为0，设置padding-bottom为传出的值
+    @supports not(padding-bottom: calc(env(safe-area-inset-bottom) + #{$normalBottom}) or (padding-bottom: calc(constant(safe-area-inset-bottom, $normalBottom) + #{$normalBottom}))) {
+      padding-bottom: $normalBottom;
+    }
+  }
+}
+
+$--popup-default-padding-top: 20px !default;
+$--popup-default-padding-left-right: 28px !default;
+$--popup-default-padding-bottom: 34px !default;
+
+// 弹层默认边距
+@mixin popup-default-padding(
+  $top: $--popup-default-padding-top,
+  $left-right: $--popup-default-padding-left-right,
+) {
+  padding: $top $left-right 0;
+}
+
+@mixin popup-default-padding-bottom($bottom: $--popup-default-padding-bottom) {
+  padding-bottom: $bottom;
+}
+
+// 单行内容超出省略
+@mixin singleline-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行内容超出省略
+@mixin multiline-text($lineCount: 2) {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lineCount;
+}

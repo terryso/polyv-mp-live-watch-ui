@@ -1,0 +1,22 @@
+<page-container
+  wx:if="{{taskVisible}}"
+  show="{{taskVisible}}"
+  custom-style="background: none;"
+  bind:afterleave="onAfterLeave"
+>
+  <block wx:if="{{taskVisible && lotteryDetail}}">
+    <!-- 评论抽奖 -->
+    <task-comment
+      wx:if="{{lotteryDetail.lotteryCondition === WelfareLotteryCondition.Comment}}"
+      lottery-detail="{{lotteryDetail}}"
+      finish-data="{{finishData}}"
+    />
+
+    <!-- 观看时长 -->
+    <task-watch-time
+      wx:if="{{lotteryDetail.lotteryCondition === WelfareLotteryCondition.Duration}}"
+      lottery-detail="{{lotteryDetail}}"
+      finish-data="{{finishData}}"
+    />
+  </block>
+</page-container>
