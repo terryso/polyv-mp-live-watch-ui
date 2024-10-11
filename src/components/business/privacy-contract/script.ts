@@ -23,7 +23,6 @@ export function checkPrivacyContract(): Promise<void> {
   return new Promise<void>((resolve, reject) => {
     wx.getPrivacySetting({
       success: res => {
-        console.log('needAuthorization', res.needAuthorization);
         if (res.needAuthorization) {
           const instance = getPrivacyContractInstance();
           instance.checkPrivacyContract({

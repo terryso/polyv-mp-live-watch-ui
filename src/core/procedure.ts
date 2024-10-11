@@ -54,8 +54,20 @@ export async function toWatchCoreProcedure(): Promise<void> {
         // 获取 openId、unionId
         (async () => {
           const loginCode = await asyncWxLogin();
-          await watchCore.user.loginMiniprogram({
-            code: loginCode,
+          // 微信用户的 openId
+          let openId = '';
+          // 微信用户的 unionId
+          let unionId = '';
+
+          // TODO: 通过 code 获取 openId 和 unionId，这里暂时使用 code 作为这两个值
+          openId = loginCode;
+          unionId = loginCode;
+
+          
+          // 保存到观看页核心实例
+          watchCore.user.setWxMiniBaseInfo({
+            openId,
+            unionId,
           });
         })(),
 

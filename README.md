@@ -66,3 +66,21 @@ npm run build
 ### 第三步：上传代码
 
 微信开发者工具导入项目根目录，并根据[官方文档](https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html#%E5%8F%91%E5%B8%83%E4%B8%8A%E7%BA%BF)进行发布上线。
+
+## 注意事项
+
+### 补充获取 openId 和 unionId 逻辑
+
+在保存用户信息（头像、昵称）时，需要获取用户的 openId 和 unionId，详细可见小程序官方文档：[小程序登录](https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html)。
+
+由于需要后端获取 openId 和 unionId，因此本项目仅获取了临时登录凭证 code，开发者需要补充该获取逻辑，详细代码可见 `src/core/procedure.ts` 文件中的 `获取 openId、unionId` 相关逻辑。
+
+### 微信小程序功能开通
+
+1. 请确保您的小程序已申请开通 `<live-player>` 功能，否则无法使用直播功能（详见[微信小程序相关文档说明](https://developers.weixin.qq.com/miniprogram/dev/component/live-player.html)）。
+
+2. 请确保您的小程序已申请开通 `<live-pusher>` 功能，否则无法使用连麦功能（详见[微信小程序相关文档说明](https://developers.weixin.qq.com/miniprogram/dev/component/live-pusher.html)）。
+
+### 配置小程序隐私协议
+
+请确保您的小程序按照官方指引配置用户隐私协议，否则可能无法获取微信用户信息（如昵称、头像），详见[小程序隐私协议开发指南](https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/PrivacyAuthorize.html)。
