@@ -17,7 +17,7 @@
   "dependencies": {
     "@just4/querystring": "^2.0.0",
     "@polyv/async-validator": "^4.2.5",
-    "@polyv/live-watch-miniprogram-sdk": "^4.0.4",
+    "@polyv/live-watch-miniprogram-sdk": "^4.0.6",
     "@polyv/utils": "^2.8.0",
     "rfdc": "^1.1.4"
   },
