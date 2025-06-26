@@ -1,6 +1,7 @@
 {
   "component": true,
   "usingComponents": {
+    "normal-button": "@/components/base/normal-button/normal-button",
     "auth-none": "../auth-none/auth-none",
     "auth-phone": "../auth-phone/auth-phone",
     "auth-code": "../auth-code/auth-code",

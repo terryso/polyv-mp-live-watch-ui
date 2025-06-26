@@ -22,10 +22,12 @@ SuperComponent({
     attached() {
       eventBus.on(appEvents.interaction.OpenWelfareLotteryRecordDialog, this.openRecord, this);
       eventBus.on(appEvents.interaction.CloseWelfareLotteryRecordDialog, this.closeRecord, this);
+      eventBus.on(appEvents.interaction.CloseWelfareAllDialog, this.closeRecord, this);
     },
     detached() {
       eventBus.off(appEvents.interaction.OpenWelfareLotteryRecordDialog, this.openRecord);
       eventBus.off(appEvents.interaction.CloseWelfareLotteryRecordDialog, this.closeRecord);
+      eventBus.off(appEvents.interaction.CloseWelfareAllDialog, this.closeRecord);
     },
   },
 
@@ -112,6 +114,7 @@ SuperComponent({
       const recordItem = event.currentTarget.dataset.item;
       eventBus.emit(appEvents.interaction.OpenWelfareLotteryReceiveDialog, {
         lotteryId: recordItem.lotteryId,
+        backType: 'record',
       });
     },
   },

@@ -15,6 +15,8 @@ export const useInteractReceiveStore = defineStore('interactReceive', {
     productBubbleVisible: false,
     /** 商品库热气泡热卖词 */
     productHotEffectTips: {},
+    /** 是否存在签到 */
+    hasCheckIn: false,
   }),
 
   actions: {

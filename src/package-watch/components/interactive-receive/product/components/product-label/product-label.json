@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon"
+  }
+}

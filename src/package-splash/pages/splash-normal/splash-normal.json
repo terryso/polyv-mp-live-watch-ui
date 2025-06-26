@@ -1,5 +1,7 @@
 {
   "usingComponents": {
+    "title-bar": "@/components/base/title-bar/title-bar",
+    "global-page": "@/components/global-page/global-page",
     "browser-only": "../../../components/business/browser-only/browser-only",
     "splash-content": "../../../components/business/splash-content/splash-content",
     "splash-button": "../../components/splash-button/splash-button",

@@ -14,6 +14,11 @@ export enum RouterUrl {
   ChannelInput = 'pages-other/pages/channel-input/channel-input',
 
   /**
+   * 频道初始页
+   */
+  EnterPage = 'pages-other/pages/enter-page/enter-page',
+
+  /**
    * web-view
    */
   WebView = 'pages-other/pages/web-view/web-view',

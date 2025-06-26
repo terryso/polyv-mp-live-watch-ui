@@ -1,8 +1,10 @@
-import { RouterUrl } from '@/router/enum';
+import { appEvents, eventBus } from '@/app-events/use-app-events';
+import { useSystemStore } from '@/store/system-store';
 import { useWatchAppStore } from '@/store/watch-app-store';
 import { StoreDefinition } from '../exports';
 import { useSetupPageGlobalMethod } from '../global/global-methods';
 import { useSetupGlobalOptions } from '../global/global-options';
+import { useSetupStore } from '../store/setup';
 import {
   DataTree,
   ExtractMethodOptions,
@@ -16,7 +18,6 @@ import {
   globalData,
   initSuperFinish,
 } from './types';
-import { useSetupStore } from '../store/setup';
 
 type _DefineSuperOptionsMethod<M extends MethodOptions> = M;
 
@@ -65,6 +66,8 @@ export function SuperPageOptions<
 >(options: DefineSuperPageOptions<D, M, G, StoreDefinitions>) {
   const originOnLoad = options.onLoad;
   const originOnUnload = options.onUnload;
+  const orginOnShow = options.onShow;
+  const orginOnHide = options.onHide;
 
   // store
   const { installStore, removeStore } = useSetupStore(options);
@@ -80,7 +83,7 @@ export function SuperPageOptions<
       // 设置当前页面路径
       const watchAppStore = useWatchAppStore();
       watchAppStore.$patch({
-        currentPageRouterUrl: this.route as RouterUrl,
+        currentPageRouterUrl: this.route,
       });
 
       // 安装 store
@@ -103,6 +106,32 @@ export function SuperPageOptions<
       removeStore();
 
       destroySuperFinish(this);
+    },
+
+    // 劫持 onShow
+    onShow() {
+      if (orginOnShow) {
+        orginOnShow.call(this);
+      }
+
+      const systemStore = useSystemStore();
+      systemStore.$patch({
+        miniprogramVisible: true,
+      });
+      eventBus.emit(appEvents.global.AppVisibleChange, true);
+    },
+
+    // 劫持 onHide
+    onHide() {
+      if (orginOnHide) {
+        orginOnHide.call(this);
+      }
+
+      const systemStore = useSystemStore();
+      systemStore.$patch({
+        miniprogramVisible: false,
+      });
+      eventBus.emit(appEvents.global.AppVisibleChange, false);
     },
   };
 

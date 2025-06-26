@@ -1,4 +1,8 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
+    "normal-button": "@/components/base/normal-button/normal-button",
+    "page-popup": "@/components/base/popup/popup"
+  }
 }

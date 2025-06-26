@@ -1,4 +1,6 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "form-checkbox": "@/components/base/form/components/form-checkbox/form-checkbox"
+  }
 }

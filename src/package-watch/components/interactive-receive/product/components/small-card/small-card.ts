@@ -128,7 +128,7 @@ SuperComponent({
       const interactReceiveStore = useInteractReceiveStore();
       if (data.productData.productPushRule === ProductPushRule.SmallCard) {
         interactReceiveStore.$patch({ productBubbleVisible: true });
-        this.setData({ good: data.productData, bubbleVisible: true });
+        this.setData({ good: data.productData, bubbleVisible: true, hotTimes: 0 });
         this.enterAnimation();
       }
     },
@@ -184,14 +184,11 @@ SuperComponent({
     },
 
     leaveAnimation() {
-      // if (!this.data.animationInstance) return;
-      // this.data.animationInstance.translateX(0).step();
       const animation = wx.createAnimation({
         duration: 500,
         timingFunction: 'ease',
       });
       animation.translateX(100).step();
-      // animation.scale(2, 2).step();
       this.setData({
         animation: animation.export(),
       });

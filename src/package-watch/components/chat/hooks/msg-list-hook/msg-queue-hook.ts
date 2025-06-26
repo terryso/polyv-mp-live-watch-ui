@@ -2,10 +2,10 @@ import { useContractHistory, useContractQueue } from './contract-history-hook';
 import { ChatMsgListHookOptions } from './types';
 import { ChatMsgType, ChatMsgSource, ChatEvents } from '@polyv/live-watch-miniprogram-sdk';
 import { getWatchCore } from '@/core/watch-sdk';
-import { RenderPosition } from '@/plugins/virtual-list/types';
+import { RenderPosition } from '@/package-watch/plugins/virtual-list/types';
 import { useChatMsgStore } from '@/store/chat-msg-store';
 import { useChatStore } from '@/store/chat-store';
-import { VirtualListEvent } from '@/plugins/virtual-list/events';
+import { VirtualListEvent } from '@/package-watch/plugins/virtual-list/events';
 
 export const useChatMsgQueue = (hookOptions: ChatMsgListHookOptions) => {
   const chatStore = useChatStore();

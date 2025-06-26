@@ -1,8 +1,8 @@
 {
   "pages": [
     "pages-other/pages/channel-login/channel-login",
+    "pages-other/pages/enter-page/enter-page",
     "pages-other/pages/web-view/web-view",
-    "pages-other/pages/test-page/test-page",
     "pages-other/pages/error-page/error-page"
   ],
   "subPackages": [
@@ -33,22 +33,6 @@
     "navigationBarTitleText": "polyv观看端",
     "navigationBarTextStyle": "black"
   },
-  "usingComponents": {
-    "mini-icon": "./components/base/mini-icon/mini-icon",
-    "normal-button": "./components/base/normal-button/normal-button",
-    "form-wrap": "./components/base/form/structure/form-wrap/form-wrap",
-    "form-item": "./components/base/form/structure/form-item/form-item",
-    "form-input": "./components/base/form/components/form-input/form-input",
-    "form-number-input": "./components/base/form/components/form-number-input/form-number-input",
-    "form-phone-input": "./components/base/form/components/form-phone-input/from-phone-input",
-    "form-sms-verify-code": "./components/base/form/components/form-sms-verify-code/form-sms-verify-code",
-    "form-checkbox": "./components/base/form/components/form-checkbox/form-checkbox",
-    "form-protocol": "./components/base/form/components/form-protocol/form-protocol",
-    "form-select": "./components/base/form/components/form-select/form-select",
-    "global-page": "./components/global-page/global-page",
-    "page-popup": "./components/base/popup/popup",
-    "title-bar": "./components/base/title-bar/title-bar"
-  },
   "sitemapLocation": "sitemap.json",
-  "darkmode": true
+  "darkmode": false
 }

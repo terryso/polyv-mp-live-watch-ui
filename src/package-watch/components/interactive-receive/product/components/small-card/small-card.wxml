@@ -6,13 +6,13 @@
     animation="{{animation}}"
   >
     <!-- 热卖中 -->
-    <!-- <hot-times-label
-      hidden="{{!hotEffectEnabled}}"
+    <hot-times-label
+      hidden="{{!(hotEffectEnabled && hotTimes >= 1)}}"
       good="{{good}}"
       hot-effect-tip-option="{{hotEffectTipOption}}"
       hotTimes="{{hotTimes}}"
       lastHotTimes="{{lastHotTimes}}"
-    /> -->
+    />
     <view class="c-product-small-card__container" style="background-image: url({{bubbleBg}});">
       <!-- 商品图片 -->
       <view
@@ -69,9 +69,8 @@
     </view>
 
     <!-- 关闭按钮 -->
-    <!-- {{(hotEffectEnabled && hotTimes !== 0) ? 'c-product-small-card__close__top' : ''}} -->
     <view
-      class="c-product-small-card__close"
+      class="c-product-small-card__close {{(hotEffectEnabled && hotTimes >= 1) ? 'c-product-small-card__close__top' : ''}}"
       style="background-image: url({{closeIcon}});"
       catch:tap="closeSmallCard"
     ></view>

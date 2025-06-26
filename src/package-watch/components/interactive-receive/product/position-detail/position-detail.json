@@ -1,8 +1,10 @@
 {
   "component": true,
   "usingComponents": {
+    "normal-button": "@/components/base/normal-button/normal-button",
     "product-item": "../components/product-item/product-item",
     "rich-text-render": "../../../../../components/base/rich-text-render/rich-text-render",
-    "buy-button": "../components/buy-button/buy-button"
+    "buy-button": "../components/buy-button/buy-button",
+    "page-popup": "@/components/base/popup/popup"
   }
 }

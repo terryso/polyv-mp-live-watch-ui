@@ -1,0 +1,126 @@
+<page-popup
+  model:visible="{{ visible }}"
+  title="{{$lang['taskActivity.rewardReceive.title']}}"
+  fill-body-section="{{true}}"
+>
+  <!-- 表单 -->
+  <view
+    wx:if="{{acceptType === RewardAcceptType.Form}}"
+    class="c-mobile-task-reward-receive__form {{ isReadonly ? 'c-mobile-task-reward-receive__form--readonly' : '' }}"
+  >
+    <view class="c-mobile-task-reward-receive__form__content">
+      <view
+        wx:for="{{formList}}"
+        wx:for-item="item"
+        wx:for-index="index"
+        wx:key="index"
+      >
+        <!-- 基础的输入框 -->
+        <view
+          wx:if="{{item.simpleFormType}}"
+          class="c-mobile-task-reward-receive__form-item {{item.required && !isReadonly ? 'c-mobile-task-reward-receive__form-item--required' : ''}}"
+        >
+          <view class="c-mobile-task-reward-receive__form-item__label">{{ item.rendenLabel }}</view>
+          <view class="c-mobile-task-reward-receive__form-item__content">
+            <input
+              wx:if="{{!isReadonly}}"
+              class="c-mobile-task-reward-receive__form-item__input"
+              data-index="{{index}}"
+              readonly="{{isReadonly}}"
+              value="{{item.value}}"
+              placeholder="{{item.rendenPlaceholder}}"
+              bindinput="onInput"
+            />
+            <view wx:else>{{ item.value || '' }}</view>
+          </view>
+        </view>
+
+        <!-- 手机号码 -->
+        <view
+          wx:if="{{item.type === RewardAcceptFormType.UserPhone}}"
+          class="c-mobile-task-reward-receive__form-item {{item.required && !isReadonly ? 'c-mobile-task-reward-receive__form-item--required' : ''}}"
+        >
+          <view class="c-mobile-task-reward-receive__form-item__label">{{ item.rendenLabel }}</view>
+          <view class="c-mobile-task-reward-receive__form-item__content">
+            <input
+              wx:if="{{!isReadonly}}"
+              class="c-mobile-task-reward-receive__form-item__input"
+              data-index="{{index}}"
+              readonly="{{isReadonly}}"
+              value="{{item.value}}"
+              placeholder="{{item.rendenPlaceholder}}"
+              type="number"
+              bindinput="onInput"
+            />
+            <view wx:else>{{ item.value || '' }}</view>
+          </view>
+        </view>
+
+        <!-- 地址输入框 -->
+        <view
+          wx:if="{{item.type === RewardAcceptFormType.Address && !isReadonly}}"
+          class="c-mobile-task-reward-receive__form-item {{ item.required ? 'c-mobile-task-reward-receive__form-item--required' : '' }}"
+        >
+          <view class="c-mobile-task-reward-receive__form-item__label">{{ item.rendenLabel }}</view>
+          <view class="c-mobile-task-reward-receive__form-item__content">
+            <picker mode="region" bindchange="onRegionChange">
+              <view class="c-mobile-task-reward-receive__form-item__address-picker">
+                <input
+                  class="c-mobile-task-reward-receive__form-item__input"
+                  disabled="{{true}}"
+                  value="{{areaPickerText}}"
+                  placeholder="{{$lang['taskActivity.rewardReceive.addressPlaceholder']}}"
+                />
+                <mini-icon icon="arrow-down" icon-class="c-mobile-task-reward-receive__form-item__address-picker__icon" />
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <view
+          wx:if="{{item.type === RewardAcceptFormType.Address}}"
+          class="c-mobile-task-reward-receive__form-item {{item.required && !isReadonly ? 'c-mobile-task-reward-receive__form-item--required' : ''}}"
+        >
+          <view class="c-mobile-task-reward-receive__form-item__label">
+            {{ isReadonly ? $lang['taskActivity.rewardReceive.addressDetail2'] : $lang['taskActivity.rewardReceive.addressDetail'] }}
+          </view>
+          <view class="c-mobile-task-reward-receive__form-item__content">
+            <textarea
+              wx:if="{{!isReadonly}}"
+              class="c-mobile-task-reward-receive__form-item__textarea"
+              data-index="{{index}}"
+              placeholder="{{item.rendenPlaceholder}}"
+              auto-height="{{true}}"
+              value="{{item.value}}"
+              bindinput="onInput"
+            ></textarea>
+            <view wx:else>
+              {{ item.value || '' }}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view
+      wx:if="{{!isReadonly}}"
+      class="c-mobile-task-reward-receive__submit"
+    >
+      <normal-button
+        block
+        text="{{$lang['base.submit']}}"
+        bind:tap="submitForm"
+      />
+    </view>
+  </view>
+
+  <!-- 二维码 -->
+  <view
+    wx:if="{{acceptType === RewardAcceptType.QrCode}}"
+    class="c-mobile-task-reward-receive__qrcode"
+  >
+    <image class="c-mobile-task-reward-receive__qrcode__image" src="{{qrCode}}" bind:tap="openQrcode" />
+
+    <view class="c-mobile-task-reward-receive__qrcode__tips">{{ qrCodeTips }}</view>
+  </view>
+</page-popup>

@@ -1,10 +1,13 @@
-import { SuperComponent, Prop } from '@/super-mini/exports';
+import { SuperComponent, Prop, tupleDefinition } from '@/super-mini/exports';
 import { defType } from '@/utils/types';
-import { ProductData, ProductType } from '@polyv/live-watch-miniprogram-sdk';
+import { ProductData, ProductType, ProductClickTimesData } from '@polyv/live-watch-miniprogram-sdk';
 import { useProductBuyButton } from '../../hooks/use-product';
 import { appEvents, eventBus } from '@/app-events/use-app-events';
+import { useInteractReceiveStore } from '@/store/interact-receive-store';
 
 SuperComponent({
+  mapStores: tupleDefinition(useInteractReceiveStore),
+
   options: {
     styleIsolation: 'shared',
   },
@@ -14,6 +17,7 @@ SuperComponent({
     number: Prop.number,
     hideNumber: Prop.bool.def(false),
     showButton: Prop.bool.def(true),
+    productClickTimesData: Prop.object<ProductClickTimesData>(),
   },
 
   data: {
@@ -34,7 +38,7 @@ SuperComponent({
   observers: {
     good() {
       this.initData();
-    }
+    },
   },
 
   methods: {
@@ -99,6 +103,6 @@ SuperComponent({
 
     onClickPosition() {
       eventBus.emit(appEvents.interaction.OpenProductJobDetail, this.data.good);
-    }
+    },
   },
 });

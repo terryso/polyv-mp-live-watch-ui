@@ -6,6 +6,8 @@
   background="#fff"
 >
   <view class="c-product-list">
+    <view wx:if="{{tagExpand}}" class="c-product-list__mask"></view>
+    <!-- 搜索 -->
     <view class="c-product-list__search">
       <form-input
         model:value="{{ keyword }}"
@@ -17,6 +19,15 @@
       />
     </view>
 
+    <!-- 标签 -->
+    <product-label
+      wx:if="{{!keyword}}"
+      model:current-tag-id="{{ currentTagId }}"
+      model:tag-expand="{{tagExpand}}"
+      bind:click-item="onClickTagItem"
+    />
+
+    <!-- 数量 -->
     <view
       wx:if="{{ !isKeywordSearch && products.length }}"
       class="c-product-list__total"
@@ -45,6 +56,7 @@
             <product-item
               number="{{ product.showId }}"
               good="{{ product }}"
+              product-click-times-data="{{ productClickTimesData }}"
             />
           </view>
         </view>

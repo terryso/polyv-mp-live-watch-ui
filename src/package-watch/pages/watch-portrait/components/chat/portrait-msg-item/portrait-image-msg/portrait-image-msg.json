@@ -1,6 +1,7 @@
 {
   "component": true,
   "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
     "portrait-msg-container": "../_msg-container/msg-container",
     "portrait-msg-avatar": "../_msg-avatar/portrait-msg-avatar",
     "portrait-msg-actor": "../_msg-user-actor/portrait-mst-actor",

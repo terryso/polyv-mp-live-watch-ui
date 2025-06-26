@@ -9,6 +9,7 @@ import { bindPlayerModuleEvent } from './bind-sdk-events/bind-player-module-even
 import { bindUserModuleEvent } from './bind-sdk-events/bind-user-module-event';
 import { bindWatchCoreEvents } from './bind-sdk-events/bind-watch-core-event';
 import { toWatchCoreProcedure } from './procedure';
+import { bindTaskActivityEvents } from './bind-sdk-events/bind-task-activity-events';
 
 /**
  * 观看页核心模块实例
@@ -47,6 +48,7 @@ export function initWatchCore(channelId: string): PolyvWatchCore {
   bindChatModuleEvent();
   bindConnectMicModuleEvent();
   bindUserModuleEvent();
+  bindTaskActivityEvents();
   useInteractReceiveModuleEvent();
 
   toWatchCoreProcedure();

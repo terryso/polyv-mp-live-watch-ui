@@ -36,7 +36,7 @@
     },
     "disableUseStrict": false,
     "minifyWXML": true,
-    "condition": true,
+    "condition": false,
     "compileWorklet": false,
     "swc": false
   },

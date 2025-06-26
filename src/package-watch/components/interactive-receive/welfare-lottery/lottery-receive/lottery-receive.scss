@@ -20,6 +20,17 @@
 
 .c-welfare-lottery__receive__form-item {
   display: flex;
+  align-items: flex-start;
+}
+
+.c-welfare-lottery__receive__form-item__address-picker {
+  position: relative;
+}
+.c-welfare-lottery__receive__form-item__address-picker__icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .c-welfare-lottery__receive__form-item--required {
@@ -50,6 +61,15 @@
   height: 50px;
   border: none;
   outline: none;
+}
+
+.c-welfare-lottery__receive__form-item__textarea {
+  display: flex;
+  width: 100%;
+  padding-top: 15px;
+  border: none;
+  outline: none;
+  min-height: 60px;
 }
 
 .c-welfare-lottery__receive__privacy {

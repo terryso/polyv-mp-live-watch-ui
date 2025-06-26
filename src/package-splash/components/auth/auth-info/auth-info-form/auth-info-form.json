@@ -1,4 +1,13 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "form-wrap": "@/components/base/form/structure/form-wrap/form-wrap",
+    "form-item": "@/components/base/form/structure/form-item/form-item",
+    "form-input": "@/components/base/form/components/form-input/form-input",
+    "form-number-input": "@/components/base/form/components/form-number-input/form-number-input",
+    "form-phone-input": "@/components/base/form/components/form-phone-input/from-phone-input",
+    "form-sms-verify-code": "@/components/base/form/components/form-sms-verify-code/form-sms-verify-code",
+    "form-protocol": "@/components/base/form/components/form-protocol/form-protocol",
+    "form-select": "@/components/base/form/components/form-select/form-select"
+  }
 }

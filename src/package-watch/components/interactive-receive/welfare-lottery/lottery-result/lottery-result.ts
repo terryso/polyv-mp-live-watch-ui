@@ -32,11 +32,13 @@ SuperComponent({
         this.closeLotteryResult,
         this,
       );
+      eventBus.on(appEvents.interaction.CloseWelfareAllDialog, this.closeLotteryResult, this);
     },
 
     detached() {
       eventBus.off(appEvents.interaction.OpenWelfareLotteryResultDialog, this.openLotteryResult);
       eventBus.off(appEvents.interaction.CloseWelfareLotteryResultDialog, this.closeLotteryResult);
+      eventBus.off(appEvents.interaction.CloseWelfareAllDialog, this.closeLotteryResult);
     },
   },
 
@@ -121,6 +123,7 @@ SuperComponent({
     openReceive() {
       this.closeLotteryResult();
       eventBus.emit(appEvents.interaction.OpenWelfareLotteryReceiveDialog, {
+        backType: 'result',
         lotteryId: this.data.lotteryDetail?.lotteryId,
       });
     },

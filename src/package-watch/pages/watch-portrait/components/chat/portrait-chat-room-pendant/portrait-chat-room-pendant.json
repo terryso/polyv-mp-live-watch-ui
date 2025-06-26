@@ -4,6 +4,7 @@
     "push-card": "../../../../../components/interactive-receive/push-card/push-card",
     "welfare-lottery-pendant": "../../../../../components/interactive-receive/welfare-lottery/lottery-pendant/lottery-pendant",
     "chat-like": "../../../../../components/chat/chat-like/chat-like",
-    "small-card-bubble": "../../../../../components/interactive-receive/product/components/small-card/small-card"
+    "small-card-bubble": "../../../../../components/interactive-receive/product/components/small-card/small-card",
+    "task-activity-pendant": "../../../../../components/task-activity/task-activity-pendant/task-activity-pendant"
   }
 }

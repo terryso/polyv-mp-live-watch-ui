@@ -7,9 +7,9 @@ import {
   VirtualList,
   getDefBoundaryState,
   idPrefix,
-} from '@/plugins/virtual-list/exports';
+} from '@/package-watch/plugins/virtual-list/exports';
 import { useChatMsgStore } from '@/store/chat-msg-store';
-import { RenderPosition } from '@/plugins/virtual-list/types';
+import { RenderPosition } from '@/package-watch/plugins/virtual-list/types';
 import { appEvents, eventBus } from '@/app-events/use-app-events';
 import {
   ChatMsgListHookOptions,

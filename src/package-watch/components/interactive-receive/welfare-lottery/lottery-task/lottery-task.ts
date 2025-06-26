@@ -7,6 +7,7 @@ import {
   WelfareLotteryFinishData,
   WelfareLotteryCondition,
   WelfareLotteryEvents,
+  WelfareLotteryEventsRelation,
 } from '@polyv/live-watch-miniprogram-sdk';
 
 SuperComponent({
@@ -23,8 +24,14 @@ SuperComponent({
     attached() {
       eventBus.on(appEvents.interaction.OpenWelfareLotteryTaskDialog, this.openLotteryTask, this);
       eventBus.on(appEvents.interaction.CloseWelfareLotteryTaskDialog, this.closeLotteryTask, this);
+      eventBus.on(appEvents.interaction.CloseWelfareAllDialog, this.closeLotteryTask, this);
 
       const watchCore = getWatchCore();
+      watchCore.welfareLottery.eventEmitter.on(
+        WelfareLotteryEvents.StartLottery,
+        this.onLotteryStart,
+        this,
+      );
       watchCore.welfareLottery.eventEmitter.on(
         WelfareLotteryEvents.EndLottery,
         this.closeLotteryTask,
@@ -35,8 +42,13 @@ SuperComponent({
     detached() {
       eventBus.off(appEvents.interaction.OpenWelfareLotteryTaskDialog, this.openLotteryTask);
       eventBus.off(appEvents.interaction.CloseWelfareLotteryTaskDialog, this.closeLotteryTask);
+      eventBus.off(appEvents.interaction.CloseWelfareAllDialog, this.closeLotteryTask);
 
       const watchCore = getWatchCore();
+      watchCore.welfareLottery.eventEmitter.off(
+        WelfareLotteryEvents.StartLottery,
+        this.onLotteryStart,
+      );
       watchCore.welfareLottery.eventEmitter.off(
         WelfareLotteryEvents.EndLottery,
         this.closeLotteryTask,
@@ -51,10 +63,18 @@ SuperComponent({
       });
     },
 
+    onLotteryStart(data: WelfareLotteryEventsRelation[WelfareLotteryEvents.StartLottery]) {
+      eventBus.emit(appEvents.interaction.CloseWelfareAllDialog);
+      this.openLotteryTask({
+        lotteryId: data.lotteryId,
+        lotteryDetail: data.lotteryDetail,
+      });
+    },
+
     /**
      * 打开抽奖任务
      */
-    async openLotteryTask(data?: { lotteryId: string }) {
+    async openLotteryTask(data?: { lotteryId: string; lotteryDetail?: WelfareLotteryDetail }) {
       const watchCore = getWatchCore();
 
       let lotteryId = data?.lotteryId;
@@ -67,7 +87,11 @@ SuperComponent({
         return;
       }
 
-      const lotteryDetail = await watchCore.welfareLottery.getLotteryDetail(lotteryId);
+      let lotteryDetail = data?.lotteryDetail;
+      if (!lotteryDetail) {
+        lotteryDetail = await watchCore.welfareLottery.getLotteryDetail(lotteryId);
+      }
+
       const finishData = await watchCore.welfareLottery.getLotteryFinishData(lotteryId);
 
       this.setData({

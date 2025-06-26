@@ -1,4 +1,4 @@
-import { setNavigationBarTitle } from '@/common/global-handler/global-handler';
+import { loadDinBlodFont, setNavigationBarTitle } from '@/common/global-handler/global-handler';
 import { useChannelInfoStore } from '@/store/channel-info-store';
 import { useGlobalStore } from '@/store/global-store';
 import { useThemeStore } from '@/store/theme-store';
@@ -35,6 +35,8 @@ SuperPage({
     }
 
     setNavigationBarTitle();
+
+    loadDinBlodFont();
   },
 
   onShareAppMessage() {

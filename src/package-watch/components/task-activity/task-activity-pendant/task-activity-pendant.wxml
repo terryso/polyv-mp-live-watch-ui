@@ -1,0 +1,5 @@
+<view
+  wx:if="{{currentActivityData}}"
+  class="c-chat-room-pendant__item c-task-activity-pendant"
+  bind:tap="onClickPendant"
+></view>

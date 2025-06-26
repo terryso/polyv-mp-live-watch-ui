@@ -25,6 +25,13 @@
 
   <!-- 福利抽奖弹窗 -->
   <welfare-lottery-dialog />
+
+  <!-- 任务活动弹层 -->
+  <task-activity-dialog />
+  <!-- 任务活动奖励弹层 -->
+  <task-reward-popup />
+  <!-- 任务活动奖励领取弹层 -->
+  <task-reward-receive />
 </block>
 
 <!-- 快照页 -->

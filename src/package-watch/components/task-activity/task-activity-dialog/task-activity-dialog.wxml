@@ -1,0 +1,84 @@
+<page-popup
+  model:visible="{{ visible }}"
+  show-header="{{ false }}"
+  fill-body-section="{{true}}"
+  closable="{{false}}"
+>
+  <view class="c-task-activity-dialog">
+    <view class="c-task-activity-dialog__header">
+      <view class="c-task-activity-dialog__header__title"></view>
+
+      <view
+        class="c-task-activity-dialog__my"
+        bind:tap="openReward"
+      >
+        <text>{{ $lang['taskActivity.myReward'] }}</text>
+        <mini-icon icon="arrow-right" icon-class="c-task-activity-dialog__my__icon" />
+      </view>
+    </view>
+    <view class="c-task-activity-dialog__body">
+      <view
+        wx:for="{{renderList}}"
+        wx:key="idndex"
+        wx:for-item="item"
+        wx:for-index="index"
+        class="c-task-activity-dialog__item c-task-activity-dialog__item--{{item.status}}"
+      >
+        <view
+          class="c-task-activity-dialog__item__icon c-task-activity-dialog__item__icon--{{item.reachCondition.type}}"
+        ></view>
+
+        <!-- 标题 -->
+        <view class="c-task-activity-dialog__item__title">{{ item.renderTitle }}</view>
+
+        <!-- 结束时间 -->
+        <div class="c-task-activity-dialog__item__end">{{ item.renderEndTime }}</div>
+
+        <!-- 任务进度 -->
+        <block wx:if="{{item.status === TaskActivityStatus.InProgress}}">
+          <view
+            wx:if="{{item.reachCondition.type === TaskActivityType.Sign}}"
+            class="c-task-activity-dialog__item__progress"
+          >
+            {{ item.renderProgressSign }}
+          </view>
+
+          <view
+            wx:if="{{item.reachCondition.type === TaskActivityType.Online}}"
+            class="c-task-activity-dialog__item__progress"
+          >
+            <text class="c-task-activity-dialog__item__progress__prefix">{{ $lang['taskActivity.onlineSurplus'] }}</text>
+            <basic-countdown
+              time="{{item.renderCountdown}}"
+              hide-zero-hour="{{true}}"
+              bind:count-down-finish="onCountDownFinish"
+            />
+          </view>
+        </block>
+
+        <!-- 已完成文案 -->
+        <view
+          wx:if="{{item.status === TaskActivityStatus.Finish}}"
+          class="c-task-activity-dialog__item__finish"
+        >
+          <block wx:if="{{item.rewardStatus === TaskRewardStatus.IssuedLimit}}">
+            {{ $lang['taskActivity.rewardStatus.limit'] }}
+          </block>
+          <block wx:else>
+            {{ $lang['taskActivity.finish'] }}
+          </block>
+        </view>
+
+        <!-- 按钮 -->
+        <view
+          wx:if="{{item.renderButtonText}}"
+          class="c-task-activity-dialog__item__btn c-task-activity-dialog__item__btn--{{item.status}}"
+          data-item="{{item}}"
+          bind:tap="onClickBtn"
+        >
+          {{item.renderButtonText}}
+        </view>
+      </view>
+    </view>
+  </view>
+</page-popup>

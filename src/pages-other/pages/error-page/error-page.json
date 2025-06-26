@@ -1,3 +1,8 @@
 {
-  "navigationStyle": "custom"
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "global-page": "@/components/global-page/global-page",
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
+    "normal-button": "@/components/base/normal-button/normal-button"
+  }
 }

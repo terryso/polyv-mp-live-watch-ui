@@ -1,7 +1,9 @@
 {
   "component": true,
   "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
     "popup-body": "../components/popup-body/popup-body",
-    "lottery-button": "../components/lottery-button/lottery-button"
+    "lottery-button": "../components/lottery-button/lottery-button",
+    "form-protocol": "@/components/base/form/components/form-protocol/form-protocol"
   }
 }

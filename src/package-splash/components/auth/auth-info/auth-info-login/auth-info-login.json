@@ -1,4 +1,8 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "form-wrap": "@/components/base/form/structure/form-wrap/form-wrap",
+    "form-item": "@/components/base/form/structure/form-item/form-item",
+    "form-phone-input": "@/components/base/form/components/form-phone-input/from-phone-input"
+  }
 }

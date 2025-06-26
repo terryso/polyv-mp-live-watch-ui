@@ -1,0 +1,92 @@
+.c-product-label {
+  height: 42px;
+  background: #fff;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 101;
+
+  &::after {
+    content: '';
+    width: 80px;
+    height: 42px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 39%);
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 9;
+    pointer-events: none;
+  }
+}
+
+.c-product-label__scroll-view {
+  background: #fff;
+  position: relative;
+  z-index: 8;
+}
+
+.c-product-label__inner {
+  background: #fff;
+  padding: 8px 60px 8px 12px;
+  display: inline-flex;
+  flex-wrap: nowrap;
+}
+
+.c-product-label__expand {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  z-index: 10;
+  background: #fff;
+}
+.c-product-label__expand__icon {
+  font-size: 20px;
+  color: rgba(#000, 0.4);
+}
+
+.c-product-label__item {
+  white-space: nowrap;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 13px;
+  padding: 0 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 12px;
+  color: rgba(#000, 0.6);
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+.c-product-label__item--active {
+  border-color: #3F76FC;
+  color: #3F76FC;
+}
+
+.c-product-label--expand {
+  &::after {
+    display: none;
+  }
+  .c-product-label__scroll-view {
+    max-height: 250px;
+  }
+  .c-product-label__inner {
+    flex-wrap: wrap;
+    display: block;
+    padding-right: 12px;
+  }
+  .c-product-label__expand {
+    float: right;
+    transform: rotateZ(180deg);
+    position: initial;
+    right: initial;
+    top: initial;
+  }
+}

@@ -6,7 +6,7 @@ import { getWatchCore } from '@/core/watch-sdk';
 import { useChatMsgStore } from '@/store/chat-msg-store';
 import { isUndefined } from '@/utils/types';
 import { AnyFunc } from '@/interfaces/common';
-import { VirtualListEvent } from '@/plugins/virtual-list/events';
+import { VirtualListEvent } from '@/package-watch/plugins/virtual-list/events';
 import { useSendMsg } from '@/package-watch/components/chat/hooks/send-msg-hook/send-msg-hook';
 
 /**

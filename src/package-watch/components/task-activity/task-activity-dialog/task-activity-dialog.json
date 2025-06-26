@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "page-popup": "@/components/base/popup/popup",
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
+    "basic-countdown": "../../../../components/base/basic-countdown/basic-countdown"
+  }
+}

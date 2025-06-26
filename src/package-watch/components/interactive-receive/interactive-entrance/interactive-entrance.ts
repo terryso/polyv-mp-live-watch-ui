@@ -20,6 +20,15 @@ SuperComponent({
     checkInData: defType<CheckInData>(),
   },
 
+  lifetimes: {
+    attached() {
+      eventBus.on(appEvents.interaction.OpenCheckIn, this.openCheckInPopup, this);
+    },
+    detached() {
+      eventBus.off(appEvents.interaction.OpenCheckIn, this.openCheckInPopup);
+    },
+  },
+
   computed: {
     checkInVisible() {
       return this.data.interactReceiveState.checkInEntryVisible;
@@ -34,7 +43,7 @@ SuperComponent({
       if (res.code === 200) {
         eventBus.emit(appEvents.interaction.ShowCheckInList, res.data);
       } else if (res.code === 201) {
-        eventBus.emit(appEvents.interaction.OpenCheckIn);
+        eventBus.emit(appEvents.interaction.OpenCheckInPopper);
       }
     },
   },

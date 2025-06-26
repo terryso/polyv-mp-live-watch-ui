@@ -1,6 +1,7 @@
 {
   "component": true,
   "usingComponents": {
-    "check-in-popper": "./check-in-popper/check-in-popper"
+    "check-in-popper": "./check-in-popper/check-in-popper",
+    "page-popup": "@/components/base/popup/popup"
   }
 }
