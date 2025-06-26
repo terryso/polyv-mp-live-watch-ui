@@ -1,5 +1,5 @@
 import { ChatMsgType } from '@polyv/live-watch-miniprogram-sdk';
-import { VirtualList, InitialResponse } from '@/plugins/virtual-list/exports';
+import { VirtualList, InitialResponse } from '@/package-watch/plugins/virtual-list/exports';
 
 /** 虚拟列表对象类型 */
 export type VirtualListInstance = VirtualList<ChatMsgType>;

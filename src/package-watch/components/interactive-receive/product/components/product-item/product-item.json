@@ -1,6 +1,8 @@
 {
   "component": true,
   "usingComponents": {
-    "buy-button": "../buy-button/buy-button"
+    "normal-button": "@/components/base/normal-button/normal-button",
+    "buy-button": "../buy-button/buy-button",
+    "hot-times-label": "../hot-times-label/hot-times-label"
   }
 }

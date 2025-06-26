@@ -1,4 +1,7 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "normal-button": "@/components/base/normal-button/normal-button",
+    "page-popup": "@/components/base/popup/popup"
+  }
 }

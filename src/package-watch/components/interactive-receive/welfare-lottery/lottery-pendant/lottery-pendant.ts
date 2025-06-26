@@ -71,7 +71,7 @@ SuperComponent({
       const pendantList = await watchCore.interactReceive.getPendantList();
       const pendant = pendantList.find(item => item.type === InteractPendantType.WelfareLottery);
       if (pendant) {
-        // await this.initLottery(pendant.pandantId);
+        await this.initLottery(pendant.pandantId);
       }
     },
 

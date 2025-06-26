@@ -2,16 +2,17 @@
  * @file 互动功能相关全局事件
  */
 export const interactionEvents = {
+  OpenCheckIn: 'OpenCheckIn',
   /**
    * 打开签到弹窗
    * @param {boolean} visible 显示状态
    */
-  OpenCheckIn: 'OpenCheckIn',
+  OpenCheckInPopper: 'OpenCheckInPopper',
   /**
    * 关闭签到弹窗
    * @param {boolean} visible 显示状态
    */
-  CloseCheckIn: 'CloseCheckIn',
+  CloseCheckInPopper: 'CloseCheckInPopper',
   /**
    * 点击签到
    */
@@ -38,6 +39,10 @@ export const interactionEvents = {
    * 打开大卡片弹窗
    */
   OpenProductBigCardDialog: 'OpenProductBigCardDialog',
+  /**
+   * 关闭福利抽奖窗口
+   */
+  CloseWelfareAllDialog: 'CloseWelfareAllDialog',
   /**
    * 打开福利抽奖任务窗口
    */

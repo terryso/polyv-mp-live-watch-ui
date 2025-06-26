@@ -1,7 +1,8 @@
 {
   "usingComponents": {
+    "global-page": "@/components/global-page/global-page",
     "browser-only": "../../../components/business/browser-only/browser-only",
-    "player-main": "components/player/player-main/player-main",
+    "player-main": "./components/player/player-main/player-main",
     "connect-mic-list": "../../components/connect-mic/connect-mic-list/connect-mic-list",
     "connect-mic-pendant": "../../components/connect-mic/connect-mic-pendant/connect-mic-pendant",
     "portrait-msg-input": "./components/msg-input/portrait-msg-input",
@@ -9,6 +10,9 @@
     "position-detail-popup": "../../components/interactive-receive/product/position-detail/position-detail",
     "welfare-lottery-dialog": "../../components/interactive-receive/welfare-lottery/lottery-dialog/lottery-dialog",
     "big-card-dialog": "../../components/interactive-receive/product/components/big-card/big-card",
+    "task-activity-dialog": "../../components/task-activity/task-activity-dialog/task-activity-dialog",
+    "task-reward-popup": "../../components/task-activity/task-reward-popup/task-reward-popup",
+    "task-reward-receive": "../../components/task-activity/task-reward-receive/task-reward-receive",
     "watch-portrait-layout": "./layout/watch-portrait-layout"
   },
   "navigationStyle": "custom"

@@ -1,0 +1,33 @@
+<view wx:if="{{labelList.length > 1}}" class="c-product-label {{ tagExpand ? 'c-product-label--expand' : '' }}">
+  <view wx:if="{{!tagExpand}}" class="c-product-label__expand" bindtap="onClickExpand">
+    <mini-icon icon="arrow-down" icon-class="c-product-label__expand__icon" />
+  </view>
+
+  <scroll-view
+    class="c-product-label__scroll-view"
+    scroll-x="{{!tagExpand}}"
+    scroll-y="{{tagExpand}}"
+    scroll-into-view="{{scrollIntoViewId}}"
+    scroll-into-view-offset="{{-50}}"
+    show-scrollbar="{{false}}"
+    bindscrolltolower="onScrollTolower"
+  >
+    <view class="c-product-label__inner {{ tagExpand ? 'c-product-label__inner--expand' : '' }}">
+      <view wx:if="{{tagExpand}}" class="c-product-label__expand" bindtap="onClickExpand">
+        <mini-icon icon="arrow-down" icon-class="c-product-label__expand__icon" />
+      </view>
+      <view
+        wx:for="{{labelList}}"
+        wx:for-item="item"
+        wx:for-index="index"
+        wx:key="index"
+        id="product-label-{{item.id}}"
+        class="c-product-label__item {{ item.id === currentTagId ? 'c-product-label__item--active' : '' }}"
+        data-item="{{item}}"
+        bindtap="onClickItem"
+      >
+        {{ item.name }}
+      </view>
+    </view>
+  </scroll-view>
+</view>

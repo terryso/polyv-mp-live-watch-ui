@@ -3,12 +3,18 @@ import { getWatchCore } from '@/core/watch-sdk';
 import { RouterUrl } from './enum';
 import { useLayoutStore } from '@/store/layout-store';
 
+// const routerPrefix = '';
+
 /**
  * 生成跳转的路由地址
  * @param routerUrl 路由地址
  */
 export function generateRedirectRouteUrl(routerUrl: RouterUrl): string {
-  return '/' + routerUrl;
+  let prefix = '';
+  for (let i = 0; i < routerUrl.split('/').length - 1; i++) {
+    prefix += '../';
+  }
+  return prefix + routerUrl;
 }
 
 /**
@@ -36,8 +42,20 @@ export function getSplashRouterUrl(): string {
  * 路由地址是否为引导页
  * @param url 路由地址
  */
-export function isSplashRouterUrl(url: RouterUrl): boolean {
-  return [RouterUrl.SplashLarge, RouterUrl.SplashNormal].includes(url);
+export function isSplashRouterUrl(url: string): boolean {
+  // return [RouterUrl.SplashLarge, RouterUrl.SplashNormal].some(val => {
+  //   return url.indexOf(val) !== -1;
+  // });
+  return isRouterUrl(url, [RouterUrl.SplashLarge, RouterUrl.SplashNormal]);
+}
+
+export function isRouterUrl(url: string, targetRouter: RouterUrl | RouterUrl[]): boolean {
+  if (typeof targetRouter === 'string') {
+    targetRouter = [targetRouter];
+  }
+  return targetRouter.some(val => {
+    return url.indexOf(val) !== -1;
+  });
 }
 
 /**

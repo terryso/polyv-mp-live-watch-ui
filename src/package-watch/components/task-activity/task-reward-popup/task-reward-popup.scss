@@ -1,0 +1,202 @@
+.c-task-reward-popup {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(144deg, #f2d1ef 0%, #fdf2df 100%);
+  &::before {
+    position: absolute;
+    top: 0;
+    right: -7px;
+    width: 216px;
+    height: 113px;
+    content: '';
+    background: linear-gradient(254deg, #ef8767 -8%, #f9dec5 57%);
+    filter: blur(70px);
+    border-radius: 50%;
+    z-index: 10;
+  }
+}
+
+.c-task-reward-popup__header {
+  height: 66px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+}
+
+.c-task-reward-popup__header__title {
+  width: 84px;
+  height: 20px;
+  background-size: contain;
+  background-image: url(getAssetsUrl('/task-activity/mobile-reward-title-cn.png'));
+  position: relative;
+
+  &::before,
+  &::after {
+    width: 15px;
+    height: 11px;
+    content: '';
+    background-position: center;
+    background-size: cover;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &::before {
+    left: -27px;
+    background-image: url(getAssetsUrl('/task-activity/mobile-title-left.png'));
+  }
+  &::after {
+    right: -27px;
+    background-image: url(getAssetsUrl('/task-activity/mobile-title-right.png'));
+  }
+}
+.c-mobile-task-reward-popup__back {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.c-mobile-task-reward-popup__back__icon {
+  display: flex;
+  font-size: 18px;
+}
+
+
+.c-task-reward-popup__body {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 12px 12px;
+  position: relative;
+}
+
+.c-task-reward-popup__scroll-view {
+  height: 100%;
+}
+
+.c-task-reward-popup__empty {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 17px;
+  color: #999999;
+  background: #fff;
+  border-radius: 12px;
+  &::before {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 12px;
+    content: '';
+    background-image: url(getAssetsUrl('/task-activity/empty-reward.png'));
+    background-size: contain;
+  }
+}
+
+.c-task-reward-popup__item {
+  position: relative;
+  z-index: 10;
+  padding: 16px;
+  margin-bottom: 8px;
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+.c-task-reward-popup__item__title {
+  padding-right: 60px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 19px;
+  color: #333a47;
+}
+
+.c-task-reward-popup__item__desc {
+  font-size: 12px;
+  line-height: 17px;
+  color: #9aa4b3;
+
+  & + & {
+    margin-top: 4px;
+  }
+}
+
+.c-task-reward-popup__item__status {
+  position: absolute;
+  top: 13px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 26px;
+
+  &.c-task-reward-popup__item__status--0,
+  &.c-task-reward-popup__item__status--2,
+  &.c-task-reward-popup__item__status--3,
+  &.c-task-reward-popup__item__status---1 {
+    color: #3f76fc;
+  }
+
+  &.c-task-reward-popup__item__status--1 {
+    color: #9aa4b3;
+  }
+
+  &.c-task-reward-popup__item__status--3 {
+    color: #fe3f52;
+  }
+}
+
+.c-task-reward-popup__item__status__icon {
+  margin-left: 2px;
+  font-size: 12px;
+}
+
+.c-task-reward-popup__item__reward-desc {
+  position: absolute;
+  top: 37px;
+  right: 18px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #9aa4b3;
+}
+
+.c-task-reward-popup__item__receive {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  height: 28px;
+  padding: 0 15px;
+  font-size: 12px;
+  color: #fe3f52;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #fe3f52;
+  border-radius: 14px;
+}

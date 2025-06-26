@@ -4,7 +4,7 @@
 
 import { ChatMsgType, ChatMsgSource } from '@polyv/live-watch-miniprogram-sdk';
 import { getWatchCore } from '@/core/watch-sdk';
-import { InitialResponse } from '@/plugins/virtual-list/types';
+import { InitialResponse } from '@/package-watch/plugins/virtual-list/types';
 import { useChatMsgStore } from '@/store/chat-msg-store';
 import { useChatStore } from '@/store/chat-store';
 import { isString } from '@/utils/string';

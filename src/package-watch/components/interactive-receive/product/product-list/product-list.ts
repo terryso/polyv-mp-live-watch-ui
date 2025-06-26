@@ -3,7 +3,12 @@ import { getWatchCore } from '@/core/watch-sdk';
 import { SuperComponent } from '@/super-mini/exports';
 import { defType } from '@/utils/types';
 import { randomSecond, sleep } from '@/utils/util';
-import { ProductData, ProductEvents, ProductEventsRelation } from '@polyv/live-watch-miniprogram-sdk';
+import {
+  ProductData,
+  ProductEvents,
+  ProductEventsRelation,
+  ProductClickTimesData,
+} from '@polyv/live-watch-miniprogram-sdk';
 
 SuperComponent({
   options: {
@@ -13,7 +18,10 @@ SuperComponent({
   data: {
     popupVisible: false,
 
-    currentTagId: '',
+    /** 当前选中的标签 */
+    currentTagId: defType<string | number>(''),
+    /** 标签是否展开 */
+    tagExpand: false,
     /** 搜索的关键词 */
     keyword: '',
     isKeywordSearch: false,
@@ -25,6 +33,10 @@ SuperComponent({
     isNoMore: false,
     /** 商品列表 */
     products: defType<ProductData[]>([]),
+    /** 商品推送点击次数信息 */
+    productClickTimesData: defType<ProductClickTimesData>(),
+    /** 当前正在推送的商品 id */
+    currentPushProductId: defType<number>(),
     /** 商品总数 */
     total: 0,
     pageNumber: 1,
@@ -82,6 +94,12 @@ SuperComponent({
         this.sleepRefreshCurrentList,
         this,
       );
+      watchCore.product.eventEmitter.on(ProductEvents.PushProduct, this.handlePushProduct, this);
+      watchCore.product.eventEmitter.on(
+        ProductEvents.ProductClickTimes,
+        this.handleProductClickTimes,
+        this,
+      );
     },
 
     unlistenProductEvents() {
@@ -96,6 +114,11 @@ SuperComponent({
       watchCore.product.eventEmitter.off(
         ProductEvents.RefreshProductList,
         this.sleepRefreshCurrentList,
+      );
+      watchCore.product.eventEmitter.off(ProductEvents.PushProduct, this.handlePushProduct);
+      watchCore.product.eventEmitter.off(
+        ProductEvents.ProductClickTimes,
+        this.handleProductClickTimes,
       );
     },
 
@@ -119,9 +142,14 @@ SuperComponent({
         isNoMore: false,
         isFirstLoadDone: false,
         keyword: '',
+        currentTagId: '',
         isKeywordSearch: false,
       });
 
+      this.getProductList(true);
+    },
+
+    onClickTagItem() {
       this.getProductList(true);
     },
 
@@ -547,6 +575,26 @@ SuperComponent({
 
       if (isInProduct) {
         this.sleepRefreshCurrentList();
+      }
+    },
+
+    // 推送商品
+    handlePushProduct(data: ProductEventsRelation[ProductEvents.PushProduct]) {
+      // 切换商品推送时，清空热卖中的显示
+      this.setData({
+        productClickTimesData: {
+          productId: data.productData.productId,
+          times: 0,
+        } as ProductClickTimesData,
+        currentPushProductId: data.productData.productId,
+      });
+    },
+    // 聊天室商品点击次数
+    handleProductClickTimes(data: ProductEventsRelation[ProductEvents.ProductClickTimes]) {
+      if (data.productId === this.data.currentPushProductId) {
+        this.setData({
+          productClickTimesData: data,
+        });
       }
     },
 

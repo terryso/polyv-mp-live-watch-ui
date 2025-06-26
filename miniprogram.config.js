@@ -27,4 +27,8 @@ module.exports = {
     contentBase: './static',
     port,
   },
+  gulpOptions: {
+    declaration: false,
+  },
+  removeComments: false,
 };

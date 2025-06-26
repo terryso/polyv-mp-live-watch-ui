@@ -89,6 +89,10 @@ SuperComponent({
       if (data.checkInData.soundEnabled !== 'N') {
         this.playSoundEffects();
       }
+
+      interactReceiveStore.$patch({
+        hasCheckIn: true,
+      });
     },
 
     /**
@@ -111,6 +115,12 @@ SuperComponent({
         checkInData: null,
       });
       this.closeCheckInPopper();
+      console.log('onStopSignIn');
+
+      const interactReceiveStore = useInteractReceiveStore();
+      interactReceiveStore.$patch({
+        hasCheckIn: false,
+      });
     },
 
     /**
@@ -118,13 +128,17 @@ SuperComponent({
      */
     onSignInSuccess() {
       eventBus.emit(appEvents.interaction.CheckInSuccess);
+      const interactReceiveStore = useInteractReceiveStore();
+      interactReceiveStore.$patch({
+        hasCheckIn: false,
+      });
     },
 
     /**
      * 处理签到失败
      */
     onSignInFail() {
-      eventBus.emit(appEvents.interaction.CloseCheckIn);
+      eventBus.emit(appEvents.interaction.CloseCheckInPopper);
       toast.error(translate('interact.checkIn.endSignIn'));
     },
 
@@ -139,11 +153,11 @@ SuperComponent({
     },
 
     openCheckInPopper(data: CheckInData) {
-      eventBus.emit(appEvents.interaction.OpenCheckIn, data);
+      eventBus.emit(appEvents.interaction.OpenCheckInPopper, data);
     },
 
     closeCheckInPopper() {
-      eventBus.emit(appEvents.interaction.CloseCheckIn);
+      eventBus.emit(appEvents.interaction.CloseCheckInPopper);
     },
 
     /** 打开签到记录弹层 */

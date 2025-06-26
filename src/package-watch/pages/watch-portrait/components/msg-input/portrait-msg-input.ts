@@ -249,6 +249,5 @@ SuperComponent({
       }
       this.closeMsgInput();
     },
-
   },
 });

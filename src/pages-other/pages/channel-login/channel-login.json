@@ -1,5 +1,8 @@
 {
   "usingComponents": {
+    "title-bar": "@/components/base/title-bar/title-bar",
+    "global-page": "@/components/global-page/global-page",
+    "normal-button": "@/components/base/normal-button/normal-button",
     "channel-input": "./channel-input/channel-input",
     "debug-panel": "./debug-panel/debug-panel"
   },

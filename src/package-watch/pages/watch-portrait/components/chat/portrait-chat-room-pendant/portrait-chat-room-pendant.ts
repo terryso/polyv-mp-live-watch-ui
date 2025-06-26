@@ -3,5 +3,8 @@ import { useInteractReceiveStore } from '@/store/interact-receive-store';
 
 SuperComponent({
   mapStores: tupleDefinition(useInteractReceiveStore),
-  data: {},
+
+  options: {
+    styleIsolation: 'shared',
+  },
 });

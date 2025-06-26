@@ -1,6 +1,7 @@
 {
   "component": true,
   "usingComponents": {
-    "basic-input": "../basic-input/basic-input"
+    "basic-input": "../basic-input/basic-input",
+    "page-popup": "@/components/base/popup/popup"
   }
 }

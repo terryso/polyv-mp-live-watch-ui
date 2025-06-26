@@ -2,6 +2,12 @@ import { useLangStore } from '@/store/lang-store';
 import { i18nData } from './i18ns/index';
 import { LangType } from './lang-enum';
 import { LangData, LangKey } from './types';
+import { UniversalParams } from '@/interfaces/common';
+
+/** 替换多语言中的字符串模板 */
+function replace(key: string, value: string, str: string): string {
+  return str.replace(new RegExp('\\${' + key + '}', 'g'), value);
+}
 
 /**
  * 格式化多语言
@@ -17,9 +23,17 @@ function formatLang(lang: string): LangType {
 /**
  * 转换多语言
  */
-export function translate(key: LangKey): string {
+export function translate(key: LangKey, options: UniversalParams<string | number> = {}): string {
   const textList = getLangData();
-  const text = textList[key];
+  let text = textList[key];
+
+  if (options) {
+    const keys = Object.keys(options);
+    for (const key of keys) {
+      const value = options[key].toString();
+      text = replace(key, value, text);
+    }
+  }
 
   return text;
 }

@@ -31,10 +31,12 @@ SuperComponent({
     attached() {
       eventBus.on(appEvents.interaction.OpenWelfareLotteryWinnersDialog, this.openWinners, this);
       eventBus.on(appEvents.interaction.CloseWelfareLotteryWinnersDialog, this.closeWinners, this);
+      eventBus.on(appEvents.interaction.CloseWelfareAllDialog, this.closeWinners, this);
     },
     detached() {
       eventBus.off(appEvents.interaction.OpenWelfareLotteryWinnersDialog, this.openWinners);
       eventBus.off(appEvents.interaction.CloseWelfareLotteryWinnersDialog, this.closeWinners);
+      eventBus.off(appEvents.interaction.CloseWelfareAllDialog, this.closeWinners);
     },
   },
 

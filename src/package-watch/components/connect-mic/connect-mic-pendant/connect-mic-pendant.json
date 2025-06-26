@@ -1,6 +1,7 @@
 {
   "component": true,
   "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
     "connect-mic-tips-popup": "../connect-mic-tips-popup/connect-mic-tips-popup"
   }
 }

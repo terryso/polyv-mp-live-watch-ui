@@ -2,7 +2,7 @@
   <view class="c-form-checkbox__inner" bind:tap="onClickCheckbox">
     <mini-icon icon="check" icon-class="c-form-checkbox__inner__icon" />
   </view>
-  <view class="c-mobile-form-checkbox__content">
+  <view class="c-form-checkbox__content">
     <slot></slot>
   </view>
 </view>

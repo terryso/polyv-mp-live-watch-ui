@@ -1,6 +1,7 @@
 {
   "component": true,
   "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
     "basic-input": "../basic-input/basic-input",
     "phone-code": "./phone-code/phone-code"
   }

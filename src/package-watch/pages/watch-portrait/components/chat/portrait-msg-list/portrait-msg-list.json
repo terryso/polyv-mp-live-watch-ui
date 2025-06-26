@@ -1,6 +1,7 @@
 {
   "component": true,
   "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
     "portrait-chat-msg-item": "../portrait-msg-item/portrait-msg-item"
   }
 }

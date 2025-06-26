@@ -1,5 +1,8 @@
 <!-- @file 竖屏端右下角挂件 -->
 <view class="c-chat-room-pendant">
+  <!-- 任务奖励 -->
+  <task-activity-pendant />
+
   <!-- 卡片推送 -->
   <view class="c-chat-room-pendant__item">
     <push-card />

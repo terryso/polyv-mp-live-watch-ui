@@ -13,6 +13,8 @@ SuperComponent({
     lastHotTimes: Prop.number.def(0),
     hotEffectTipOption: Prop.object().def({}),
     labelMode: Prop.bool.def(false),
+    /** 热卖标签有两个场景：小卡片和商品列表，默认是小卡片样式 */
+    scene: Prop.string.def(''),
   },
 
   data: {

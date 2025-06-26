@@ -1,6 +1,8 @@
 {
   "component": true,
   "usingComponents": {
+    "title-bar": "@/components/base/title-bar/title-bar",
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
     "channel-info-capsule": "../components/channel-info-capsule/channel-info-capsule",
     "chat-msg-list": "../components/chat/portrait-msg-list/portrait-msg-list",
     "bottom-pendant": "../../../components/bottom-pendant/bottom-pendant",

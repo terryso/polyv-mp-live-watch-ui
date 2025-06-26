@@ -1,4 +1,4 @@
-import { setNavigationBarTitle } from '@/common/global-handler/global-handler';
+import { loadDinBlodFont, setNavigationBarTitle } from '@/common/global-handler/global-handler';
 import { checkBrowseOnly } from '@/core/handle-browse-only';
 import { destroyWatchCore } from '@/core/watch-sdk';
 import { ChannelLoginQuery } from '@/pages-other/pages/channel-login/channel-login-types';
@@ -14,7 +14,13 @@ const shareStore = useShareStore();
 const useShare = shareStore.$state.shareEnabled;
 
 export const watchPageOptions = SuperPageOptions({
-  mapStores: tupleDefinition(useGlobalStore, useConnectMicStore, useWatchAppStore, useSystemStore, useInteractReceiveStore),
+  mapStores: tupleDefinition(
+    useGlobalStore,
+    useConnectMicStore,
+    useWatchAppStore,
+    useSystemStore,
+    useInteractReceiveStore,
+  ),
 
   globalOptions: {
     useLang: true,
@@ -33,10 +39,14 @@ export const watchPageOptions = SuperPageOptions({
 
     const watchAppStore = useWatchAppStore();
     watchAppStore.$actions.setupLiveWatch();
+
+    loadDinBlodFont();
   },
 
   onUnload() {
-    destroyWatchCore();
+    setTimeout(() => {
+      destroyWatchCore();
+    }, 50);
   },
 
   onShareAppMessage() {

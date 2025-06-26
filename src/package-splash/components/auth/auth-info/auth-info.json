@@ -2,6 +2,7 @@
   "component": true,
   "usingComponents": {
     "auth-info-form": "./auth-info-form/auth-info-form",
-    "auth-info-login": "./auth-info-login/auth-info-login"
+    "auth-info-login": "./auth-info-login/auth-info-login",
+    "page-popup": "@/components/base/popup/popup"
   }
 }

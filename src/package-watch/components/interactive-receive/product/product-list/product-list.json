@@ -1,7 +1,11 @@
 {
   "component": true,
   "usingComponents": {
+    "mini-icon": "@/components/base/mini-icon/mini-icon",
+    "form-input": "@/components/base/form/components/form-input/form-input",
     "product-item": "../components/product-item/product-item",
-    "product-empty": "../components/product-empty/product-empty"
+    "product-label": "../components/product-label/product-label",
+    "product-empty": "../components/product-empty/product-empty",
+    "page-popup": "@/components/base/popup/popup"
   }
 }

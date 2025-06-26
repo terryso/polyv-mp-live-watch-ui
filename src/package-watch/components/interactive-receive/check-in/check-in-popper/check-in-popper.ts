@@ -39,13 +39,13 @@ SuperComponent({
 
   lifetimes: {
     attached() {
-      eventBus.on(appEvents.interaction.OpenCheckIn, this.showPopper as any, this);
-      eventBus.on(appEvents.interaction.CloseCheckIn, this.closePopper, this);
+      eventBus.on(appEvents.interaction.OpenCheckInPopper, this.showPopper as any, this);
+      eventBus.on(appEvents.interaction.CloseCheckInPopper, this.closePopper, this);
       eventBus.on(appEvents.interaction.CheckInSuccess, this.setCheckInStatus, this);
     },
     detached() {
-      eventBus.off(appEvents.interaction.OpenCheckIn, this.showPopper);
-      eventBus.off(appEvents.interaction.CloseCheckIn, this.closePopper);
+      eventBus.off(appEvents.interaction.OpenCheckInPopper, this.showPopper);
+      eventBus.off(appEvents.interaction.CloseCheckInPopper, this.closePopper);
       eventBus.off(appEvents.interaction.CheckInSuccess, this.setCheckInStatus);
     },
   },

@@ -24,18 +24,59 @@
           wx:for-item="formItem"
           wx:for-index="formIndex"
           wx:key="formIndex"
-          class="c-welfare-lottery__receive__form-item {{ formItem.required ? 'c-welfare-lottery__receive__form-item--required' : '' }}"
         >
-          <view class="c-welfare-lottery__receive__form-item__label">{{formItem.field}}</view>
-          <view class="c-welfare-lottery__receive__form-item__content">
-            <input
-              value="{{receiveData.formList[formIndex].value}}"
-              class="c-welfare-lottery__receive__form-item__input"
-              placeholder="{{formItem.tips}}"
-              data-index="{{formIndex}}"
-              disabled="{{receiveData.hasObtain}}"
-              bindinput="onFormInput"
-            />
+          <block wx:if="{{formItem.field === '地址'}}">
+            <view
+              wx:if="{{!receiveData.hasObtain}}"
+              class="c-welfare-lottery__receive__form-item {{ formItem.required ? 'c-welfare-lottery__receive__form-item--required' : '' }}"
+            >
+              <view class="c-welfare-lottery__receive__form-item__label">{{formItem.field}}</view>
+              <view class="c-welfare-lottery__receive__form-item__content">
+                <picker mode="region" bindchange="onRegionChange">
+                  <view class="c-welfare-lottery__receive__form-item__address-picker">
+                    <input
+                      class="c-welfare-lottery__receive__form-item__input"
+                      disabled="{{true}}"
+                      value="{{areaPickerText}}"
+                      placeholder="选择省市区"
+                    />
+                    <mini-icon icon="arrow-down" icon-class="c-welfare-lottery__receive__form-item__address-picker__icon" />
+                  </view>
+                </picker>
+              </view>
+            </view>
+
+            <view class="c-welfare-lottery__receive__form-item {{ formItem.required ? 'c-welfare-lottery__receive__form-item--required' : '' }}">
+              <view class="c-welfare-lottery__receive__form-item__label">{{ receiveData.hasObtain ? '地址' : '详细地址' }}</view>
+              <view class="c-welfare-lottery__receive__form-item__content">
+                <textarea
+                  value="{{receiveData.formList[formIndex].value}}"
+                  class="c-welfare-lottery__receive__form-item__textarea"
+                  placeholder="{{formItem.tips}}"
+                  data-index="{{formIndex}}"
+                  disabled="{{receiveData.hasObtain}}"
+                  bindinput="onFormInput"
+                ></textarea>
+              </view>
+            </view>
+          </block>
+
+          <view
+            wx:else
+            class="c-welfare-lottery__receive__form-item {{ formItem.required ? 'c-welfare-lottery__receive__form-item--required' : '' }}"
+          >
+            <view class="c-welfare-lottery__receive__form-item__label">{{formItem.field}}</view>
+            <view class="c-welfare-lottery__receive__form-item__content">
+              <input
+                value="{{receiveData.formList[formIndex].value}}"
+                class="c-welfare-lottery__receive__form-item__input"
+                placeholder="{{formItem.tips}}"
+                data-index="{{formIndex}}"
+                disabled="{{receiveData.hasObtain}}"
+                type="{{formItem.field === '手机' ? 'number' : 'text'}}"
+                bindinput="onFormInput"
+              />
+            </view>
           </view>
         </view>
 
@@ -65,7 +106,7 @@
       wx:if="{{receiveData.acceptType === 'qrCode'}}"
       class="c-welfare-lottery__receive-qrcode"
     >
-      <view class="c-welfare-lottery__receive-qrcode__wrap">
+      <view class="c-welfare-lottery__receive-qrcode__wrap" bind:tap="onClickQrcode">
         <image
           class="c-welfare-lottery__receive-qrcode__image"
           src="{{receiveData.qrCode}}"

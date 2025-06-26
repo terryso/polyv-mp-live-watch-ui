@@ -1,0 +1,98 @@
+.c-mobile-task-reward-receive__form {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.c-mobile-task-reward-receive__form__content {
+  flex: 1;
+  overflow: auto;
+}
+
+
+.c-mobile-task-reward-receive__form-item {
+  display: flex;
+  align-items: flex-start;
+}
+.c-mobile-task-reward-receive__form-item__label {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 94px;
+  min-height: 50px;
+  padding: 0 12px;
+}
+
+.c-mobile-task-reward-receive__form-item--required {
+  .c-mobile-task-reward-receive__form-item__label::before {
+    color: red;
+    content: '*';
+  }
+}
+
+.c-mobile-task-reward-receive__form-item__content {
+  flex: 1;
+  border-bottom: 1px solid #ddd;
+}
+
+.c-mobile-task-reward-receive__form-item__input {
+  display: flex;
+  width: 100%;
+  height: 50px;
+  border: none;
+  outline: none;
+}
+.c-mobile-task-reward-receive__form-item__address-picker {
+  position: relative;
+}
+.c-mobile-task-reward-receive__form-item__address-picker__icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.c-mobile-task-reward-receive__form-item__textarea {
+  display: flex;
+  width: 100%;
+  padding-top: 15px;
+  border: none;
+  outline: none;
+  min-height: 80px;
+}
+
+.c-mobile-task-reward-receive__submit {
+  padding: 24px;
+}
+
+.c-mobile-task-reward-receive__form--readonly {
+  .c-mobile-task-reward-receive__form-item__label {
+    align-items: flex-start;
+  }
+  .c-mobile-task-reward-receive__form-item__label,
+  .c-mobile-task-reward-receive__form-item__content {
+    box-sizing: border-box;
+    min-height: 50px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    line-height: 22px;
+  }
+}
+
+.c-mobile-task-reward-receive__qrcode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+
+  .c-mobile-task-reward-receive__qrcode__image {
+    width: 200px;
+    height: 200px;
+  }
+}
+.c-mobile-task-reward-receive__qrcode__tips {
+  padding: 0 12px;
+  margin-top: 12px;
+  font-size: 16px;
+}

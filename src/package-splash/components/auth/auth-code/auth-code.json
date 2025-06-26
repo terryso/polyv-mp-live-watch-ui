@@ -1,4 +1,10 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "form-wrap": "@/components/base/form/structure/form-wrap/form-wrap",
+    "form-item": "@/components/base/form/structure/form-item/form-item",
+    "form-input": "@/components/base/form/components/form-input/form-input",
+    "form-protocol": "@/components/base/form/components/form-protocol/form-protocol",
+    "page-popup": "@/components/base/popup/popup"
+  }
 }

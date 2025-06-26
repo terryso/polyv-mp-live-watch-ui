@@ -7,6 +7,14 @@
     >
       <image class="c-product-item__cover__image" src="{{ good.cover }}" mode="aspectFit" />
       <text wx:if="{{ !hideNumber }}" class="c-product-item__cover__number">{{ number }}</text>
+      <hot-times-label
+        class="c-product-item__cover__hot-label"
+        wx:if="{{productClickTimesData.productId === good.productId && interactReceiveState.productHotEffectEnabled && productClickTimesData.times >= 1}}"
+        good="{{good}}"
+        hot-times="{{productClickTimesData.times}}"
+        scene="product"
+        hot-effect-tip-option="{{interactReceiveState.productHotEffectTips}}"
+      />
     </view>
 
     <view class="c-product-item__info">
@@ -16,18 +24,30 @@
         <text class="c-product-item__name__text">{{ good.name }}</text>
       </view>
 
-      <!-- 特色标签 -->
-      <view
-        wx:if="{{ labels.length }}"
-        class="c-product-item__labels"
-      >
+      <view class="c-product-item__middle">
+        <!-- 热卖中-没有封面 -->
+        <hot-times-label
+          class="c-product-item__hot-label--nocover"
+          wx:if="{{productClickTimesData.productId === good.productId && !good.cover && interactReceiveState.productHotEffectEnabled && productClickTimesData.times >= 1}}"
+          good="{{good}}"
+          hot-times="{{productClickTimesData.times}}"
+          scene="product"
+          hot-effect-tip-option="{{interactReceiveState.productHotEffectTips}}"
+        />
+
+        <!-- 特色标签 -->
         <view
-          wx:for="{{ labels }}"
-          wx:for-item="labelItem"
-          wx:key="labelItem"
-          class="c-product-item__labels__item"
+          wx:if="{{ labels.length }}"
+          class="c-product-item__labels"
         >
-          <text>{{ labelItem }}</text>
+          <view
+            wx:for="{{ labels }}"
+            wx:for-item="labelItem"
+            wx:key="labelItem"
+            class="c-product-item__labels__item"
+          >
+            <text>{{ labelItem }}</text>
+          </view>
         </view>
       </view>
 

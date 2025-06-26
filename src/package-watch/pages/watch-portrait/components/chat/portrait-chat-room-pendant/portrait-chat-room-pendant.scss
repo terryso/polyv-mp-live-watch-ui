@@ -3,6 +3,10 @@
   right: 0;
   bottom: 6px;
   width: $--pendant-item-size;
+
+  &:empty {
+    display: none;
+  }
 }
 
 .c-chat-room-pendant__item + .c-chat-room-pendant__item {

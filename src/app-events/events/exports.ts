@@ -8,6 +8,7 @@ import { inviteEvents } from './invite';
 import { microActivityEvents } from './microActivity';
 import { connectMicEvents } from './connectMic';
 import { portraitEvents } from './portrait';
+import { taskActivityEvents } from './taskActivity';
 import { withdrawEvents } from './withdraw';
 import { UniversalParams } from '@/interfaces/common';
 
@@ -23,6 +24,7 @@ const modules = {
   portrait: portraitEvents,
   microActivity: microActivityEvents,
   connectMic: connectMicEvents,
+  taskActivity: taskActivityEvents,
 };
 
 type EventModules = typeof modules;

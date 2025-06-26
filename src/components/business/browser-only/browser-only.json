@@ -1,7 +1,7 @@
 {
   "component": true,
   "usingComponents": {
-    "title-bar": "../../base/title-bar/title-bar",
+    "title-bar": "@/components/base/title-bar/title-bar",
     "splash-content": "../splash-content/splash-content"
   }
 }

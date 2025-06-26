@@ -1,0 +1,77 @@
+<page-popup
+  model:visible="{{ visible }}"
+  show-header="{{ false }}"
+  fill-body-section="{{true}}"
+  closable="{{false}}"
+  mask-opacity="{{0}}"
+>
+  <view class="c-task-reward-popup">
+    <view class="c-task-reward-popup__header">
+      <view
+        class="c-mobile-task-reward-popup__back"
+        bind:tap="close"
+      >
+        <mini-icon
+          icon="arrow-left"
+          icon-class="c-mobile-task-reward-popup__back__icon"
+        />
+      </view>
+      <view class="c-task-reward-popup__header__title"></view>
+    </view>
+
+    <view class="c-task-reward-popup__body">
+      <scroll-view
+        scroll-y="{{true}}"
+        show-scrollbar="{{false}}"
+        class="c-task-reward-popup__scroll-view"
+        bindscrolltolower="scrollNearBottom"
+      >
+        <view
+          wx:for="{{rewardRendenList}}"
+          wx:for-item="item"
+          wx:for-index="index"
+          wx:key="index"
+          class="c-task-reward-popup__item"
+        >
+          <view class="c-task-reward-popup__item__title">{{ item.rendenTitle }}</view>
+          <view class="c-task-reward-popup__item__desc">{{ item.rendenCondition }}</view>
+          <view class="c-task-reward-popup__item__desc">{{ item.rendenGetTime }}</view>
+
+          <view
+            wx:if="{{item.taskReward.type === TaskActivityRewardType.Cash}}"
+            class="c-task-reward-popup__item__status c-task-reward-popup__item__status--{{item.rewardStatus}}"
+            data-item="{{item}}"
+            bind:tap="openErrorTips"
+          >
+            <text>{{item.rendenStatusText}}</text>
+            <mini-icon wx:if="{{item.outTradeErrCode}}" icon="question-round" icon-class="c-task-reward-popup__item__status__icon" />
+          </view>
+
+          <view
+            wx:if="{{ item.taskReward.type === TaskActivityRewardType.Cash && item.rewardStatus === TaskRewardStatus.NotIssued }}"
+            class="c-task-reward-popup__item__reward-desc"
+          >
+            {{ $lang['taskActivity.rewardDesc'] }}
+          </view>
+
+          <!-- 领取按钮 -->
+          <view
+            wx:if="{{item.rendenShowButton}}"
+            class="c-task-reward-popup__item__receive"
+            data-item="{{item}}"
+            bind:tap="openReceive"
+          >
+            {{ item.rendenButtonText }}
+          </view>
+        </view>
+      </scroll-view>
+
+      <view
+        wx:if="{{rewardList.length === 0}}"
+        class="c-task-reward-popup__empty"
+      >
+        {{ $lang['taskActivity.emptyReward'] }}
+      </view>
+    </view>
+  </view>
+</page-popup>

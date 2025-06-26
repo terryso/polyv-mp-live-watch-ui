@@ -1,0 +1,9 @@
+<view class="c-basic-lottery">
+  <block wx:if="{{!hideZeroHour || hours}}">
+    <view class="c-basic-lottery-item">{{hoursText}}</view>
+    <view class="c-basic-lottery-colon">:</view>
+  </block>
+  <view class="c-basic-lottery-item">{{minutesText}}</view>
+  <view class="c-basic-lottery-colon">:</view>
+  <view class="c-basic-lottery-item">{{secondsText}}</view>
+</view>

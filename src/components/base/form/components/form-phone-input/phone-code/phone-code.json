@@ -1,4 +1,7 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "form-input": "@/components/base/form/components/form-input/form-input",
+    "page-popup": "@/components/base/popup/popup"
+  }
 }

@@ -2,7 +2,10 @@ import { appEvents, eventBus } from '@/app-events/use-app-events';
 import { getAssetsUrl } from '@/config/mini-config';
 import { getWatchCore } from '@/core/watch-sdk';
 import { SuperComponent } from '@/super-mini/exports';
-import { WelfareLotteryEvents, WelfareLotteryEventsRelation } from '@polyv/live-watch-miniprogram-sdk';
+import {
+  WelfareLotteryEvents,
+  WelfareLotteryEventsRelation,
+} from '@polyv/live-watch-miniprogram-sdk';
 
 SuperComponent({
   data: {
