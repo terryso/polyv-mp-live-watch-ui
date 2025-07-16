@@ -5,7 +5,6 @@ import { getWatchCore } from '../watch-sdk';
 export function bindTaskActivityEvents() {
   const watchCore = getWatchCore();
   const taskActivityStore = useTaskActivityStore();
-
   watchCore.taskActivity.eventEmitter.on(TaskActivityEvents.StartTask, () => {
     taskActivityStore.$actions.syncTaskActivityStore();
   });

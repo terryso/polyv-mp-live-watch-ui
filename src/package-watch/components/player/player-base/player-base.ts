@@ -19,7 +19,6 @@ SuperComponent({
 
   lifetimes: {
     attached() {
-      // 疑惑，为什么这里要再调用一次判断supportLowLatency。页面beforeInit的时候已经调用过了
       const watchCore = getWatchCore();
       const supportLowLatency = watchCore.player.supportLowLatency().support;
 

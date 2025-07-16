@@ -1,7 +1,7 @@
 {
-  "projectname": "watch",
+  "projectname": "polyv%E8%A7%82%E7%9C%8B%E7%AB%AF",
   "setting": {
-    "compileHotReLoad": false,
+    "compileHotReLoad": true,
     "urlCheck": false,
     "bigPackageSizeSupport": true,
     "skylineRenderEnable": true
