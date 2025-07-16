@@ -21,7 +21,7 @@
       ],
       "plugins": {
         "polyv-live-plugin": {
-          "version": "0.9.1",
+          "version": "1.0.1",
           "provider": "wxfb2e591959a8bacf"
         }
       }

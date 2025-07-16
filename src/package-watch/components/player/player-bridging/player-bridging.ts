@@ -6,14 +6,14 @@ import { SuperComponent } from '@/super-mini/exports';
 
 SuperComponent({
   data: {
-    videoOption: {
-      pipMode: ['push', 'pop'],
-    },
-    controls: null,
-    /**
-     * 控制直播插件留存
-     */
+    /** 控制直播插件留存 */
     isLiveSurvival: true,
+    /** 小窗配置 */
+    pipMode: ['push', 'pop'],
+    /** 是否自动播放 */
+    autoplay: true,
+    /** 是否强制使用video组件 */
+    forceVideo: false,
   },
 
   methods: {
